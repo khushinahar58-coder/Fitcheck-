@@ -51,3 +51,10 @@ img {
 .scroll-snap-start {
   scroll-snap-align: start;
 }
+
+/* The backdrop behind the 3D figure: a lit studio sweep, brightest behind the shoulders. */
+.figure-stage {
+  background:
+    radial-gradient(120% 70% at 50% 34%, #FEFCFA 0%, rgba(254, 252, 250, 0) 62%),
+    linear-gradient(180deg, #F5F0E9 0%, #F1EAE0 58%, #E9E0D3 100%);
+}

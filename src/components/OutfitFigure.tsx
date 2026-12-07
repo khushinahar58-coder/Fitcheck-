@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import type { ClothingItem } from '../types';
 import type { AvatarConfig } from '../lib/profiles';
 import { buildFigure, disposeFigure } from '../three/buildFigure';
@@ -16,25 +17,37 @@ interface Stage {
   camera: THREE.PerspectiveCamera;
   pivot: THREE.Group;
   figure: THREE.Group | null;
+  enteredAt: number; // when the current figure was put on stage, for its entrance
 }
 
-function groundShadow(): THREE.Mesh {
+const REST_ANGLE = -0.3; // a three-quarter view, which shows the layers best
+const ENTRANCE_MS = 650;
+
+// The soft dark patch where the feet meet the floor, leaning a little away from the key light.
+function contactShadow(): THREE.Mesh {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 128;
+  canvas.width = canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
-  const fade = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
-  fade.addColorStop(0, 'rgba(45,39,34,0.28)');
+  const fade = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  fade.addColorStop(0, 'rgba(45,39,34,0.5)');
+  fade.addColorStop(0.3, 'rgba(45,39,34,0.24)');
+  fade.addColorStop(0.65, 'rgba(45,39,34,0.06)');
   fade.addColorStop(1, 'rgba(45,39,34,0)');
   ctx.fillStyle = fade;
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
   const mesh = new THREE.Mesh(
-    new THREE.CircleGeometry(0.55, 40),
-    new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false })
+    new THREE.CircleGeometry(0.56, 48),
+    new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, toneMapped: false })
   );
   mesh.rotation.x = -Math.PI / 2;
-  mesh.position.y = 0.001;
+  mesh.scale.set(1, 0.72, 1);
+  mesh.position.set(-0.04, 0.002, -0.02);
   return mesh;
 }
+
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
 // A look shown on a 3D figure. Drag sideways to turn it. Loaded on demand (see FigureCard),
 // because three.js is the biggest thing in the app.
@@ -55,6 +68,13 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.domElement.style.opacity = '0';
+    renderer.domElement.style.transition = 'opacity 400ms ease-out';
     renderer.domElement.style.touchAction = 'pan-y'; // sideways drags turn the figure; up/down still scrolls the page
     renderer.domElement.style.cursor = 'grab';
     renderer.domElement.setAttribute('aria-hidden', 'true');
@@ -62,23 +82,55 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 20);
-    camera.position.set(0, 1.0, 4.6);
-    camera.lookAt(0, 0.9, 0);
+    camera.position.set(0, 1.02, 4.25);
+    camera.lookAt(0, 0.88, 0);
 
-    scene.add(new THREE.HemisphereLight('#FFFFFF', '#CDBFAE', 1.5));
-    const key = new THREE.DirectionalLight('#FFF6E8', 1.9);
-    key.position.set(2, 4, 3.5);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight('#FFFFFF', 0.7);
-    rim.position.set(-3, 2, -3);
+    // A photo studio in miniature: soft light from all around (a blurred room), a warm key from
+    // the front right that casts the shadows, a cool fill from the left and a rim from behind.
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const envMap = pmrem.fromScene(room, 0.04).texture;
+    scene.environment = envMap;
+    scene.environmentIntensity = 0.38;
+    room.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (mesh.isMesh) {
+        mesh.geometry.dispose();
+        (mesh.material as THREE.Material).dispose();
+      }
+    });
+    pmrem.dispose();
+
+    const key = new THREE.DirectionalLight('#FFF1DC', 2.4);
+    key.position.set(2.6, 4.4, 2.4);
+    key.target.position.set(0, 0.9, 0);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.left = -1.3;
+    key.shadow.camera.right = 1.3;
+    key.shadow.camera.top = 1.4;
+    key.shadow.camera.bottom = -1.4;
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 9;
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.022;
+    key.shadow.radius = 5;
+    scene.add(key, key.target);
+    const fill = new THREE.DirectionalLight('#E6ECF5', 0.35);
+    fill.position.set(-3, 1.8, 2.4);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight('#FFFFFF', 1.5);
+    rim.position.set(-2.2, 2.6, -3.2);
     scene.add(rim);
-    scene.add(groundShadow());
 
+    scene.add(contactShadow());
+
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const pivot = new THREE.Group();
-    pivot.rotation.y = -0.45;
+    pivot.rotation.y = REST_ANGLE;
     scene.add(pivot);
 
-    const stage: Stage = { renderer, scene, camera, pivot, figure: null };
+    const stage: Stage = { renderer, scene, camera, pivot, figure: null, enteredAt: performance.now() };
     stageRef.current = stage;
 
     const resize = () => {
@@ -94,22 +146,27 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
     const resizer = new ResizeObserver(resize);
     resizer.observe(host);
 
-    // Drag to turn. The figure also turns slowly on its own until someone takes hold of it.
-    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    let autoTurn = !still;
+    // Drag to turn. Until someone takes hold of it, the figure sways slowly from side to side so
+    // every layer gets seen; once dragged it stays where it is put, coasting to a stop.
+    let idle = !still;
     let dragging = false;
     let lastX = 0;
+    let spin = 0; // radians per second left over from the last drag
+    let swayClock = 0;
     const canvas = renderer.domElement;
     const down = (e: PointerEvent) => {
       dragging = true;
-      autoTurn = false;
+      idle = false;
+      spin = 0;
       lastX = e.clientX;
       canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = 'grabbing';
     };
     const move = (e: PointerEvent) => {
       if (!dragging) return;
-      pivot.rotation.y += (e.clientX - lastX) * 0.012;
+      const turned = (e.clientX - lastX) * 0.012;
+      pivot.rotation.y += turned;
+      spin = still ? 0 : THREE.MathUtils.clamp(turned * 60, -6, 6);
       lastX = e.clientX;
     };
     const up = () => {
@@ -130,13 +187,34 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
 
     let frame = 0;
     let last = performance.now();
+    let shown = false;
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!visible) return;
-      if (autoTurn) pivot.rotation.y += dt * 0.35;
+      if (idle) {
+        swayClock += dt;
+        pivot.rotation.y = REST_ANGLE - Math.sin(swayClock * 0.55) * 0.45;
+      } else if (!dragging && spin) {
+        pivot.rotation.y += spin * dt;
+        spin *= Math.pow(0.04, dt);
+        if (Math.abs(spin) < 0.01) spin = 0;
+      }
+      // Each new look steps onto the stage: it rises a little and settles.
+      const figure = stage.figure;
+      if (figure) {
+        const t = still ? 1 : Math.min(1, (now - stage.enteredAt) / ENTRANCE_MS);
+        const e = easeOut(t);
+        figure.position.y = (1 - e) * -0.05;
+        figure.scale.setScalar(0.965 + 0.035 * e);
+        figure.rotation.y = (1 - e) * -0.5;
+      }
       renderer.render(scene, camera);
+      if (!shown && figure) {
+        shown = true;
+        canvas.style.opacity = '1';
+      }
     };
     frame = requestAnimationFrame(tick);
 
@@ -157,6 +235,8 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
           (mesh.material as THREE.Material).dispose();
         }
       });
+      key.shadow.map?.dispose();
+      envMap.dispose();
       // Browsers only allow a handful of WebGL contexts, so give this one back now rather than
       // waiting for garbage collection.
       renderer.forceContextLoss();
@@ -176,8 +256,14 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
       stage.pivot.remove(stage.figure);
       disposeFigure(stage.figure);
     }
-    stage.figure = buildFigure(items, avatar);
-    stage.pivot.add(stage.figure);
+    const figure = buildFigure(items, avatar);
+    figure.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (mesh.isMesh) mesh.castShadow = mesh.receiveShadow = true;
+    });
+    stage.figure = figure;
+    stage.enteredAt = performance.now();
+    stage.pivot.add(figure);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the keys stand in for items and avatar
   }, [lookKey, avatarKey]);
 

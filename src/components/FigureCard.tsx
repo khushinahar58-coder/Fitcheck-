@@ -12,9 +12,9 @@ interface Props {
   caption?: string;
 }
 
-export default function FigureCard({ items, avatar, heightClass = 'h-80', caption }: Props) {
+export default function FigureCard({ items, avatar, heightClass = 'h-96', caption }: Props) {
   return (
-    <div className="rounded-3xl bg-cream-200/70 border border-cream-300/60 overflow-hidden" data-testid="figure-card">
+    <div className="figure-stage rounded-3xl border border-cream-300/70 overflow-hidden" data-testid="figure-card">
       <Suspense
         fallback={
           <div className={`${heightClass} flex items-center justify-center text-xs text-ink-300`}>Loading the 3D view…</div>
