@@ -246,7 +246,7 @@ export default function ConfirmationScreen({
         <h3 className="text-sm font-medium text-ink-500 uppercase tracking-wider mb-3">
           Your outfit
         </h3>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 stagger">
           {ctx.slots.map((slot) => {
             const item = getItemById(items, slot.itemId);
             if (!item) return null;
@@ -444,7 +444,7 @@ export default function ConfirmationScreen({
       {showToast === 'kept' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-cream-50/80 backdrop-blur-sm animate-fade-in">
           <div className="text-center animate-scale-in">
-            <div className="w-20 h-20 rounded-full bg-sage-500 flex items-center justify-center mx-auto mb-4">
+            <div className="w-20 h-20 rounded-full bg-sage-500 flex items-center justify-center mx-auto mb-4 animate-pop success-ring">
               <CalendarDays size={32} className="text-cream-50" />
             </div>
             <h2 className="text-xl font-serif text-ink-900">{forToday ? 'Planned for today!' : 'On your calendar!'}</h2>

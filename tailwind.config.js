@@ -68,13 +68,23 @@ export default {
         '3xl': '1.75rem',
         '4xl': '2.25rem',
       },
+      transitionProperty: {
+        // `scale` is listed so the press feedback in index.css eases on every button.
+        colors: 'color, background-color, border-color, text-decoration-color, fill, stroke, scale',
+        transform: 'transform, scale',
+      },
       animation: {
+        pop: 'pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1)',
         'fade-in': 'fadeIn 0.4s ease-out',
         'slide-up': 'slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
         'slide-in-right': 'slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         'scale-in': 'scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
       },
       keyframes: {
+        pop: {
+          '0%': { opacity: '0', transform: 'scale(0.6)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },

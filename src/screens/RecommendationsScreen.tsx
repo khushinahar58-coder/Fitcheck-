@@ -251,7 +251,7 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
                   size={18}
                   className={
                     likedOutfits.has(selectedOutfit.id)
-                      ? 'text-clay-500'
+                      ? 'text-clay-500 animate-pop'
                       : 'text-ink-300'
                   }
                   fill={likedOutfits.has(selectedOutfit.id) ? 'currentColor' : 'none'}
@@ -261,15 +261,20 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
           </div>
 
           {/* Pieces or 3D figure */}
-          <div className="flex p-1 mb-4 rounded-2xl bg-cream-200/70" role="tablist" aria-label="How to view this look">
+          <div className="relative flex p-1 mb-4 rounded-2xl bg-cream-200/70" role="tablist" aria-label="How to view this look">
+            <div
+              aria-hidden="true"
+              className="tab-pill absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-sm"
+              style={{ transform: view === 'figure' ? 'translateX(100%)' : 'translateX(0)' }}
+            />
             {([['pieces', 'Pieces', Shirt], ['figure', 'On a figure', PersonStanding]] as const).map(([id, label, Icon]) => (
               <button
                 key={id}
                 role="tab"
                 aria-selected={view === id}
                 onClick={() => setView(id)}
-                className={`flex-1 py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
-                  view === id ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-400'
+                className={`relative flex-1 py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                  view === id ? 'text-ink-900' : 'text-ink-400 hover:text-ink-600'
                 }`}
               >
                 <Icon size={14} /> {label}
@@ -278,13 +283,13 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
           </div>
 
           {view === 'figure' && (
-            <div className="mb-4">
+            <div className="mb-4 animate-slide-up">
               <FigureCard items={effectiveItems} avatar={profile.avatar} />
             </div>
           )}
 
           {/* Outfit items - stacked layout */}
-          <div className="space-y-3">
+          <div className="space-y-3 stagger">
             {effectiveSlots.map((slot) => {
               const item = getItemById(items, slot.itemId);
               if (!item) return null;
@@ -295,7 +300,7 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
               return (
                 <div
                   key={`${slot.role}-${slot.itemId}`}
-                  className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-cream-200/60 group"
+                  className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-cream-300/60 shadow-[0_1px_2px_rgba(45,39,34,0.04)] group"
                 >
                   <div className="w-16 h-20 rounded-xl overflow-hidden bg-cream-200 flex-shrink-0">
                     <img

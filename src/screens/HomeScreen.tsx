@@ -5,6 +5,7 @@ import { getOccasionIcon, getWeatherIcon } from '../components/icons';
 import { getRarelyWornItems, formatIdle, getItemById, todayISO } from '../store';
 import { closetGap } from '../lib/engine';
 import { useApp } from '../lib/appContext';
+import TickingCount from '../components/TickingCount';
 import type { Screen } from '../App';
 
 interface Props {
@@ -188,22 +189,21 @@ export default function HomeScreen({ items, onSelectOccasion, onNavigate, todays
           </div>
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-medium text-cream-50">Ask FitCheck</h3>
-            <p className="text-xs text-cream-300 mt-0.5 truncate">"What do I wear to a birthday dinner Friday?"</p>
+            <p className="text-xs text-cream-300 mt-0.5 leading-snug">"What do I wear to a birthday dinner Friday?"</p>
           </div>
           <ArrowRight size={18} className="text-cream-300 group-hover:translate-x-1 transition-transform" />
         </button>
       </div>
 
       {/* Occasions */}
-      <div className="px-6 pt-1 space-y-3">
-        {OCCASIONS.map((occasion, i) => {
+      <div className="px-6 pt-1 space-y-3 stagger">
+        {OCCASIONS.map((occasion) => {
           const Icon = getOccasionIcon(occasion.emoji);
           return (
             <button
               key={occasion.id}
               onClick={() => onSelectOccasion(occasion.id)}
-              className="w-full group flex items-center gap-4 p-4 bg-white rounded-3xl border border-cream-300/60 hover:border-ink-200 hover:shadow-lg hover:shadow-ink-900/5 transition-all duration-300 text-left"
-              style={{ animationDelay: `${i * 60}ms` }}
+              className="w-full group flex items-center gap-4 p-4 bg-white rounded-3xl border border-cream-300/60 shadow-[0_1px_2px_rgba(45,39,34,0.04)] hover:border-ink-200 hover:shadow-lg hover:shadow-ink-900/5 transition-all duration-300 text-left"
             >
               <div className="w-12 h-12 rounded-2xl bg-cream-200 flex items-center justify-center group-hover:bg-ink-900 transition-colors duration-300 flex-shrink-0">
                 <Icon
@@ -214,7 +214,7 @@ export default function HomeScreen({ items, onSelectOccasion, onNavigate, todays
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="text-base font-medium text-ink-900">{occasion.label}</h3>
-                <p className="text-xs text-ink-300 mt-0.5 truncate">{occasion.description}</p>
+                <p className="text-xs text-ink-400 mt-0.5 leading-snug">{occasion.description}</p>
               </div>
               <ArrowRight
                 size={18}
@@ -228,26 +228,31 @@ export default function HomeScreen({ items, onSelectOccasion, onNavigate, todays
       {/* Rarely worn section */}
       {allRarelyWorn.length > 0 && (
         <div className="pt-10 pb-6">
-          <div className="px-6 flex items-center justify-between mb-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <Clock size={16} className="text-clay-400" />
-                <h3 className="text-lg font-serif text-ink-900">Bring something back into rotation</h3>
+          <div className="px-6 flex items-end justify-between gap-4 mb-4">
+            <div className="min-w-0">
+              <div className="w-9 h-9 rounded-full bg-clay-50 border border-clay-100 flex items-center justify-center">
+                <Clock size={16} className="text-clay-500" />
               </div>
-              <p className="text-xs text-ink-300 mt-1">
-                {allRarelyWorn.length} {allRarelyWorn.length === 1 ? 'piece' : 'pieces'} you haven't worn in a while
+              <h3 className="text-xl leading-snug font-serif text-ink-900 mt-3 text-balance">Bring something back into rotation</h3>
+              <p className="text-sm text-ink-400 mt-1">
+                <TickingCount
+                  value={allRarelyWorn.length}
+                  memoryKey={`rarely-worn:${profile.id}`}
+                  className="font-serif text-lg text-ink-900"
+                />{' '}
+                {allRarelyWorn.length === 1 ? 'piece' : 'pieces'} you haven't worn in a while
               </p>
             </div>
             <button
               onClick={() => onNavigate('wardrobe')}
-              className="text-xs font-medium text-ink-500 hover:text-ink-900 transition-colors flex items-center gap-1"
+              className="text-xs font-medium text-ink-500 hover:text-ink-900 transition-colors flex items-center gap-1 flex-shrink-0 whitespace-nowrap pb-1"
             >
               View all
               <ArrowRight size={14} />
             </button>
           </div>
 
-          <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2">
+          <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2 stagger">
             {rarelyWorn.map((item) => (
               <button
                 key={item.id}

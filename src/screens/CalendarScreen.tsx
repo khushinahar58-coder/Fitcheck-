@@ -51,6 +51,8 @@ export default function CalendarScreen({
   const [selectedDate, setSelectedDate] = useState<string>(today);
   const [viewingEntry, setViewingEntry] = useState<CalendarEntry | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  // The entry that was marked as worn a moment ago, so its card can celebrate once.
+  const [justWorn, setJustWorn] = useState<string | null>(null);
 
   const entriesByDate = useMemo(() => {
     const map: Record<string, CalendarEntry[]> = {};
@@ -399,12 +401,21 @@ export default function CalendarScreen({
               return (
                 <div
                   key={entry.id}
-                  className="bg-white rounded-2xl overflow-hidden border border-cream-200/60"
+                  className={`bg-white rounded-2xl border border-cream-300/60 shadow-[0_1px_2px_rgba(45,39,34,0.04)] ${
+                    justWorn === entry.id ? 'worn-ring' : ''
+                  }`}
                 >
                   <button
                     onClick={() => setViewingEntry(entry)}
-                    className="block w-full text-left"
+                    className="relative block w-full text-left rounded-t-2xl overflow-hidden"
                   >
+                    {justWorn === entry.id && (
+                      <span aria-hidden="true" className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+                        <span className="worn-stamp w-14 h-14 rounded-full bg-sage-500 flex items-center justify-center shadow-lg shadow-ink-900/20">
+                          <Check size={28} className="text-cream-50" strokeWidth={2.5} />
+                        </span>
+                      </span>
+                    )}
                     <div className="flex gap-1 h-24 bg-cream-200">
                       {firstItems.map((slot) => {
                         const item = getItemById(items, slot.itemId);
@@ -424,7 +435,11 @@ export default function CalendarScreen({
                           <OccasionIcon size={14} className="text-ink-400" />
                           <span className="text-xs text-ink-400">{entry.occasionLabel}</span>
                           {entry.worn ? (
-                            <span className="px-1.5 py-0.5 rounded-full bg-sage-100 text-[9px] font-medium text-sage-500 flex items-center gap-0.5">
+                            <span
+                              className={`px-1.5 py-0.5 rounded-full bg-sage-100 text-[9px] font-medium text-sage-500 flex items-center gap-0.5 ${
+                                justWorn === entry.id ? 'animate-pop' : ''
+                              }`}
+                            >
                               <Check size={9} /> Worn
                             </span>
                           ) : (
@@ -445,7 +460,10 @@ export default function CalendarScreen({
                     </div>
                     {!entry.worn && (
                       <button
-                        onClick={() => handleMarkWorn(entry)}
+                        onClick={() => {
+                          setJustWorn(entry.id);
+                          handleMarkWorn(entry);
+                        }}
                         className="w-full mt-3 py-2.5 bg-sage-500/10 text-sage-500 rounded-xl text-xs font-medium hover:bg-sage-500/20 transition-colors flex items-center justify-center gap-1.5"
                       >
                         <Check size={14} />
