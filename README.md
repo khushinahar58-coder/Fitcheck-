@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://khushinahar58-coder.github.io/Fitcheck-/"><b>▶ Try the live app</b></a> &nbsp;·&nbsp;
   <a href="docs/SPEC.md"><b>Product spec</b></a> &nbsp;·&nbsp;
+  <a href="https://khushinahar58-coder.github.io/Fitcheck-/onepager.pdf">One-pager (PDF)</a> &nbsp;·&nbsp;
   <a href="docs/IDEAS-BACKLOG.md">Ideas backlog</a> &nbsp;·&nbsp;
   <a href="#try-it-in-30-seconds">Try it</a> &nbsp;·&nbsp;
   <a href="#whats-real-vs-simulated">What's real vs. simulated</a> &nbsp;·&nbsp;
@@ -10,6 +11,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/khushinahar58-coder/Fitcheck-/actions/workflows/tests.yml"><img src="https://github.com/khushinahar58-coder/Fitcheck-/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="https://github.com/khushinahar58-coder/Fitcheck-/actions/workflows/deploy-pages.yml"><img src="https://github.com/khushinahar58-coder/Fitcheck-/actions/workflows/deploy-pages.yml/badge.svg?branch=main" alt="Deploy (gated on tests)"></a>
   <a href="package.json"><img src="https://img.shields.io/badge/React-18-1E1A16" alt="React 18"></a>
   <a href="tsconfig.app.json"><img src="https://img.shields.io/badge/TypeScript-5-1E1A16" alt="TypeScript 5"></a>
   <a href="vite.config.ts"><img src="https://img.shields.io/badge/Vite-5-1E1A16" alt="Vite 5"></a>
@@ -20,9 +23,9 @@
 **FitCheck** is a wardrobe app for people who own plenty of clothes but keep wearing the same few outfits. Pick the occasion or just ask, get looks built from what you already own with a reason for each, see them on a 3D figure, check them against the real forecast, and plan the week. The clothes you had forgotten come back to the front.
 
 <p align="center">
-  <img src="docs/images/hero.png" width="100%" alt="FitCheck: choose an occasion, review a curated look, check it against the weather">
+  <img src="docs/images/hero.png" width="100%" alt="FitCheck on three phones: Home, a Work look with its reason line, and the same look on the 3D figure">
   <br>
-  <sub>The prototype as of 2026-10-27 (the screens have changed since; see the live app). Clothing photos in the first starter closet are stock images from Pexels.</sub>
+  <sub>Screens from the live app, 2026-12-07. Clothing photos in the first starter closet are stock images from Pexels.</sub>
 </p>
 
 | Product | Build |
@@ -43,9 +46,9 @@ FitCheck's bet is that **the closet is not the problem; recall is.** Organizing 
 <table>
   <tr>
     <td width="320" valign="top" align="center">
-      <img src="docs/images/demo.gif" width="280" alt="Walkthrough: pick Date Night, swap the dress, check the weather, save the look">
+      <img src="docs/images/demo.gif" width="280" alt="Walkthrough: pick Work, see the look on the 3D figure, wear it today, mark it worn on the calendar">
       <br>
-      <sub>Recorded from the build on 2026-10-27 (15 seconds, no audio).</sub>
+      <sub>Recorded from the live app on 2026-12-07 (19 seconds, no audio).</sub>
     </td>
     <td valign="top">
       <ol>
@@ -58,14 +61,14 @@ FitCheck's bet is that **the closet is not the problem; recall is.** Organizing 
         <li>On the <b>Calendar</b>, mark a planned look as worn. That logs the wear date on every piece in it, and can be undone.</li>
         <li>Tap the avatar to switch to the second closet, add your own profile, set °F/°C and your city, or shape the figure.</li>
       </ol>
-      <p>It all runs in the browser; there is no backend and no account. The demo recording on the left predates these changes.</p>
+      <p>It all runs in the browser; there is no backend and no account.</p>
     </td>
   </tr>
 </table>
 
 ## Screens
 
-<img src="docs/images/screens-wardrobe-calendar-insights.png" width="100%" alt="Wardrobe, calendar and wardrobe insights">
+<img src="docs/images/screens-confirm-calendar-wardrobe.png" width="100%" alt="The look checked against the forecast, the calendar with a planned look, and the wardrobe with time since last worn">
 
 | Screen | What it does |
 |---|---|
@@ -101,6 +104,30 @@ The prototype is honest about what it fakes. This is the gap the current build c
 | Import past purchases | 🟡 Simulated | Labelled Demo. Retailer buttons over sample purchase data; the spec proposes cutting it |
 | Starter closet history | 🟡 Simulated | Starter pieces have preset "last worn" values |
 | Sync across devices, accounts | ⛔ Not built | Everything lives in one browser's `localStorage` (about 5 MB, which photos fill quickly) |
+
+## How we know it works
+
+Every push runs the tests, and the live site only updates if they pass.
+
+```mermaid
+flowchart LR
+  PR["Branch + pull request<br/>template asks what the AI got wrong"] --> Push["Push to main"]
+  Push --> T["Tests workflow"]
+  Push --> D1["Deploy workflow:<br/>typecheck"]
+  D1 --> D2["280 unit and<br/>integration tests"]
+  D2 --> D3["14 agent-harness tests"]
+  D3 --> D4["Build"]
+  D4 --> Live["GitHub Pages<br/>live app"]
+```
+
+| Check | What it covers | Where it runs |
+|---|---|---|
+| **280 unit and integration tests** (Vitest) | The outfit engine, weather, Ask FitCheck, quick add, profiles, the store, wear history | Every push, and before every deploy |
+| **14 agent-harness tests** | The weekly-planning agent's guardrails: only her clothes, nothing to buy, her own plans win | Every push, and before every deploy |
+| **9 browser tests** (Playwright) | Real flows end to end, including the rediscovery story | Locally (`npm run test:e2e`), forecast stubbed |
+| **Typecheck** | TypeScript across the app | Before every deploy |
+
+Still open: `main` has no branch protection and Dependabot is off. Both need a repo admin.
 
 ## What we learned from testing
 
@@ -154,7 +181,7 @@ To reset a closet or erase everything the app has stored, use **Profile → Your
 <summary><b>Deploy</b> (automatic on every push to <code>main</code>)</summary>
 <br>
 
-The live app is at **https://khushinahar58-coder.github.io/Fitcheck-/**. `.github/workflows/deploy-pages.yml` typechecks, builds and publishes it to GitHub Pages on every push to `main`; **Actions → Deploy to GitHub Pages → Run workflow** redeploys on demand. The build uses relative paths, so it keeps working if the repo is renamed (the URL follows the new name).
+The live app is at **https://khushinahar58-coder.github.io/Fitcheck-/**. `.github/workflows/deploy-pages.yml` typechecks, runs the unit, integration and agent-harness tests, then builds and publishes it to GitHub Pages on every push to `main`. A failing test stops the deploy, so a broken push never goes live; **Actions → Deploy to GitHub Pages → Run workflow** redeploys on demand. The build uses relative paths, so it keeps working if the repo is renamed (the URL follows the new name).
 
 The live app starts on a starter closet and saves to your browser only; nothing you add leaves your device. It does contact three outside services: Open-Meteo for the forecast and city search (your city's coordinates, or your location if you choose "Use my location"), Google Fonts for the typefaces, and Pexels for the starter photos.
 
