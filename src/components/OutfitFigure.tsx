@@ -166,7 +166,7 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
       if (!dragging) return;
       const turned = (e.clientX - lastX) * 0.012;
       pivot.rotation.y += turned;
-      spin = still ? 0 : THREE.MathUtils.clamp(turned * 60, -6, 6);
+      spin = still ? 0 : THREE.MathUtils.clamp(turned * 60, -4, 4);
       lastX = e.clientX;
     };
     const up = () => {
@@ -198,8 +198,8 @@ export default function OutfitFigure({ items, avatar, className }: Props) {
         pivot.rotation.y = REST_ANGLE - Math.sin(swayClock * 0.55) * 0.45;
       } else if (!dragging && spin) {
         pivot.rotation.y += spin * dt;
-        spin *= Math.pow(0.04, dt);
-        if (Math.abs(spin) < 0.01) spin = 0;
+        spin *= Math.pow(0.01, dt);
+        if (Math.abs(spin) < 0.03) spin = 0;
       }
       // Each new look steps onto the stage: it rises a little and settles.
       const figure = stage.figure;
