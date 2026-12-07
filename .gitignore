@@ -1,6 +1,9 @@
 logs
-# The agent harness keeps its test-page sessions in agent-harness/logs on purpose.
+# Agent-harness session logs can hold what testers typed, so they stay on the tester's machine
+# and never reach this public repo. Only the placeholder that keeps the folder is tracked.
 !agent-harness/logs
+agent-harness/logs/*
+!agent-harness/logs/.gitkeep
 *.log
 npm-debug.log*
 yarn-debug.log*

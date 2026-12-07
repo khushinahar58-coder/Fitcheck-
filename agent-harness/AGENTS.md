@@ -114,7 +114,7 @@ or `public/` unless the student asks.
   Give the student the link to port 3000. On their own computer that's
   http://localhost:3000.
 - Run the eval: `npm run eval` (all cases) or `npm run eval -- --case A1`.
-- Save sessions and results to GitHub: `npm run save`.
+- Save eval results to GitHub: `npm run save`. Session logs stay on your machine (the repo is public).
 
 ## Turning sessions into cases
 
