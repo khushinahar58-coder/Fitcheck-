@@ -29,6 +29,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      # A failing test stops the deploy, so a broken push to main never goes live.
+      - run: npm test
+      - run: npm run test:harness
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
