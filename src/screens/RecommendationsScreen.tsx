@@ -129,30 +129,33 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
   return (
     <div className="animate-fade-in min-h-screen">
       {/* Header */}
-      <div className="px-6 pt-14 pb-4 sticky top-0 bg-cream-50/95 backdrop-blur-xl z-40">
-        <div className="flex items-center gap-3 mb-3">
+      <div className="px-6 pt-12 pb-3 sticky top-0 z-40 bg-ink-900">
+        <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="w-9 h-9 rounded-full bg-cream-200 flex items-center justify-center hover:bg-cream-300 transition-colors"
+            className="w-10 h-10 rounded-full bg-cream-50/10 border border-cream-50/15 flex items-center justify-center hover:bg-cream-50/20 transition-colors"
           >
-            <ArrowLeft size={18} className="text-ink-700" />
+            <ArrowLeft size={18} className="text-cream-50" />
           </button>
           <div className="flex items-center gap-2">
-            <OccasionIcon size={18} className="text-ink-500" />
-            <span className="text-sm text-ink-400">{occasion.label}</span>
+            <OccasionIcon size={15} className="text-gold-300" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-300">{occasion.label}</span>
           </div>
+          <span aria-hidden="true" className="gold-rule flex-1 h-px opacity-60" />
         </div>
-        <h1 className="text-[26px] font-serif text-ink-900 leading-tight">
+      </div>
+      <div className="looks-cover px-6 pt-2 pb-7 rounded-b-[2rem] shadow-[0_18px_34px_-22px_rgba(30,26,22,0.8)]">
+        <h1 className="text-[34px] font-serif text-cream-50 leading-[1.05]">
           Your {occasion.label} looks
         </h1>
-        <p className="text-sm text-ink-400 mt-1">
+        <p className="text-sm text-cream-300 mt-2">
           {allOutfits.length === 0
             ? 'No full looks yet'
             : `${occasionOutfits.length} looks built from the ${items.length} pieces you own`}
         </p>
         {weather && allOutfits.length > 0 && (
-          <p className="text-xs text-ink-400 mt-2 flex items-center gap-1.5" data-testid="reco-weather">
-            <WeatherIcon size={14} className="text-clay-500" />
+          <p className="text-xs text-cream-100 mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-50/[0.08] border border-cream-50/15" data-testid="reco-weather">
+            <WeatherIcon size={14} className="text-gold-300" />
             Chosen for today: {weather.condition.toLowerCase()}, {fmt(weather.highC)} / {fmtShort(weather.lowC)}
             {weather.rainChance >= 50 ? `, ${Math.round(weather.rainChance)}% rain` : ''}
           </p>
@@ -185,9 +188,9 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
       )}
 
       {/* Outfit selector tabs */}
-      <div className="px-6 pt-2 pb-4">
+      <div className="px-6 pt-5 pb-5">
         <div className="flex gap-2.5 overflow-x-auto no-scrollbar -mx-6 px-6">
-          {occasionOutfits.map((outfit) => {
+          {occasionOutfits.map((outfit, lookIndex) => {
             const isLiked = likedOutfits.has(outfit.id);
             const isSelected = outfit.id === selectedOutfit?.id;
             return (
@@ -199,13 +202,19 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
                   setAddedSlots([]);
                   setSwapOverrides({});
                 }}
-                className={`flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-medium transition-all duration-200 ${
+                className={`flex-shrink-0 pl-3 pr-4 py-2.5 rounded-full text-xs font-medium border transition-all duration-200 ${
                   isSelected
-                    ? 'bg-ink-900 text-cream-50'
-                    : 'bg-cream-200/60 text-ink-500 hover:bg-cream-300'
+                    ? 'bg-ink-900 border-ink-900 text-cream-50 shadow-[0_10px_20px_-10px_rgba(30,26,22,0.7)]'
+                    : 'bg-white border-cream-400 text-ink-600 hover:border-ink-300'
                 }`}
               >
                 <div className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className={`font-serif italic text-sm leading-none ${isSelected ? 'text-gold-300' : 'text-clay-500'}`}
+                  >
+                    {String(lookIndex + 1).padStart(2, '0')}
+                  </span>
                   {outfit.featured && (
                     <Sparkles
                       size={12}
@@ -223,7 +232,7 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
           {!showAll && allOutfits.length > FIRST_PAGE && (
             <button
               onClick={() => setShowAll(true)}
-              className="flex-shrink-0 px-4 py-2.5 rounded-2xl text-xs font-medium border border-dashed border-cream-400 text-ink-500 hover:border-ink-300"
+              className="flex-shrink-0 px-4 py-2.5 rounded-full text-xs font-medium border border-dashed border-ink-300 text-ink-600 hover:border-ink-500"
             >
               + {allOutfits.length - FIRST_PAGE} more looks
             </button>
@@ -235,36 +244,67 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
       {selectedOutfit && (
         <div className="px-6 pb-8 animate-scale-in" key={selectedOutfit.id}>
           {/* Outfit name & description */}
-          <div className="mb-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex-1">
-                <h2 className="text-xl font-serif text-ink-900">{selectedOutfit.name}</h2>
-                <p className="text-sm text-ink-400 mt-1 leading-relaxed" data-testid="look-reason">
-                  {edited ? 'Edited by you. The pieces below are your version of this look.' : selectedOutfit.description}
+          <div className="mb-5">
+            <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 shadow-[0_24px_44px_-22px_rgba(30,26,22,0.75)]">
+              {view === 'pieces' && effectiveItems.length > 0 && (
+                <div
+                  aria-hidden="true"
+                  className={`grid gap-0.5 h-[21rem] ${
+                    effectiveItems.length === 1 ? 'grid-cols-1' : effectiveItems.length === 2 ? 'grid-cols-2' : 'grid-cols-3 grid-rows-2'
+                  }`}
+                >
+                  {effectiveItems.slice(0, 3).map((piece, i) => (
+                    <img
+                      key={piece.id}
+                      src={piece.image}
+                      alt=""
+                      className={`w-full h-full object-cover min-h-0 ${
+                        effectiveItems.length >= 3 && i === 0 ? 'col-span-2 row-span-2' : ''
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+              <div
+                className={`${
+                  view === 'pieces' && effectiveItems.length > 0
+                    ? 'absolute inset-x-0 bottom-0 pt-24 bg-[linear-gradient(180deg,rgba(30,26,22,0)_0%,rgba(30,26,22,0.82)_55%,rgba(30,26,22,0.96)_100%)]'
+                    : 'home-cover pt-6'
+                } px-5 pb-5`}
+              >
+                <p aria-hidden="true" className="text-[10px] font-semibold uppercase tracking-[0.3em] text-gold-300">
+                  The edit · {effectiveItems.length} {effectiveItems.length === 1 ? 'piece' : 'pieces'}
                 </p>
+                <h2 className="text-[30px] leading-[1.05] font-serif text-cream-50 mt-2 pr-12 text-balance">{selectedOutfit.name}</h2>
               </div>
               <button
                 onClick={() => toggleLike(selectedOutfit.id)}
-                className="w-10 h-10 rounded-full bg-cream-200 flex items-center justify-center flex-shrink-0 hover:scale-110 transition-transform"
+                className="absolute top-4 right-4 w-11 h-11 rounded-full bg-cream-50/95 shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
               >
                 <Heart
                   size={18}
                   className={
                     likedOutfits.has(selectedOutfit.id)
                       ? 'text-clay-500 animate-pop'
-                      : 'text-ink-300'
+                      : 'text-ink-500'
                   }
                   fill={likedOutfits.has(selectedOutfit.id) ? 'currentColor' : 'none'}
                 />
               </button>
             </div>
+            <p
+              className="font-serif italic text-[17px] text-ink-700 mt-5 pl-4 border-l-2 border-gold-400 leading-relaxed"
+              data-testid="look-reason"
+            >
+              {edited ? 'Edited by you. The pieces below are your version of this look.' : selectedOutfit.description}
+            </p>
           </div>
 
           {/* Pieces or 3D figure */}
-          <div className="relative flex p-1 mb-4 rounded-2xl bg-cream-200/70" role="tablist" aria-label="How to view this look">
+          <div className="relative flex p-1 mb-5 rounded-full bg-cream-200 border border-cream-300" role="tablist" aria-label="How to view this look">
             <div
               aria-hidden="true"
-              className="tab-pill absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-xl bg-white shadow-sm"
+              className="tab-pill absolute top-1 bottom-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-ink-900 shadow-[0_8px_16px_-8px_rgba(30,26,22,0.7)]"
               style={{ transform: view === 'figure' ? 'translateX(100%)' : 'translateX(0)' }}
             />
             {([['pieces', 'Pieces', Shirt], ['figure', 'On a figure', PersonStanding]] as const).map(([id, label, Icon]) => (
@@ -273,8 +313,8 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
                 role="tab"
                 aria-selected={view === id}
                 onClick={() => setView(id)}
-                className={`relative flex-1 py-2 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
-                  view === id ? 'text-ink-900' : 'text-ink-400 hover:text-ink-600'
+                className={`relative flex-1 py-2.5 rounded-full text-xs font-semibold tracking-wide flex items-center justify-center gap-1.5 transition-colors ${
+                  view === id ? 'text-cream-50' : 'text-ink-500 hover:text-ink-800'
                 }`}
               >
                 <Icon size={14} /> {label}
@@ -290,7 +330,7 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
 
           {/* Outfit items - stacked layout */}
           <div className="space-y-3 stagger">
-            {effectiveSlots.map((slot) => {
+            {effectiveSlots.map((slot, slotIndex) => {
               const item = getItemById(items, slot.itemId);
               if (!item) return null;
               const isRarelyWorn = isRarelyWorn30(item);
@@ -300,9 +340,15 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
               return (
                 <div
                   key={`${slot.role}-${slot.itemId}`}
-                  className="flex items-center gap-3 p-3 bg-white rounded-2xl border border-cream-300/60 shadow-[0_1px_2px_rgba(45,39,34,0.04)] group"
+                  className="relative flex items-center gap-3.5 p-2.5 pr-3 bg-white rounded-[1.5rem] border border-cream-300/70 shadow-[0_14px_26px_-20px_rgba(30,26,22,0.5)] group"
                 >
-                  <div className="w-16 h-20 rounded-xl overflow-hidden bg-cream-200 flex-shrink-0">
+                  <div className="relative w-[5.25rem] h-28 rounded-2xl overflow-hidden bg-cream-200 flex-shrink-0">
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-1.5 left-1.5 z-10 w-6 h-6 rounded-full bg-ink-900/85 text-gold-300 font-serif italic text-[11px] flex items-center justify-center"
+                    >
+                      {slotIndex + 1}
+                    </span>
                     <img
                       src={item.image}
                       alt={item.name}
@@ -312,11 +358,11 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] uppercase tracking-wider text-ink-300 font-medium">
+                      <span className="text-[10px] uppercase tracking-[0.14em] text-clay-600 font-semibold">
                         {slot.role}
                       </span>
                       {isRarelyWorn && (
-                        <span className="px-1.5 py-0.5 rounded-full bg-clay-100 text-[9px] font-medium text-clay-600">
+                        <span className="px-1.5 py-0.5 rounded-full bg-clay-100 text-[9px] font-medium text-clay-700 whitespace-nowrap">
                           Rarely worn
                         </span>
                       )}
@@ -331,14 +377,14 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
                         </span>
                       )}
                     </div>
-                    <h3 className="text-sm font-medium text-ink-800 mt-0.5 truncate">
+                    <h3 className="text-[17px] leading-snug text-ink-900 mt-1 truncate">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-ink-300">
+                    <p className="text-xs text-ink-400 mt-0.5">
                       {item.brand} · {item.color}
                     </p>
                     {isRarelyWorn && (
-                      <p className="text-[10px] text-clay-400 mt-0.5">
+                      <p className="text-[11px] text-clay-600 mt-1">
                         {formatIdle(item)}
                       </p>
                     )}
@@ -347,14 +393,14 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
                   <div className="flex flex-col gap-1.5 flex-shrink-0">
                     <button
                       onClick={() => setSwapState({ role: slot.role, currentItemId: item.id })}
-                      className="px-3 py-1.5 rounded-xl bg-cream-200/70 text-ink-500 text-xs font-medium hover:bg-cream-300 transition-colors flex items-center gap-1.5"
+                      className="px-3 py-2 rounded-full border border-ink-800 text-ink-900 text-xs font-medium hover:bg-ink-900 hover:text-cream-50 transition-colors flex items-center gap-1.5"
                     >
                       <RefreshCw size={13} />
                       Swap
                     </button>
                     <button
                       onClick={() => handleRemove(slot.role)}
-                      className="px-3 py-1.5 rounded-xl bg-error-400/10 text-error-500 text-xs font-medium hover:bg-error-400/20 transition-colors flex items-center gap-1.5"
+                      className="px-3 py-2 rounded-full text-ink-500 text-xs font-medium hover:text-error-500 transition-colors flex items-center gap-1.5"
                     >
                       <Trash2 size={13} />
                       Remove
@@ -368,7 +414,7 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
           {/* Add item button */}
           <button
             onClick={() => setAddState(true)}
-            className="w-full mt-3 py-3 rounded-2xl border-2 border-dashed border-cream-400 text-ink-400 text-sm font-medium hover:border-ink-300 hover:text-ink-600 transition-all flex items-center justify-center gap-2"
+            className="w-full mt-3 py-3.5 rounded-[1.5rem] border border-dashed border-ink-300 text-ink-500 text-sm font-medium hover:border-ink-300 hover:text-ink-600 transition-all flex items-center justify-center gap-2"
           >
             <Plus size={18} />
             Add an item to this outfit
@@ -386,9 +432,9 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
               });
             }}
             disabled={effectiveSlots.length === 0}
-            className="w-full mt-6 py-4 bg-ink-900 text-cream-50 rounded-2xl text-sm font-medium hover:bg-ink-800 transition-colors flex items-center justify-center gap-2 group disabled:opacity-50"
+            className="home-cover w-full mt-6 py-[1.125rem] text-cream-50 rounded-full text-[15px] font-medium tracking-wide shadow-[0_20px_34px_-16px_rgba(30,26,22,0.8)] flex items-center justify-center gap-2.5 group disabled:opacity-50"
           >
-            <Heart size={18} fill="currentColor" />
+            <Heart size={18} fill="currentColor" className="text-gold-300" />
             I'd wear this
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </button>

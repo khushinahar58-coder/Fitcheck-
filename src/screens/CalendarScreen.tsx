@@ -275,15 +275,19 @@ export default function CalendarScreen({
   return (
     <div className="animate-fade-in">
       {/* Header */}
-      <div className="px-6 pt-14 pb-4">
-        <h1 className="text-2xl font-serif font-medium text-ink-900">Calendar</h1>
-        <p className="text-sm text-ink-400 mt-1">
+      <div className="home-cover px-6 pt-12 pb-20 rounded-b-[2.25rem]">
+        <div className="flex items-center gap-3">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.34em] text-gold-300">The planner</span>
+          <span aria-hidden="true" className="gold-rule flex-1 h-px opacity-60" />
+        </div>
+        <h1 className="text-[52px] leading-[0.95] font-serif font-medium text-cream-50 mt-6">Calendar</h1>
+        <p className="text-sm text-cream-300 mt-3 leading-relaxed max-w-[19rem]">
           Plan outfits for upcoming dates and track what you wear.
         </p>
       </div>
 
       {/* Month navigation */}
-      <div className="px-6 pb-4">
+      <div className="relative z-10 mx-5 -mt-12 mb-7 p-4 pb-5 bg-white rounded-[1.75rem] border border-cream-300/70 shadow-[0_24px_44px_-24px_rgba(30,26,22,0.55)]">
         <div className="flex items-center justify-between mb-4">
           <button
             onClick={goPrevMonth}
@@ -291,7 +295,7 @@ export default function CalendarScreen({
           >
             <ChevronLeft size={20} className="text-ink-600" />
           </button>
-          <h2 className="text-lg font-serif text-ink-900">
+          <h2 className="text-2xl font-serif text-ink-900">
             {MONTH_NAMES[viewMonth]} {viewYear}
           </h2>
           <button
@@ -305,7 +309,7 @@ export default function CalendarScreen({
         {/* Day-of-week header */}
         <div className="grid grid-cols-7 gap-1 mb-1">
           {DOW.map((d, i) => (
-            <div key={i} className="text-center text-[10px] font-medium text-ink-300 uppercase tracking-wider py-1">
+            <div key={i} className="text-center text-[10px] font-semibold text-clay-600 uppercase tracking-[0.18em] py-1">
               {d}
             </div>
           ))}
@@ -328,17 +332,17 @@ export default function CalendarScreen({
               <button
                 key={i}
                 onClick={() => { if (day.date) setSelectedDate(day.date); }}
-                className={`aspect-square rounded-xl flex flex-col items-center justify-center relative transition-all ${
+                className={`aspect-square rounded-full flex flex-col items-center justify-center relative transition-all ${
                   isSelected
-                    ? 'bg-ink-900 text-cream-50'
+                    ? 'bg-ink-900 text-cream-50 shadow-[0_10px_18px_-8px_rgba(30,26,22,0.8)]'
                     : isToday
-                    ? 'bg-cream-300 text-ink-700'
+                    ? 'ring-1 ring-gold-400 text-ink-900'
                     : hasEntries
-                    ? 'bg-cream-200/70 text-ink-700 hover:bg-cream-300'
-                    : 'text-ink-400 hover:bg-cream-200/50'
+                    ? 'bg-cream-200 text-ink-800 hover:bg-cream-300'
+                    : 'text-ink-500 hover:bg-cream-200/60'
                 }`}
               >
-                <span className={`text-xs font-medium ${isToday && !isSelected ? 'text-ink-900' : ''}`}>
+                <span className={`text-[13px] font-medium ${isToday && !isSelected ? 'text-ink-900' : ''}`}>
                   {day.dayNum}
                 </span>
                 {hasEntries && (
@@ -360,11 +364,11 @@ export default function CalendarScreen({
         <div className="flex items-center gap-4 mt-3">
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 rounded-full bg-clay-400" />
-            <span className="text-[10px] text-ink-300">Planned</span>
+            <span className="text-[10px] text-ink-500">Planned</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 rounded-full bg-sage-400" />
-            <span className="text-[10px] text-ink-300">Worn</span>
+            <span className="text-[10px] text-ink-500">Worn</span>
           </div>
         </div>
       </div>
@@ -372,23 +376,23 @@ export default function CalendarScreen({
       {/* Selected date entries */}
       <div className="px-6 pt-2 pb-8">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-medium text-ink-500 uppercase tracking-wider">
+          <h3 className="text-[22px] leading-tight text-ink-900">
             {formatLongDate(selectedDate)}
           </h3>
           {selectedEntries.length > 0 && (
-            <span className="text-xs text-ink-300">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-clay-600 flex-shrink-0">
               {selectedEntries.length} outfit{selectedEntries.length > 1 ? 's' : ''}
             </span>
           )}
         </div>
 
         {selectedEntries.length === 0 ? (
-          <div className="py-12 text-center bg-cream-200/40 rounded-2xl">
+          <div className="py-12 text-center bg-cream-200/60 border border-cream-300 rounded-[1.75rem]">
             <CalendarDays size={32} className="text-ink-300 mx-auto mb-3" />
             <p className="text-sm text-ink-400">No outfits planned for this date</p>
             <button
               onClick={() => onNavigate('home')}
-              className="mt-4 px-4 py-2 bg-ink-900 text-cream-50 rounded-xl text-xs font-medium hover:bg-ink-800 transition-colors"
+              className="mt-4 px-5 py-2.5 bg-ink-900 text-cream-50 rounded-full text-xs font-medium hover:bg-ink-800 transition-colors"
             >
               Plan an outfit
             </button>
@@ -401,13 +405,13 @@ export default function CalendarScreen({
               return (
                 <div
                   key={entry.id}
-                  className={`bg-white rounded-2xl border border-cream-300/60 shadow-[0_1px_2px_rgba(45,39,34,0.04)] ${
+                  className={`bg-white rounded-[1.75rem] border border-cream-300/70 shadow-[0_22px_40px_-24px_rgba(30,26,22,0.55)] ${
                     justWorn === entry.id ? 'worn-ring' : ''
                   }`}
                 >
                   <button
                     onClick={() => setViewingEntry(entry)}
-                    className="relative block w-full text-left rounded-t-2xl overflow-hidden"
+                    className="relative block w-full text-left rounded-t-[1.75rem] overflow-hidden"
                   >
                     {justWorn === entry.id && (
                       <span aria-hidden="true" className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
@@ -416,7 +420,7 @@ export default function CalendarScreen({
                         </span>
                       </span>
                     )}
-                    <div className="flex gap-1 h-24 bg-cream-200">
+                    <div className="flex gap-0.5 h-48 bg-cream-200">
                       {firstItems.map((slot) => {
                         const item = getItemById(items, slot.itemId);
                         if (!item) return null;
@@ -428,32 +432,32 @@ export default function CalendarScreen({
                       })}
                     </div>
                   </button>
-                  <div className="p-3">
+                  <div className="p-4">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                          <OccasionIcon size={14} className="text-ink-400" />
-                          <span className="text-xs text-ink-400">{entry.occasionLabel}</span>
+                        <div className="flex items-center gap-1.5 mb-1.5">
+                          <OccasionIcon size={14} className="text-clay-600" />
+                          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-clay-600">{entry.occasionLabel}</span>
                           {entry.worn ? (
                             <span
-                              className={`px-1.5 py-0.5 rounded-full bg-sage-100 text-[9px] font-medium text-sage-500 flex items-center gap-0.5 ${
+                              className={`px-2 py-0.5 rounded-full bg-sage-100 text-[10px] font-semibold text-[#3F5633] flex items-center gap-0.5 ${
                                 justWorn === entry.id ? 'animate-pop' : ''
                               }`}
                             >
                               <Check size={9} /> Worn
                             </span>
                           ) : (
-                            <span className="px-1.5 py-0.5 rounded-full bg-clay-100 text-[9px] font-medium text-clay-600">
+                            <span className="px-2 py-0.5 rounded-full bg-clay-100 text-[10px] font-semibold text-clay-700">
                               Planned
                             </span>
                           )}
                         </div>
-                        <h4 className="text-sm font-serif text-ink-900 truncate">{entry.outfitName}</h4>
-                        <p className="text-xs text-ink-300 mt-0.5">{entry.slots.length} pieces</p>
+                        <h4 className="text-[22px] leading-tight font-serif text-ink-900 truncate">{entry.outfitName}</h4>
+                        <p className="text-xs text-ink-400 mt-1">{entry.slots.length} pieces</p>
                       </div>
                       <button
                         onClick={() => setViewingEntry(entry)}
-                        className="px-3 py-1.5 rounded-lg bg-cream-200/70 text-ink-500 text-xs font-medium hover:bg-cream-300 transition-colors"
+                        className="px-3.5 py-2 rounded-full border border-ink-800 text-ink-900 text-xs font-medium hover:bg-ink-900 hover:text-cream-50 transition-colors"
                       >
                         Details
                       </button>
@@ -464,7 +468,7 @@ export default function CalendarScreen({
                           setJustWorn(entry.id);
                           handleMarkWorn(entry);
                         }}
-                        className="w-full mt-3 py-2.5 bg-sage-500/10 text-sage-500 rounded-xl text-xs font-medium hover:bg-sage-500/20 transition-colors flex items-center justify-center gap-1.5"
+                        className="w-full mt-4 py-3.5 bg-[linear-gradient(150deg,#4F6A3E_0%,#374C2B_100%)] text-cream-50 rounded-full text-sm font-medium shadow-[0_14px_24px_-14px_rgba(55,76,43,0.9)] flex items-center justify-center gap-1.5"
                       >
                         <Check size={14} />
                         Mark as worn

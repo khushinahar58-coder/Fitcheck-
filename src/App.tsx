@@ -185,7 +185,7 @@ function Shell({
     <AppProvider value={app}>
       <div className="min-h-screen bg-cream-100 text-ink-800 flex flex-col">
         <div className="mx-auto w-full max-w-md flex-1 flex flex-col relative bg-cream-50 min-h-screen shadow-sm">
-          <div className="flex-1 pb-20">
+          <div className="flex-1 pb-28">
             {store.storageFull && (
               <div role="alert" className="px-6 py-3 bg-clay-100 text-xs text-clay-700 leading-relaxed">
                 This browser's storage is full, so new changes may not be saved. Removing a few photos from the
@@ -313,8 +313,11 @@ function Shell({
           </div>
 
           {isMainScreen && (
-            <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-cream-50/95 backdrop-blur-xl border-t border-cream-300 z-50 safe-bottom">
-              <div className="flex items-stretch justify-around px-2 pt-2 pb-3">
+            <nav
+              className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-50 px-4 pointer-events-none"
+              style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 0.75rem)' }}
+            >
+              <div className="nav-float pointer-events-auto flex items-center justify-around px-2 py-2 rounded-[2rem] border border-cream-50/10">
                 {NAV_ITEMS.map((item) => {
                   const Icon = item.icon;
                   const isActive = screen === item.id;
@@ -324,16 +327,16 @@ function Shell({
                       <button
                         key={item.id}
                         onClick={() => navigate(item.id)}
-                        className="flex flex-col items-center gap-1 px-3"
+                        className="flex flex-col items-center gap-1 px-3 -mt-6"
                       >
                         <div
                           className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                            isActive ? 'bg-ink-900 scale-105' : 'bg-ink-900 hover:scale-105'
-                          } shadow-lg shadow-ink-900/20`}
+                            isActive ? 'scale-105' : 'hover:scale-105'
+                          } bg-[linear-gradient(140deg,#E8CD96_0%,#D4A856_55%,#B8923F_100%)] border-4 border-cream-50 shadow-lg shadow-ink-900/30`}
                         >
-                          <Icon size={22} className="text-cream-50" strokeWidth={2} />
+                          <Icon size={22} className="text-ink-900" strokeWidth={2.2} />
                         </div>
-                        <span className="text-[10px] font-medium text-ink-400">{item.label}</span>
+                        <span className="text-[10px] font-medium text-cream-300">{item.label}</span>
                       </button>
                     );
                   }
@@ -341,18 +344,18 @@ function Shell({
                     <button
                       key={item.id}
                       onClick={() => navigate(item.id)}
-                      className="flex flex-col items-center gap-1 px-3 pt-1.5 group"
+                      className="flex flex-col items-center gap-1 px-3 py-1.5 group"
                     >
                       <Icon
                         size={22}
                         className={`transition-all duration-200 ${
-                          isActive ? 'text-ink-900 scale-110' : 'text-ink-300 group-hover:text-ink-500'
+                          isActive ? 'text-gold-300 scale-110' : 'text-ink-300 group-hover:text-cream-100'
                         }`}
                         strokeWidth={isActive ? 2.2 : 1.8}
                       />
                       <span
                         className={`text-[10px] font-medium transition-colors duration-200 ${
-                          isActive ? 'text-ink-900' : 'text-ink-300'
+                          isActive ? 'text-cream-50' : 'text-ink-300'
                         }`}
                       >
                         {item.label}

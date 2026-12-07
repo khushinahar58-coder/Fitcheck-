@@ -59,6 +59,40 @@ img {
     linear-gradient(180deg, #F5F0E9 0%, #F1EAE0 58%, #E9E0D3 100%);
 }
 
+/* The dark page: warm light falling from the top right onto espresso, with a faint woven
+   texture so it reads as paper and cloth, not a flat fill. */
+.home-cover {
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(212, 168, 86, 0.30) 0%, rgba(212, 168, 86, 0) 60%),
+    radial-gradient(80% 55% at 0% 100%, rgba(166, 103, 74, 0.34) 0%, rgba(166, 103, 74, 0) 62%),
+    repeating-linear-gradient(115deg, rgba(254, 252, 250, 0.022) 0 1px, rgba(254, 252, 250, 0) 1px 7px),
+    linear-gradient(160deg, #2D2722 0%, #1E1A16 55%, #171310 100%);
+}
+
+/* The lower half of the looks masthead. The bar above it stays pinned and is flat espresso,
+   so the light here only rises from the foot of the block and the two meet without a seam. */
+.looks-cover {
+  background:
+    radial-gradient(80% 70% at 0% 100%, rgba(166, 103, 74, 0.36) 0%, rgba(166, 103, 74, 0) 62%),
+    radial-gradient(70% 60% at 100% 100%, rgba(212, 168, 86, 0.20) 0%, rgba(212, 168, 86, 0) 62%),
+    #1E1A16;
+}
+
+/* A printed page behind the looks: a thin gold rule under the masthead. */
+.gold-rule {
+  background: linear-gradient(90deg, #D4A856 0%, rgba(212, 168, 86, 0) 100%);
+}
+
+/* The floating bar at the foot of the app. */
+.nav-float {
+  background: rgba(30, 26, 22, 0.92);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    0 18px 40px -12px rgba(30, 26, 22, 0.55),
+    inset 0 1px 0 rgba(254, 252, 250, 0.10);
+}
+
 /* ---- Motion ----------------------------------------------------------------------------- */
 
 /* Every button gives a little under the finger. `scale` is its own property, so it adds to
