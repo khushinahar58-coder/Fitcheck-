@@ -163,6 +163,18 @@ function Shell({
     if (store.storageFull) track('storage_full', { where: 'store' });
   }, [store.storageFull, track]);
 
+  // While changes are unsaved, ask the browser to confirm before a refresh or close loses them,
+  // so the loss is never silent.
+  useEffect(() => {
+    if (!store.storageFull) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [store.storageFull]);
+
   const addToCalendar = useCallback(
     (from: 'look' | 'saved') => (entry: Parameters<typeof store.addOutfitToCalendar>[0]) => {
       store.addOutfitToCalendar(entry);
@@ -221,9 +233,25 @@ function Shell({
         <div className="mx-auto w-full max-w-md flex-1 flex flex-col relative bg-cream-50 min-h-screen shadow-sm">
           <div className="flex-1 pb-28">
             {store.storageFull && (
-              <div role="alert" className="px-6 py-3 bg-clay-100 text-xs text-clay-700 leading-relaxed">
-                This browser's storage is full, so new changes may not be saved. Removing a few photos from the
-                wardrobe frees space.
+              // Sticky so it stays in view on long screens until the save succeeds again.
+              <div
+                role="alert"
+                data-testid="storage-full"
+                className="sticky top-0 z-[55] px-6 py-3 bg-clay-100 border-b border-clay-200 text-xs text-clay-700 leading-relaxed"
+              >
+                <p>
+                  <strong className="font-semibold">Not saved.</strong> This browser's storage is full, so your latest
+                  changes will be lost if you refresh or close the app. Remove a few pieces with photos you added and
+                  FitCheck saves again on its own.
+                </p>
+                {screen !== 'wardrobe' && (
+                  <button
+                    onClick={() => navigate('wardrobe')}
+                    className="mt-2 px-3 py-1.5 rounded-full bg-ink-900 text-cream-50 text-[11px] font-medium"
+                  >
+                    Open Wardrobe
+                  </button>
+                )}
               </div>
             )}
             {screen === 'home' && (

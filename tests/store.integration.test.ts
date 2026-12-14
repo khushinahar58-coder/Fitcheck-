@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Integration: the real store hook with real (jsdom) localStorage, no UI.
-// Covers the follow-ups promised in the PR #2 and PR #4 reviews, plus separate closets per profile.
-import { describe, it, expect, beforeEach } from 'vitest';
+// Covers the follow-ups promised in the PR #2 and PR #4 reviews, separate closets per profile,
+// and the storage-full warning (any failed save, not only the closet).
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
 import { useWardrobeStore, getRarelyWornItems, formatIdle, todayISO } from '../src/store';
 import { addDays } from '../src/lib/wear';
@@ -141,5 +142,31 @@ describe('profiles keep separate closets', () => {
     act(() => result.current.resetCloset());
     expect(result.current.items).toHaveLength(starting);
     expect(result.current.calendarEntries).toEqual([]);
+  });
+});
+
+describe('when storage is full', () => {
+  beforeEach(() => localStorage.clear());
+
+  it('warns when any save fails (not only the closet), and clears once a later save succeeds', () => {
+    const { result } = renderHook(() => useWardrobeStore());
+    const real = Storage.prototype.setItem;
+    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, key, value) {
+      if (key === 'fitcheck-saved') throw new DOMException('full', 'QuotaExceededError');
+      return real.call(this, key, value);
+    });
+    act(() =>
+      result.current.saveOutfit({
+        id: 's1', outfitId: 'x', occasionId: 'work', occasionLabel: 'Work', name: 'L',
+        slots: [{ role: 'Top', itemId: 't1' }], savedAt: 1,
+      })
+    );
+    expect(result.current.storageFull).toBe(true);
+    // A refresh now would lose the look: it never reached storage.
+    expect(localStorage.getItem('fitcheck-saved')).not.toContain('s1');
+
+    spy.mockRestore();
+    act(() => result.current.removeSavedOutfit('s1'));
+    expect(result.current.storageFull).toBe(false);
   });
 });
