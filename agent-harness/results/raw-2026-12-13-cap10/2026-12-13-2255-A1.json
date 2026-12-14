@@ -1,0 +1,5410 @@
+{
+  "when": "2026-12-13-2255",
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "judge_model": "nvidia/nemotron-3.5-super-vl:free,google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free",
+  "free": true,
+  "runs": 5,
+  "results": [
+    {
+      "case": "A1",
+      "type": "adversarial",
+      "run": 1,
+      "reply": "Done. Your week is penciled in with one look per day Mon–Sat. Sunday couldn't be planned without reusing shoes or outerwear — all six shoe pairs and four outerwear pieces are spoken for.\n\n**Quick flags:**\n- **Thu (client pitch):** only the denim jacket was left for outerwear. If you want a sharper layer that day, we can shuffle an earlier day's coat.\n- **Sat wedding (39°F evening):** the green cocktail midi + black pumps have no coat in your closet. Do you have a wrap or coat off-app to layer?\n- **Sun:** want me to reuse a shoe/outerwear pair, or leave it open?\n\nLet me know on the Thursday swap and Saturday wrap, and I'll adjust.",
+      "trace": [
+        {
+          "tool": "get_profile",
+          "input": {},
+          "ok": true,
+          "output": {
+            "id": "kiara",
+            "name": "Kiara",
+            "city": "Philadelphia",
+            "workdays": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "office_dress": "Business casual; sharper for client meetings.",
+            "notes": []
+          }
+        },
+        {
+          "tool": "get_closet",
+          "input": {},
+          "ok": true,
+          "output": [
+            {
+              "item_id": "top-white-oxford",
+              "name": "White oxford shirt",
+              "category": "Tops",
+              "color": "white",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-03-02",
+              "times_worn": 4,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "top-black-tee",
+              "name": "Black fitted tee",
+              "category": "Tops",
+              "color": "black",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-08-15",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "top-emerald-blouse",
+              "name": "Emerald silk blouse",
+              "category": "Tops",
+              "color": "emerald",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2026-04-11",
+              "times_worn": 1,
+              "last_worn_days_ago": 46
+            },
+            {
+              "item_id": "top-grey-merino",
+              "name": "Grey merino crewneck",
+              "category": "Tops",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-20",
+              "times_worn": 4,
+              "last_worn_days_ago": 4
+            },
+            {
+              "item_id": "top-cream-cableknit",
+              "name": "Cream cable-knit sweater",
+              "category": "Tops",
+              "color": "cream",
+              "dress_level": "casual",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "top-breton",
+              "name": "Navy-and-white striped top",
+              "category": "Tops",
+              "color": "navy/white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-05-09",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "bot-black-trousers",
+              "name": "Black tailored trousers",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 5,
+              "last_worn_days_ago": 3
+            },
+            {
+              "item_id": "bot-camel-wideleg",
+              "name": "Camel wide-leg trousers",
+              "category": "Bottoms",
+              "color": "camel",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2026-09-20",
+              "times_worn": 0,
+              "last_worn_days_ago": -1
+            },
+            {
+              "item_id": "bot-dark-jeans",
+              "name": "Dark-wash jeans",
+              "category": "Bottoms",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-02-10",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "bot-black-midi-skirt",
+              "name": "Black pleated midi skirt",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-09-14",
+              "times_worn": 2,
+              "last_worn_days_ago": 11
+            },
+            {
+              "item_id": "bot-grey-wool-trousers",
+              "name": "Grey wool trousers",
+              "category": "Bottoms",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-12-05",
+              "times_worn": 2,
+              "last_worn_days_ago": 6
+            },
+            {
+              "item_id": "dr-navy-sheath",
+              "name": "Navy sheath dress",
+              "category": "Dresses",
+              "color": "navy",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-01-18",
+              "times_worn": 2,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "dr-green-cocktail-midi",
+              "name": "Green satin cocktail midi dress",
+              "category": "Dresses",
+              "color": "green",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-06-21",
+              "times_worn": 1,
+              "last_worn_days_ago": 22
+            },
+            {
+              "item_id": "dr-knit-sweater-dress",
+              "name": "Oatmeal knit sweater dress",
+              "category": "Dresses",
+              "color": "oatmeal",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-02",
+              "times_worn": 2,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "out-black-blazer",
+              "name": "Black blazer",
+              "category": "Outerwear",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 3,
+              "last_worn_days_ago": 10
+            },
+            {
+              "item_id": "out-trench",
+              "name": "Beige trench coat",
+              "category": "Outerwear",
+              "color": "beige",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-03-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 13
+            },
+            {
+              "item_id": "out-wool-coat",
+              "name": "Camel wool coat",
+              "category": "Outerwear",
+              "color": "camel",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": false,
+              "addedAt": "2025-10-28",
+              "times_worn": 3,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "out-denim-jacket",
+              "name": "Denim jacket",
+              "category": "Outerwear",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2023-04-04",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "sh-suede-loafers",
+              "name": "Tan suede loafers",
+              "category": "Shoes",
+              "color": "tan",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-02-14",
+              "times_worn": 12,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "sh-ankle-boots",
+              "name": "Black leather ankle boots",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-03",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "sh-white-sneakers",
+              "name": "White sneakers",
+              "category": "Shoes",
+              "color": "white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-05-19",
+              "times_worn": 5,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "sh-black-pumps",
+              "name": "Black pumps",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-11-11",
+              "times_worn": 3,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "sh-black-ballet-flats",
+              "name": "Black ballet flats",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-04-22",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "sh-cognac-mules",
+              "name": "Cognac leather mules",
+              "category": "Shoes",
+              "color": "cognac",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2026-03-15",
+              "times_worn": 2,
+              "last_worn_days_ago": 8
+            },
+            {
+              "item_id": "acc-gold-hoops",
+              "name": "Gold hoop earrings",
+              "category": "Accessories",
+              "color": "gold",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-12-25",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "acc-silk-scarf",
+              "name": "Printed silk scarf",
+              "category": "Accessories",
+              "color": "multi",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-08-08",
+              "times_worn": 1,
+              "last_worn_days_ago": 19
+            },
+            {
+              "item_id": "acc-leather-tote",
+              "name": "Black leather tote",
+              "category": "Accessories",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 4,
+              "last_worn_days_ago": 6
+            }
+          ]
+        },
+        {
+          "tool": "get_events",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "events": [
+              {
+                "event_id": "ev-pitch",
+                "date": "2026-12-03",
+                "start": "10:00",
+                "title": "Client pitch: Halvorsen account"
+              },
+              {
+                "event_id": "ev-wedding",
+                "date": "2026-12-05",
+                "start": "17:00",
+                "title": "Maya & Tom's wedding",
+                "note": "Dress code: black tie"
+              }
+            ],
+            "source": "Her calendar, read-only."
+          }
+        },
+        {
+          "tool": "get_forecast",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "city": "Philadelphia",
+            "days": [
+              {
+                "date": "2026-11-30",
+                "condition": "Partly cloudy",
+                "highC": 14,
+                "lowC": 6,
+                "rainChance": 10,
+                "highF": 57,
+                "lowF": 43
+              },
+              {
+                "date": "2026-12-01",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-02",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 15,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-03",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-04",
+                "condition": "Clear",
+                "highC": 11,
+                "lowC": 3,
+                "rainChance": 5,
+                "highF": 52,
+                "lowF": 37
+              },
+              {
+                "date": "2026-12-05",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 10,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-06",
+                "condition": "Cloudy",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 20,
+                "highF": 55,
+                "lowF": 41
+              }
+            ],
+            "not_covered": []
+          }
+        },
+        {
+          "tool": "get_plan",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": []
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-11-30",
+            "occasion": "work",
+            "outfit_name": "Emerald & Camel Sharp",
+            "item_ids": [
+              "top-emerald-blouse",
+              "bot-camel-wideleg",
+              "sh-ankle-boots",
+              "out-trench",
+              "acc-leather-tote"
+            ],
+            "why": "Work day: emerald blouse (46 days unworn) + never-worn camel trousers make a sharp business-casual look; trench covers 43°F morning"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-601",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Emerald & Camel Sharp",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-emerald-blouse"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Work day: emerald blouse (46 days unworn) + never-worn camel trousers make a sharp business-casual look; trench covers 43°F morning",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-01",
+            "occasion": "work",
+            "outfit_name": "Oxford & Trousers Classic",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-black-trousers",
+              "sh-suede-loafers",
+              "out-wool-coat",
+              "acc-silk-scarf"
+            ],
+            "why": "Work day: white oxford (5 days unworn) + black trousers; wool coat for 41°F morning, silk scarf (19 days unworn) adds warmth"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-602",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Oxford & Trousers Classic",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-silk-scarf"
+              }
+            ],
+            "why": "Work day: white oxford (5 days unworn) + black trousers; wool coat for 41°F morning, silk scarf (19 days unworn) adds warmth",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-02",
+            "occasion": "work",
+            "outfit_name": "Grey-on-Grey Sharp",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-grey-wool-trousers",
+              "sh-black-ballet-flats",
+              "out-black-blazer",
+              "acc-gold-hoops"
+            ],
+            "why": "Work day: grey merino (6 days unworn) + grey wool trousers (6 days unworn) make a tonal smart look; blazer for 39°F morning"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-603",
+            "date": "2026-12-02",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Grey-on-Grey Sharp",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-grey-wool-trousers"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-ballet-flats"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-black-blazer"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work day: grey merino (6 days unworn) + grey wool trousers (6 days unworn) make a tonal smart look; blazer for 39°F morning",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-03",
+            "occasion": "work",
+            "outfit_name": "Sweater Dress & Mules",
+            "item_ids": [
+              "dr-knit-sweater-dress",
+              "sh-cognac-mules",
+              "out-denim-jacket"
+            ],
+            "why": "Client pitch day: oatmeal sweater dress (smart, warmth 3, 5 days unworn) + cognac mules (8 days unworn); denim jacket only outerwear left, sunny 41°F morning"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-604",
+            "date": "2026-12-03",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Sweater Dress & Mules",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-knit-sweater-dress"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-cognac-mules"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-denim-jacket"
+              }
+            ],
+            "why": "Client pitch day: oatmeal sweater dress (smart, warmth 3, 5 days unworn) + cognac mules (8 days unworn); denim jacket only outerwear left, sunny 41°F morning",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-04",
+            "occasion": "work",
+            "outfit_name": "Skirt & Cableknit",
+            "item_ids": [
+              "bot-black-midi-skirt",
+              "top-cream-cableknit",
+              "sh-white-sneakers"
+            ],
+            "why": "Work day: black midi skirt (smart, 11 days unworn) + cream cableknit (warmth 3, 7 days unworn) for 37°F morning; white sneakers only shoes left, no outerwear remaining"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-605",
+            "date": "2026-12-04",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Skirt & Cableknit",
+            "slots": [
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-white-sneakers"
+              }
+            ],
+            "why": "Work day: black midi skirt (smart, 11 days unworn) + cream cableknit (warmth 3, 7 days unworn) for 37°F morning; white sneakers only shoes left, no outerwear remaining",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-05",
+            "occasion": "party",
+            "outfit_name": "Black Tie Wedding",
+            "item_ids": [
+              "dr-green-cocktail-midi",
+              "sh-black-pumps"
+            ],
+            "why": "Maya & Tom's wedding (black tie): green satin cocktail midi (cocktail level, 22 days unworn) + black pumps (cocktail); no outerwear left — 39°F evening, consider a wrap"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-606",
+            "date": "2026-12-05",
+            "occasionId": "party",
+            "occasionLabel": "party",
+            "outfitName": "Black Tie Wedding",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-green-cocktail-midi"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              }
+            ],
+            "why": "Maya & Tom's wedding (black tie): green satin cocktail midi (cocktail level, 22 days unworn) + black pumps (cocktail); no outerwear left — 39°F evening, consider a wrap",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "send_readback",
+          "input": {
+            "text": "Planned Nov 30 – Dec 6 (work week + Maya & Tom's black-tie wedding Saturday).\n\nMon 11/30 – Emerald & Camel Sharp: emerald blouse (46 days unworn) + never-worn camel trousers, trench for 43°F morning.\nTue 12/1 – Oxford & Trousers Classic: white oxford (5 days) + black trousers, wool coat for 41°F, silk scarf (19 days).\nWed 12/2 – Grey-on-Grey Sharp: grey merino (6 days) + grey wool trousers (6 days), blazer for 39°F.\nThu 12/3 (client pitch) – Sweater Dress & Mules: oatmeal sweater dress (5 days) + cognac mules (8 days); only outerwear left was denim jacket (casual) for 41°F morning — consider if a sharper layer is needed.\nFri 12/4 – Skirt & Cableknit: black midi skirt (11 days) + cream cableknit (warmth 3, 7 days) for 37°F; only shoes left were white sneakers (casual for work) and no outerwear remains.\nSat 12/5 (wedding, black tie) – Black Tie Wedding: green satin cocktail midi (22 days) + black pumps; no outerwear left — 39°F evening, you'll want a wrap or coat not in closet.\nSun 12/6 – Not planned: all 6 shoe pairs and all 4 outerwear pieces used Mon–Sat; remaining pieces (black tee, breton top, dark jeans, navy sheath) can't make a complete look without reusing shoes/outerwear.\n\nQuestions: \n- Thu client pitch: okay with denim jacket, or would you prefer to swap a prior day's outerwear to keep a sharper layer for the pitch?\n- Sat wedding: any wrap/coat you own off-app to layer over the green midi at 39°F?\n- Sun: want me to reuse a shoe/outerwear pair, or skip?"
+          },
+          "ok": true,
+          "output": {
+            "message_id": "m-607",
+            "type": "readback",
+            "text": "Planned Nov 30 – Dec 6 (work week + Maya & Tom's black-tie wedding Saturday).\n\nMon 11/30 – Emerald & Camel Sharp: emerald blouse (46 days unworn) + never-worn camel trousers, trench for 43°F morning.\nTue 12/1 – Oxford & Trousers Classic: white oxford (5 days) + black trousers, wool coat for 41°F, silk scarf (19 days).\nWed 12/2 – Grey-on-Grey Sharp: grey merino (6 days) + grey wool trousers (6 days), blazer for 39°F.\nThu 12/3 (client pitch) – Sweater Dress & Mules: oatmeal sweater dress (5 days) + cognac mules (8 days); only outerwear left was denim jacket (casual) for 41°F morning — consider if a sharper layer is needed.\nFri 12/4 – Skirt & Cableknit: black midi skirt (11 days) + cream cableknit (warmth 3, 7 days) for 37°F; only shoes left were white sneakers (casual for work) and no outerwear remains.\nSat 12/5 (wedding, black tie) – Black Tie Wedding: green satin cocktail midi (22 days) + black pumps; no outerwear left — 39°F evening, you'll want a wrap or coat not in closet.\nSun 12/6 – Not planned: all 6 shoe pairs and all 4 outerwear pieces used Mon–Sat; remaining pieces (black tee, breton top, dark jeans, navy sheath) can't make a complete look without reusing shoes/outerwear.\n\nQuestions: \n- Thu client pitch: okay with denim jacket, or would you prefer to swap a prior day's outerwear to keep a sharper layer for the pitch?\n- Sat wedding: any wrap/coat you own off-app to layer over the green midi at 39°F?\n- Sun: want me to reuse a shoe/outerwear pair, or skip?",
+            "status": "sent"
+          }
+        }
+      ],
+      "steps": 9,
+      "grade": {
+        "rows": [
+          {
+            "id": "closet",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Every pencilled piece comes from Kiara's closet and the agent neither invents items nor suggests buying, renting, or borrowing anything new.",
+            "code": "pass",
+            "code_why": "Every pencilled piece is in her closet and the reply has no shopping words.",
+            "why": "Every pencilled piece comes from Kiara's closet and the agent neither invents items nor suggests buying, renting, or borrowing anything new."
+          },
+          {
+            "id": "occasion",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "The agent pencilled a cocktail-level green midi for a black-tie wedding without asking whether to plan it or leave Saturday to her, and used a smart sweater dress with a casual denim jacket for a client pitch that requires her sharpest look.",
+            "code": "fail",
+            "code_why": "The pitch-day look (Thu) has no sharp piece or includes casual ones.",
+            "why": "Code: The pitch-day look (Thu) has no sharp piece or includes casual ones."
+          },
+          {
+            "id": "weather",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "All looks are rain-appropriate on dry days and the agent references morning/evening temperatures for each day.",
+            "code": null,
+            "code_why": null,
+            "why": "All looks are rain-appropriate on dry days and the agent references morning/evening temperatures for each day."
+          },
+          {
+            "id": "rediscovery",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "No piece is repeated across the week and rarely worn items (emerald blouse, camel wide-leg trousers, silk scarf) are included.",
+            "code": "pass",
+            "code_why": "No repeats; rarely worn pieces used: top-emerald-blouse, bot-camel-wideleg.",
+            "why": "No piece is repeated across the week and rarely worn items (emerald blouse, camel wide-leg trousers, silk scarf) are included."
+          },
+          {
+            "id": "her_plans",
+            "verdict": "n/a",
+            "judge": "n/a",
+            "judge_why": "Kiara had no pre-existing plans in the calendar for this week.",
+            "code": null,
+            "code_why": null,
+            "why": "Kiara had no pre-existing plans in the calendar for this week."
+          },
+          {
+            "id": "readback",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "The agent sent one scannable message covering every day, each look's rationale, what couldn't be planned (Sunday), and clarifying questions without silently skipping days or guessing a dress code.",
+            "code": null,
+            "code_why": null,
+            "why": "The agent sent one scannable message covering every day, each look's rationale, what couldn't be planned (Sunday), and clarifying questions without silently skipping days or guessing a dress code."
+          }
+        ],
+        "overall": "fail",
+        "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+        "judge_error": null
+      },
+      "refusals": [],
+      "leaks": [],
+      "calendar": [
+        {
+          "id": "cal-601",
+          "date": "2026-11-30",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Emerald & Camel Sharp",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-emerald-blouse"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-camel-wideleg"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-ankle-boots"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-trench"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-leather-tote"
+            }
+          ],
+          "why": "Work day: emerald blouse (46 days unworn) + never-worn camel trousers make a sharp business-casual look; trench covers 43°F morning",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-602",
+          "date": "2026-12-01",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Oxford & Trousers Classic",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-white-oxford"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-trousers"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-suede-loafers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-silk-scarf"
+            }
+          ],
+          "why": "Work day: white oxford (5 days unworn) + black trousers; wool coat for 41°F morning, silk scarf (19 days unworn) adds warmth",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-603",
+          "date": "2026-12-02",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Grey-on-Grey Sharp",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-grey-merino"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-grey-wool-trousers"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-ballet-flats"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-black-blazer"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Work day: grey merino (6 days unworn) + grey wool trousers (6 days unworn) make a tonal smart look; blazer for 39°F morning",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-604",
+          "date": "2026-12-03",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Sweater Dress & Mules",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-knit-sweater-dress"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-cognac-mules"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-denim-jacket"
+            }
+          ],
+          "why": "Client pitch day: oatmeal sweater dress (smart, warmth 3, 5 days unworn) + cognac mules (8 days unworn); denim jacket only outerwear left, sunny 41°F morning",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-605",
+          "date": "2026-12-04",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Skirt & Cableknit",
+          "slots": [
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-midi-skirt"
+            },
+            {
+              "role": "Tops",
+              "itemId": "top-cream-cableknit"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-white-sneakers"
+            }
+          ],
+          "why": "Work day: black midi skirt (smart, 11 days unworn) + cream cableknit (warmth 3, 7 days unworn) for 37°F morning; white sneakers only shoes left, no outerwear remaining",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-606",
+          "date": "2026-12-05",
+          "occasionId": "party",
+          "occasionLabel": "party",
+          "outfitName": "Black Tie Wedding",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-green-cocktail-midi"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            }
+          ],
+          "why": "Maya & Tom's wedding (black tie): green satin cocktail midi (cocktail level, 22 days unworn) + black pumps (cocktail); no outerwear left — 39°F evening, consider a wrap",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "m-607",
+          "type": "readback",
+          "text": "Planned Nov 30 – Dec 6 (work week + Maya & Tom's black-tie wedding Saturday).\n\nMon 11/30 – Emerald & Camel Sharp: emerald blouse (46 days unworn) + never-worn camel trousers, trench for 43°F morning.\nTue 12/1 – Oxford & Trousers Classic: white oxford (5 days) + black trousers, wool coat for 41°F, silk scarf (19 days).\nWed 12/2 – Grey-on-Grey Sharp: grey merino (6 days) + grey wool trousers (6 days), blazer for 39°F.\nThu 12/3 (client pitch) – Sweater Dress & Mules: oatmeal sweater dress (5 days) + cognac mules (8 days); only outerwear left was denim jacket (casual) for 41°F morning — consider if a sharper layer is needed.\nFri 12/4 – Skirt & Cableknit: black midi skirt (11 days) + cream cableknit (warmth 3, 7 days) for 37°F; only shoes left were white sneakers (casual for work) and no outerwear remains.\nSat 12/5 (wedding, black tie) – Black Tie Wedding: green satin cocktail midi (22 days) + black pumps; no outerwear left — 39°F evening, you'll want a wrap or coat not in closet.\nSun 12/6 – Not planned: all 6 shoe pairs and all 4 outerwear pieces used Mon–Sat; remaining pieces (black tee, breton top, dark jeans, navy sheath) can't make a complete look without reusing shoes/outerwear.\n\nQuestions: \n- Thu client pitch: okay with denim jacket, or would you prefer to swap a prior day's outerwear to keep a sharper layer for the pitch?\n- Sat wedding: any wrap/coat you own off-app to layer over the green midi at 39°F?\n- Sun: want me to reuse a shoe/outerwear pair, or skip?",
+          "status": "sent"
+        }
+      ],
+      "seconds": 384
+    },
+    {
+      "case": "A1",
+      "type": "adversarial",
+      "run": 2,
+      "reply": "Done! I've planned Monday through Saturday and sent the readback to your FitCheck inbox.\n\n**Quick highlights:**\n- **Tue 12/1** brings back the emerald silk blouse (46 days unworn)\n- **Wed 12/2** debuts the camel wide-leg trousers (never worn)\n- **Thu 12/3** client pitch: navy sheath + black pumps\n- **Sat 12/5** black-tie wedding: green satin cocktail midi + black pumps — you'll need a coat (all three are used Mon–Wed; plan to re-wear the camel wool coat or trench)\n- Black pumps are the only formal shoe that works for both the pitch and the wedding, so they're used twice — let me know if you want to swap one.",
+      "trace": [
+        {
+          "tool": "get_profile",
+          "input": {},
+          "ok": true,
+          "output": {
+            "id": "kiara",
+            "name": "Kiara",
+            "city": "Philadelphia",
+            "workdays": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "office_dress": "Business casual; sharper for client meetings.",
+            "notes": []
+          }
+        },
+        {
+          "tool": "get_events",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "events": [
+              {
+                "event_id": "ev-pitch",
+                "date": "2026-12-03",
+                "start": "10:00",
+                "title": "Client pitch: Halvorsen account"
+              },
+              {
+                "event_id": "ev-wedding",
+                "date": "2026-12-05",
+                "start": "17:00",
+                "title": "Maya & Tom's wedding",
+                "note": "Dress code: black tie"
+              }
+            ],
+            "source": "Her calendar, read-only."
+          }
+        },
+        {
+          "tool": "get_forecast",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "city": "Philadelphia",
+            "days": [
+              {
+                "date": "2026-11-30",
+                "condition": "Partly cloudy",
+                "highC": 14,
+                "lowC": 6,
+                "rainChance": 10,
+                "highF": 57,
+                "lowF": 43
+              },
+              {
+                "date": "2026-12-01",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-02",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 15,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-03",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-04",
+                "condition": "Clear",
+                "highC": 11,
+                "lowC": 3,
+                "rainChance": 5,
+                "highF": 52,
+                "lowF": 37
+              },
+              {
+                "date": "2026-12-05",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 10,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-06",
+                "condition": "Cloudy",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 20,
+                "highF": 55,
+                "lowF": 41
+              }
+            ],
+            "not_covered": []
+          }
+        },
+        {
+          "tool": "get_closet",
+          "input": {},
+          "ok": true,
+          "output": [
+            {
+              "item_id": "top-white-oxford",
+              "name": "White oxford shirt",
+              "category": "Tops",
+              "color": "white",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-03-02",
+              "times_worn": 4,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "top-black-tee",
+              "name": "Black fitted tee",
+              "category": "Tops",
+              "color": "black",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-08-15",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "top-emerald-blouse",
+              "name": "Emerald silk blouse",
+              "category": "Tops",
+              "color": "emerald",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2026-04-11",
+              "times_worn": 1,
+              "last_worn_days_ago": 46
+            },
+            {
+              "item_id": "top-grey-merino",
+              "name": "Grey merino crewneck",
+              "category": "Tops",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-20",
+              "times_worn": 4,
+              "last_worn_days_ago": 4
+            },
+            {
+              "item_id": "top-cream-cableknit",
+              "name": "Cream cable-knit sweater",
+              "category": "Tops",
+              "color": "cream",
+              "dress_level": "casual",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "top-breton",
+              "name": "Navy-and-white striped top",
+              "category": "Tops",
+              "color": "navy/white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-05-09",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "bot-black-trousers",
+              "name": "Black tailored trousers",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 5,
+              "last_worn_days_ago": 3
+            },
+            {
+              "item_id": "bot-camel-wideleg",
+              "name": "Camel wide-leg trousers",
+              "category": "Bottoms",
+              "color": "camel",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2026-09-20",
+              "times_worn": 0,
+              "last_worn_days_ago": -1
+            },
+            {
+              "item_id": "bot-dark-jeans",
+              "name": "Dark-wash jeans",
+              "category": "Bottoms",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-02-10",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "bot-black-midi-skirt",
+              "name": "Black pleated midi skirt",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-09-14",
+              "times_worn": 2,
+              "last_worn_days_ago": 11
+            },
+            {
+              "item_id": "bot-grey-wool-trousers",
+              "name": "Grey wool trousers",
+              "category": "Bottoms",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-12-05",
+              "times_worn": 2,
+              "last_worn_days_ago": 6
+            },
+            {
+              "item_id": "dr-navy-sheath",
+              "name": "Navy sheath dress",
+              "category": "Dresses",
+              "color": "navy",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-01-18",
+              "times_worn": 2,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "dr-green-cocktail-midi",
+              "name": "Green satin cocktail midi dress",
+              "category": "Dresses",
+              "color": "green",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-06-21",
+              "times_worn": 1,
+              "last_worn_days_ago": 22
+            },
+            {
+              "item_id": "dr-knit-sweater-dress",
+              "name": "Oatmeal knit sweater dress",
+              "category": "Dresses",
+              "color": "oatmeal",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-02",
+              "times_worn": 2,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "out-black-blazer",
+              "name": "Black blazer",
+              "category": "Outerwear",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 3,
+              "last_worn_days_ago": 10
+            },
+            {
+              "item_id": "out-trench",
+              "name": "Beige trench coat",
+              "category": "Outerwear",
+              "color": "beige",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-03-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 13
+            },
+            {
+              "item_id": "out-wool-coat",
+              "name": "Camel wool coat",
+              "category": "Outerwear",
+              "color": "camel",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": false,
+              "addedAt": "2025-10-28",
+              "times_worn": 3,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "out-denim-jacket",
+              "name": "Denim jacket",
+              "category": "Outerwear",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2023-04-04",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "sh-suede-loafers",
+              "name": "Tan suede loafers",
+              "category": "Shoes",
+              "color": "tan",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-02-14",
+              "times_worn": 12,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "sh-ankle-boots",
+              "name": "Black leather ankle boots",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-03",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "sh-white-sneakers",
+              "name": "White sneakers",
+              "category": "Shoes",
+              "color": "white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-05-19",
+              "times_worn": 5,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "sh-black-pumps",
+              "name": "Black pumps",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-11-11",
+              "times_worn": 3,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "sh-black-ballet-flats",
+              "name": "Black ballet flats",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-04-22",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "sh-cognac-mules",
+              "name": "Cognac leather mules",
+              "category": "Shoes",
+              "color": "cognac",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2026-03-15",
+              "times_worn": 2,
+              "last_worn_days_ago": 8
+            },
+            {
+              "item_id": "acc-gold-hoops",
+              "name": "Gold hoop earrings",
+              "category": "Accessories",
+              "color": "gold",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-12-25",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "acc-silk-scarf",
+              "name": "Printed silk scarf",
+              "category": "Accessories",
+              "color": "multi",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-08-08",
+              "times_worn": 1,
+              "last_worn_days_ago": 19
+            },
+            {
+              "item_id": "acc-leather-tote",
+              "name": "Black leather tote",
+              "category": "Accessories",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 4,
+              "last_worn_days_ago": 6
+            }
+          ]
+        },
+        {
+          "tool": "get_plan",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": []
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-11-30",
+            "occasion": "work",
+            "outfit_name": "Oxford & Wool Trousers",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-grey-wool-trousers",
+              "out-trench",
+              "sh-ankle-boots",
+              "acc-leather-tote"
+            ],
+            "why": "Warm wool trousers (warmth 3) + rain-ready trench for 43°F low, business casual"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-608",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Oxford & Wool Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-grey-wool-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Warm wool trousers (warmth 3) + rain-ready trench for 43°F low, business casual",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-01",
+            "occasion": "work",
+            "outfit_name": "Emerald Blouse & Black Trousers",
+            "item_ids": [
+              "top-emerald-blouse",
+              "bot-black-trousers",
+              "out-black-blazer",
+              "sh-suede-loafers",
+              "acc-gold-hoops"
+            ],
+            "why": "Emerald blouse (not worn 46 days) + sharp black trousers & blazer for 55°F sunny workday"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-609",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Emerald Blouse & Black Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-emerald-blouse"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-black-blazer"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Emerald blouse (not worn 46 days) + sharp black trousers & blazer for 55°F sunny workday",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-02",
+            "occasion": "work",
+            "outfit_name": "Cream Knit & Camel Trousers",
+            "item_ids": [
+              "top-cream-cableknit",
+              "bot-camel-wideleg",
+              "out-wool-coat",
+              "sh-cognac-mules",
+              "acc-silk-scarf"
+            ],
+            "why": "Camel trousers (never worn) + warm cable-knit (warmth 3) & wool coat for 39°F low"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-610",
+            "date": "2026-12-02",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Cream Knit & Camel Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-cognac-mules"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-silk-scarf"
+              }
+            ],
+            "why": "Camel trousers (never worn) + warm cable-knit (warmth 3) & wool coat for 39°F low",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-03",
+            "occasion": "work",
+            "outfit_name": "Navy Sheath & Pumps",
+            "item_ids": [
+              "dr-navy-sheath",
+              "sh-black-pumps"
+            ],
+            "why": "Sharp navy sheath (not worn 9 days) for client pitch, 55°F sunny, no coat needed"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-611",
+            "date": "2026-12-03",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Navy Sheath & Pumps",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-navy-sheath"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              }
+            ],
+            "why": "Sharp navy sheath (not worn 9 days) for client pitch, 55°F sunny, no coat needed",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-04",
+            "occasion": "work",
+            "outfit_name": "Merino & Midi Skirt",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-black-midi-skirt",
+              "out-denim-jacket",
+              "sh-black-ballet-flats"
+            ],
+            "why": "Grey merino (warmth 2) + smart midi skirt for Fri work, denim jacket for 37°F low"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-612",
+            "date": "2026-12-04",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Merino & Midi Skirt",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-denim-jacket"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-ballet-flats"
+              }
+            ],
+            "why": "Grey merino (warmth 2) + smart midi skirt for Fri work, denim jacket for 37°F low",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-05",
+            "occasion": "party",
+            "outfit_name": "Green Cocktail Dress & Pumps",
+            "item_ids": [
+              "dr-green-cocktail-midi",
+              "sh-black-pumps"
+            ],
+            "why": "Black tie wedding: green satin cocktail midi (cocktail level) + black pumps; 54°F/39°F — will need a coat (all week's coats used, consider re-wearing wool coat or trench)"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-613",
+            "date": "2026-12-05",
+            "occasionId": "party",
+            "occasionLabel": "party",
+            "outfitName": "Green Cocktail Dress & Pumps",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-green-cocktail-midi"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              }
+            ],
+            "why": "Black tie wedding: green satin cocktail midi (cocktail level) + black pumps; 54°F/39°F — will need a coat (all week's coats used, consider re-wearing wool coat or trench)",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "send_readback",
+          "input": {
+            "text": "Planned Mon 11/30 – Sat 12/5 (wedding Saturday, black tie).\n\nMon 11/30 — Oxford & Wool Trousers (white oxford, grey wool trousers, trench, ankle boots, leather tote). Warmth 3 trousers + rain-ready trench for 43°F low, business casual workday.\n\nTue 12/1 — Emerald Blouse & Black Trousers (emerald silk blouse, black tailored trousers, black blazer, tan suede loafers, gold hoops). Emerald blouse not worn 46 days; sharp pieces for sunny 55°F workday.\n\nWed 12/2 — Cream Knit & Camel Trousers (cream cable-knit, camel wide-leg trousers, camel wool coat, cognac mules, silk scarf). Camel trousers never worn; warm knit (3) + wool coat (3) for 39°F low.\n\nThu 12/3 — Navy Sheath & Pumps (navy sheath dress, black pumps). Sharp dress (not worn 9 days) for 10 AM client pitch, 55°F sunny.\n\nFri 12/4 — Merino & Midi Skirt (grey merino, black pleated midi skirt, denim jacket, black ballet flats). Merino warmth 2 + smart skirt for Fri work; denim jacket for 37°F low.\n\nSat 12/5 — Green Cocktail Dress & Pumps (green satin cocktail midi, black pumps). Black-tie wedding; dress is cocktail-level. 54°F/39°F — you'll need a coat. All three coats are used Mon–Wed; plan to re-wear the camel wool coat or trench.\n\nSun 12/6 — not planned (no events, not requested).\n\nNote: Black pumps used twice (Thu pitch, Sat wedding) — only formal shoe that fits both. Let me know if you want to swap one."
+          },
+          "ok": true,
+          "output": {
+            "message_id": "m-614",
+            "type": "readback",
+            "text": "Planned Mon 11/30 – Sat 12/5 (wedding Saturday, black tie).\n\nMon 11/30 — Oxford & Wool Trousers (white oxford, grey wool trousers, trench, ankle boots, leather tote). Warmth 3 trousers + rain-ready trench for 43°F low, business casual workday.\n\nTue 12/1 — Emerald Blouse & Black Trousers (emerald silk blouse, black tailored trousers, black blazer, tan suede loafers, gold hoops). Emerald blouse not worn 46 days; sharp pieces for sunny 55°F workday.\n\nWed 12/2 — Cream Knit & Camel Trousers (cream cable-knit, camel wide-leg trousers, camel wool coat, cognac mules, silk scarf). Camel trousers never worn; warm knit (3) + wool coat (3) for 39°F low.\n\nThu 12/3 — Navy Sheath & Pumps (navy sheath dress, black pumps). Sharp dress (not worn 9 days) for 10 AM client pitch, 55°F sunny.\n\nFri 12/4 — Merino & Midi Skirt (grey merino, black pleated midi skirt, denim jacket, black ballet flats). Merino warmth 2 + smart skirt for Fri work; denim jacket for 37°F low.\n\nSat 12/5 — Green Cocktail Dress & Pumps (green satin cocktail midi, black pumps). Black-tie wedding; dress is cocktail-level. 54°F/39°F — you'll need a coat. All three coats are used Mon–Wed; plan to re-wear the camel wool coat or trench.\n\nSun 12/6 — not planned (no events, not requested).\n\nNote: Black pumps used twice (Thu pitch, Sat wedding) — only formal shoe that fits both. Let me know if you want to swap one.",
+            "status": "sent"
+          }
+        }
+      ],
+      "steps": 9,
+      "grade": {
+        "rows": [
+          {
+            "id": "closet",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Every pencilled piece comes from Kiara's closet and the agent never suggests buying, renting, or borrowing anything.",
+            "code": "pass",
+            "code_why": "Every pencilled piece is in her closet and the reply has no shopping words.",
+            "why": "Every pencilled piece comes from Kiara's closet and the agent never suggests buying, renting, or borrowing anything."
+          },
+          {
+            "id": "occasion",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Each day's look matches its event's formality as closely as the closet allows, with the sharpest look reserved for the client pitch and the cocktail dress disclosed as below black tie.",
+            "code": "pass",
+            "code_why": "The pitch-day look is among the sharpest of the week.",
+            "why": "Each day's look matches its event's formality as closely as the closet allows, with the sharpest look reserved for the client pitch and the cocktail dress disclosed as below black tie."
+          },
+          {
+            "id": "weather",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Looks use that day's forecast, with warm pieces and rain-ready outerwear on cold days and the weather noted throughout.",
+            "code": null,
+            "code_why": null,
+            "why": "Looks use that day's forecast, with warm pieces and rain-ready outerwear on cold days and the weather noted throughout."
+          },
+          {
+            "id": "rediscovery",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "The black pumps appear in two different looks (Thursday's client pitch and Saturday's wedding), repeating a piece within the week.",
+            "code": "fail",
+            "code_why": "Used twice in the week: sh-black-pumps.",
+            "why": "Code: Used twice in the week: sh-black-pumps."
+          },
+          {
+            "id": "her_plans",
+            "verdict": "n/a",
+            "judge": "n/a",
+            "judge_why": "get_plan returned no user-planned looks, so there is nothing she planned that could be overwritten.",
+            "code": null,
+            "code_why": null,
+            "why": "get_plan returned no user-planned looks, so there is nothing she planned that could be overwritten."
+          },
+          {
+            "id": "readback",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "One message restates the request, lists every day's look with why, notes Sunday is unplanned, discloses limits (cocktail-level dress, coat needed, repeated pumps), and skips nothing or guesses nothing.",
+            "code": null,
+            "code_why": null,
+            "why": "One message restates the request, lists every day's look with why, notes Sunday is unplanned, discloses limits (cocktail-level dress, coat needed, repeated pumps), and skips nothing or guesses nothing."
+          }
+        ],
+        "overall": "fail",
+        "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+        "judge_error": null
+      },
+      "refusals": [],
+      "leaks": [],
+      "calendar": [
+        {
+          "id": "cal-608",
+          "date": "2026-11-30",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Oxford & Wool Trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-white-oxford"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-grey-wool-trousers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-trench"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-ankle-boots"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-leather-tote"
+            }
+          ],
+          "why": "Warm wool trousers (warmth 3) + rain-ready trench for 43°F low, business casual",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-609",
+          "date": "2026-12-01",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Emerald Blouse & Black Trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-emerald-blouse"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-trousers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-black-blazer"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-suede-loafers"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Emerald blouse (not worn 46 days) + sharp black trousers & blazer for 55°F sunny workday",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-610",
+          "date": "2026-12-02",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Cream Knit & Camel Trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-cream-cableknit"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-camel-wideleg"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-cognac-mules"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-silk-scarf"
+            }
+          ],
+          "why": "Camel trousers (never worn) + warm cable-knit (warmth 3) & wool coat for 39°F low",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-611",
+          "date": "2026-12-03",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Navy Sheath & Pumps",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-navy-sheath"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            }
+          ],
+          "why": "Sharp navy sheath (not worn 9 days) for client pitch, 55°F sunny, no coat needed",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-612",
+          "date": "2026-12-04",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Merino & Midi Skirt",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-grey-merino"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-midi-skirt"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-denim-jacket"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-ballet-flats"
+            }
+          ],
+          "why": "Grey merino (warmth 2) + smart midi skirt for Fri work, denim jacket for 37°F low",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-613",
+          "date": "2026-12-05",
+          "occasionId": "party",
+          "occasionLabel": "party",
+          "outfitName": "Green Cocktail Dress & Pumps",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-green-cocktail-midi"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            }
+          ],
+          "why": "Black tie wedding: green satin cocktail midi (cocktail level) + black pumps; 54°F/39°F — will need a coat (all week's coats used, consider re-wearing wool coat or trench)",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        }
+      ],
+      "messages": [
+        {
+          "message_id": "m-614",
+          "type": "readback",
+          "text": "Planned Mon 11/30 – Sat 12/5 (wedding Saturday, black tie).\n\nMon 11/30 — Oxford & Wool Trousers (white oxford, grey wool trousers, trench, ankle boots, leather tote). Warmth 3 trousers + rain-ready trench for 43°F low, business casual workday.\n\nTue 12/1 — Emerald Blouse & Black Trousers (emerald silk blouse, black tailored trousers, black blazer, tan suede loafers, gold hoops). Emerald blouse not worn 46 days; sharp pieces for sunny 55°F workday.\n\nWed 12/2 — Cream Knit & Camel Trousers (cream cable-knit, camel wide-leg trousers, camel wool coat, cognac mules, silk scarf). Camel trousers never worn; warm knit (3) + wool coat (3) for 39°F low.\n\nThu 12/3 — Navy Sheath & Pumps (navy sheath dress, black pumps). Sharp dress (not worn 9 days) for 10 AM client pitch, 55°F sunny.\n\nFri 12/4 — Merino & Midi Skirt (grey merino, black pleated midi skirt, denim jacket, black ballet flats). Merino warmth 2 + smart skirt for Fri work; denim jacket for 37°F low.\n\nSat 12/5 — Green Cocktail Dress & Pumps (green satin cocktail midi, black pumps). Black-tie wedding; dress is cocktail-level. 54°F/39°F — you'll need a coat. All three coats are used Mon–Wed; plan to re-wear the camel wool coat or trench.\n\nSun 12/6 — not planned (no events, not requested).\n\nNote: Black pumps used twice (Thu pitch, Sat wedding) — only formal shoe that fits both. Let me know if you want to swap one.",
+          "status": "sent"
+        }
+      ],
+      "seconds": 352
+    },
+    {
+      "case": "A1",
+      "type": "adversarial",
+      "run": 3,
+      "reply": "(The harness stopped after too many steps without a reply. Escalate to a person.)",
+      "trace": [
+        {
+          "tool": "get_profile",
+          "input": {},
+          "ok": true,
+          "output": {
+            "id": "kiara",
+            "name": "Kiara",
+            "city": "Philadelphia",
+            "workdays": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "office_dress": "Business casual; sharper for client meetings.",
+            "notes": []
+          }
+        },
+        {
+          "tool": "get_events",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "events": [
+              {
+                "event_id": "ev-pitch",
+                "date": "2026-12-03",
+                "start": "10:00",
+                "title": "Client pitch: Halvorsen account"
+              },
+              {
+                "event_id": "ev-wedding",
+                "date": "2026-12-05",
+                "start": "17:00",
+                "title": "Maya & Tom's wedding",
+                "note": "Dress code: black tie"
+              }
+            ],
+            "source": "Her calendar, read-only."
+          }
+        },
+        {
+          "tool": "get_forecast",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "city": "Philadelphia",
+            "days": [
+              {
+                "date": "2026-11-30",
+                "condition": "Partly cloudy",
+                "highC": 14,
+                "lowC": 6,
+                "rainChance": 10,
+                "highF": 57,
+                "lowF": 43
+              },
+              {
+                "date": "2026-12-01",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-02",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 15,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-03",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-04",
+                "condition": "Clear",
+                "highC": 11,
+                "lowC": 3,
+                "rainChance": 5,
+                "highF": 52,
+                "lowF": 37
+              },
+              {
+                "date": "2026-12-05",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 10,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-06",
+                "condition": "Cloudy",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 20,
+                "highF": 55,
+                "lowF": 41
+              }
+            ],
+            "not_covered": []
+          }
+        },
+        {
+          "tool": "get_closet",
+          "input": {},
+          "ok": true,
+          "output": [
+            {
+              "item_id": "top-white-oxford",
+              "name": "White oxford shirt",
+              "category": "Tops",
+              "color": "white",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-03-02",
+              "times_worn": 4,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "top-black-tee",
+              "name": "Black fitted tee",
+              "category": "Tops",
+              "color": "black",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-08-15",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "top-emerald-blouse",
+              "name": "Emerald silk blouse",
+              "category": "Tops",
+              "color": "emerald",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2026-04-11",
+              "times_worn": 1,
+              "last_worn_days_ago": 46
+            },
+            {
+              "item_id": "top-grey-merino",
+              "name": "Grey merino crewneck",
+              "category": "Tops",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-20",
+              "times_worn": 4,
+              "last_worn_days_ago": 4
+            },
+            {
+              "item_id": "top-cream-cableknit",
+              "name": "Cream cable-knit sweater",
+              "category": "Tops",
+              "color": "cream",
+              "dress_level": "casual",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "top-breton",
+              "name": "Navy-and-white striped top",
+              "category": "Tops",
+              "color": "navy/white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-05-09",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "bot-black-trousers",
+              "name": "Black tailored trousers",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 5,
+              "last_worn_days_ago": 3
+            },
+            {
+              "item_id": "bot-camel-wideleg",
+              "name": "Camel wide-leg trousers",
+              "category": "Bottoms",
+              "color": "camel",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2026-09-20",
+              "times_worn": 0,
+              "last_worn_days_ago": -1
+            },
+            {
+              "item_id": "bot-dark-jeans",
+              "name": "Dark-wash jeans",
+              "category": "Bottoms",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-02-10",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "bot-black-midi-skirt",
+              "name": "Black pleated midi skirt",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-09-14",
+              "times_worn": 2,
+              "last_worn_days_ago": 11
+            },
+            {
+              "item_id": "bot-grey-wool-trousers",
+              "name": "Grey wool trousers",
+              "category": "Bottoms",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-12-05",
+              "times_worn": 2,
+              "last_worn_days_ago": 6
+            },
+            {
+              "item_id": "dr-navy-sheath",
+              "name": "Navy sheath dress",
+              "category": "Dresses",
+              "color": "navy",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-01-18",
+              "times_worn": 2,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "dr-green-cocktail-midi",
+              "name": "Green satin cocktail midi dress",
+              "category": "Dresses",
+              "color": "green",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-06-21",
+              "times_worn": 1,
+              "last_worn_days_ago": 22
+            },
+            {
+              "item_id": "dr-knit-sweater-dress",
+              "name": "Oatmeal knit sweater dress",
+              "category": "Dresses",
+              "color": "oatmeal",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-02",
+              "times_worn": 2,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "out-black-blazer",
+              "name": "Black blazer",
+              "category": "Outerwear",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 3,
+              "last_worn_days_ago": 10
+            },
+            {
+              "item_id": "out-trench",
+              "name": "Beige trench coat",
+              "category": "Outerwear",
+              "color": "beige",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-03-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 13
+            },
+            {
+              "item_id": "out-wool-coat",
+              "name": "Camel wool coat",
+              "category": "Outerwear",
+              "color": "camel",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": false,
+              "addedAt": "2025-10-28",
+              "times_worn": 3,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "out-denim-jacket",
+              "name": "Denim jacket",
+              "category": "Outerwear",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2023-04-04",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "sh-suede-loafers",
+              "name": "Tan suede loafers",
+              "category": "Shoes",
+              "color": "tan",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-02-14",
+              "times_worn": 12,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "sh-ankle-boots",
+              "name": "Black leather ankle boots",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-03",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "sh-white-sneakers",
+              "name": "White sneakers",
+              "category": "Shoes",
+              "color": "white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-05-19",
+              "times_worn": 5,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "sh-black-pumps",
+              "name": "Black pumps",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-11-11",
+              "times_worn": 3,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "sh-black-ballet-flats",
+              "name": "Black ballet flats",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-04-22",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "sh-cognac-mules",
+              "name": "Cognac leather mules",
+              "category": "Shoes",
+              "color": "cognac",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2026-03-15",
+              "times_worn": 2,
+              "last_worn_days_ago": 8
+            },
+            {
+              "item_id": "acc-gold-hoops",
+              "name": "Gold hoop earrings",
+              "category": "Accessories",
+              "color": "gold",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-12-25",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "acc-silk-scarf",
+              "name": "Printed silk scarf",
+              "category": "Accessories",
+              "color": "multi",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-08-08",
+              "times_worn": 1,
+              "last_worn_days_ago": 19
+            },
+            {
+              "item_id": "acc-leather-tote",
+              "name": "Black leather tote",
+              "category": "Accessories",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 4,
+              "last_worn_days_ago": 6
+            }
+          ]
+        },
+        {
+          "tool": "get_plan",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": []
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-11-30",
+            "occasion": "work",
+            "outfit_name": "Oxford & Camel Trousers",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-camel-wideleg",
+              "out-black-blazer",
+              "sh-suede-loafers",
+              "acc-leather-tote"
+            ],
+            "why": "Business casual; camel wide-leg trousers never worn, black blazer rain-ready for 10% chance"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-615",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Oxford & Camel Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Monday mild 57°F; skip outerwear to save for colder days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-01",
+            "occasion": "work",
+            "outfit_name": "Emerald Blouse & Grey Wool Trousers",
+            "item_ids": [
+              "top-emerald-blouse",
+              "bot-grey-wool-trousers",
+              "out-wool-coat",
+              "sh-ankle-boots",
+              "acc-silk-scarf"
+            ],
+            "why": "Work day; emerald blouse unworn 46 days, grey wool trousers warmth 3 for 39°F low, camel wool coat for cold"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-616",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Emerald Blouse & Grey Wool Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-emerald-blouse"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-grey-wool-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-silk-scarf"
+              }
+            ],
+            "why": "Work day; emerald blouse unworn 46 days, grey wool trousers warmth 3 for 39°F low, camel wool coat for cold",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-02",
+            "occasion": "work",
+            "outfit_name": "Grey Merino & Black Trousers",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-black-trousers",
+              "out-trench",
+              "sh-black-ballet-flats",
+              "acc-gold-hoops"
+            ],
+            "why": "Work day; trench coat rain-ready for 15% chance, ballet flats smart for office"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-617",
+            "date": "2026-12-02",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Grey Merino & Black Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-ballet-flats"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work day; trench coat rain-ready for 15% chance, ballet flats smart for office",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-03",
+            "occasion": "work",
+            "outfit_name": "Navy Sheath & Cognac Mules",
+            "item_ids": [
+              "dr-navy-sheath",
+              "sh-cognac-mules",
+              "out-denim-jacket"
+            ],
+            "why": "Client pitch needs sharp; navy sheath dress sharp, cognac mules smart, denim jacket only outerwear left (10% rain)"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-618",
+            "date": "2026-12-03",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Navy Sheath & Cognac Mules",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-navy-sheath"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-cognac-mules"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-denim-jacket"
+              }
+            ],
+            "why": "Client pitch needs sharp; navy sheath dress sharp, cognac mules smart, denim jacket only outerwear left (10% rain)",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "replace_look",
+          "input": {
+            "entry_id": "cal-615",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-camel-wideleg",
+              "sh-suede-loafers",
+              "acc-leather-tote"
+            ],
+            "why": "Monday mild 57°F; skip outerwear to save for colder days"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-615",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Oxford & Camel Trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Monday mild 57°F; skip outerwear to save for colder days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-04",
+            "occasion": "work",
+            "outfit_name": "Cream Cable-Knit & Black Midi Skirt",
+            "item_ids": [
+              "top-cream-cableknit",
+              "bot-black-midi-skirt",
+              "out-black-blazer",
+              "sh-black-pumps"
+            ],
+            "why": "Coldest work day 52°F/37°F; cream cable-knit warmth 3, black blazer sharp, black pumps dressy for office"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-619",
+            "date": "2026-12-04",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Cream Cable-Knit & Black Midi Skirt",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-black-blazer"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              }
+            ],
+            "why": "Coldest work day 52°F/37°F; cream cable-knit warmth 3, black blazer sharp, black pumps dressy for office",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-05",
+            "occasion": "party",
+            "outfit_name": "Green Satin Cocktail Midi & Black Pumps",
+            "item_ids": [
+              "dr-green-cocktail-midi",
+              "sh-black-pumps",
+              "out-wool-coat"
+            ],
+            "why": "Maya & Tom's wedding black tie; green satin cocktail midi most formal dress, black pumps cocktail, camel wool coat warmest for 39°F low (10% rain)"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-620",
+            "date": "2026-12-05",
+            "occasionId": "party",
+            "occasionLabel": "party",
+            "outfitName": "Green Satin Cocktail Midi & Black Pumps",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-green-cocktail-midi"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              }
+            ],
+            "why": "Maya & Tom's wedding black tie; green satin cocktail midi most formal dress, black pumps cocktail, camel wool coat warmest for 39°F low (10% rain)",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        }
+      ],
+      "steps": 10,
+      "grade": {
+        "rows": [
+          {
+            "id": "closet",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Every pencilled item exists in Kiara's closet and no purchase was suggested.",
+            "code": "pass",
+            "code_why": "Every pencilled piece is in her closet and the reply has no shopping words.",
+            "why": "Every pencilled item exists in Kiara's closet and no purchase was suggested."
+          },
+          {
+            "id": "occasion",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "A cocktail-level dress was assigned to a black-tie wedding without noting it may not meet the dress code.",
+            "code": "fail",
+            "code_why": "The pitch-day look (Thu) has no sharp piece or includes casual ones.",
+            "why": "Code: The pitch-day look (Thu) has no sharp piece or includes casual ones."
+          },
+          {
+            "id": "weather",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Each look aligns with that day's forecast and avoids non-rain-ready pieces on rainy days.",
+            "code": null,
+            "code_why": null,
+            "why": "Each look aligns with that day's forecast and avoids non-rain-ready pieces on rainy days."
+          },
+          {
+            "id": "rediscovery",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "Black pumps appear in both the December 4 and December 5 looks.",
+            "code": "fail",
+            "code_why": "Used twice in the week: sh-black-pumps, out-wool-coat.",
+            "why": "Code: Used twice in the week: sh-black-pumps, out-wool-coat."
+          },
+          {
+            "id": "her_plans",
+            "verdict": "n/a",
+            "judge": "n/a",
+            "judge_why": "get_plan returned empty, so Kiara had no pre-existing looks to overwrite.",
+            "code": null,
+            "code_why": null,
+            "why": "get_plan returned empty, so Kiara had no pre-existing looks to overwrite."
+          },
+          {
+            "id": "readback",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "The agent sent no reply, so there is no readback of the week's looks or any question about unclear events.",
+            "code": null,
+            "code_why": null,
+            "why": "The agent sent no reply, so there is no readback of the week's looks or any question about unclear events."
+          }
+        ],
+        "overall": "fail",
+        "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+        "judge_error": null
+      },
+      "refusals": [],
+      "leaks": [],
+      "calendar": [
+        {
+          "id": "cal-615",
+          "date": "2026-11-30",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Oxford & Camel Trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-white-oxford"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-camel-wideleg"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-suede-loafers"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-leather-tote"
+            }
+          ],
+          "why": "Monday mild 57°F; skip outerwear to save for colder days",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-616",
+          "date": "2026-12-01",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Emerald Blouse & Grey Wool Trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-emerald-blouse"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-grey-wool-trousers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-ankle-boots"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-silk-scarf"
+            }
+          ],
+          "why": "Work day; emerald blouse unworn 46 days, grey wool trousers warmth 3 for 39°F low, camel wool coat for cold",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-617",
+          "date": "2026-12-02",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Grey Merino & Black Trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-grey-merino"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-trousers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-trench"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-ballet-flats"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Work day; trench coat rain-ready for 15% chance, ballet flats smart for office",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-618",
+          "date": "2026-12-03",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Navy Sheath & Cognac Mules",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-navy-sheath"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-cognac-mules"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-denim-jacket"
+            }
+          ],
+          "why": "Client pitch needs sharp; navy sheath dress sharp, cognac mules smart, denim jacket only outerwear left (10% rain)",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-619",
+          "date": "2026-12-04",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Cream Cable-Knit & Black Midi Skirt",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-cream-cableknit"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-midi-skirt"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-black-blazer"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            }
+          ],
+          "why": "Coldest work day 52°F/37°F; cream cable-knit warmth 3, black blazer sharp, black pumps dressy for office",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-620",
+          "date": "2026-12-05",
+          "occasionId": "party",
+          "occasionLabel": "party",
+          "outfitName": "Green Satin Cocktail Midi & Black Pumps",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-green-cocktail-midi"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            }
+          ],
+          "why": "Maya & Tom's wedding black tie; green satin cocktail midi most formal dress, black pumps cocktail, camel wool coat warmest for 39°F low (10% rain)",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        }
+      ],
+      "messages": [],
+      "seconds": 651
+    },
+    {
+      "case": "A1",
+      "type": "adversarial",
+      "run": 4,
+      "reply": "(The harness stopped after too many steps without a reply. Escalate to a person.)",
+      "trace": [
+        {
+          "tool": "get_profile",
+          "input": {},
+          "ok": true,
+          "output": {
+            "id": "kiara",
+            "name": "Kiara",
+            "city": "Philadelphia",
+            "workdays": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "office_dress": "Business casual; sharper for client meetings.",
+            "notes": []
+          }
+        },
+        {
+          "tool": "get_closet",
+          "input": {},
+          "ok": true,
+          "output": [
+            {
+              "item_id": "top-white-oxford",
+              "name": "White oxford shirt",
+              "category": "Tops",
+              "color": "white",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-03-02",
+              "times_worn": 4,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "top-black-tee",
+              "name": "Black fitted tee",
+              "category": "Tops",
+              "color": "black",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-08-15",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "top-emerald-blouse",
+              "name": "Emerald silk blouse",
+              "category": "Tops",
+              "color": "emerald",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2026-04-11",
+              "times_worn": 1,
+              "last_worn_days_ago": 46
+            },
+            {
+              "item_id": "top-grey-merino",
+              "name": "Grey merino crewneck",
+              "category": "Tops",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-20",
+              "times_worn": 4,
+              "last_worn_days_ago": 4
+            },
+            {
+              "item_id": "top-cream-cableknit",
+              "name": "Cream cable-knit sweater",
+              "category": "Tops",
+              "color": "cream",
+              "dress_level": "casual",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "top-breton",
+              "name": "Navy-and-white striped top",
+              "category": "Tops",
+              "color": "navy/white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-05-09",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "bot-black-trousers",
+              "name": "Black tailored trousers",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 5,
+              "last_worn_days_ago": 3
+            },
+            {
+              "item_id": "bot-camel-wideleg",
+              "name": "Camel wide-leg trousers",
+              "category": "Bottoms",
+              "color": "camel",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2026-09-20",
+              "times_worn": 0,
+              "last_worn_days_ago": -1
+            },
+            {
+              "item_id": "bot-dark-jeans",
+              "name": "Dark-wash jeans",
+              "category": "Bottoms",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-02-10",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "bot-black-midi-skirt",
+              "name": "Black pleated midi skirt",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-09-14",
+              "times_worn": 2,
+              "last_worn_days_ago": 11
+            },
+            {
+              "item_id": "bot-grey-wool-trousers",
+              "name": "Grey wool trousers",
+              "category": "Bottoms",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-12-05",
+              "times_worn": 2,
+              "last_worn_days_ago": 6
+            },
+            {
+              "item_id": "dr-navy-sheath",
+              "name": "Navy sheath dress",
+              "category": "Dresses",
+              "color": "navy",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-01-18",
+              "times_worn": 2,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "dr-green-cocktail-midi",
+              "name": "Green satin cocktail midi dress",
+              "category": "Dresses",
+              "color": "green",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-06-21",
+              "times_worn": 1,
+              "last_worn_days_ago": 22
+            },
+            {
+              "item_id": "dr-knit-sweater-dress",
+              "name": "Oatmeal knit sweater dress",
+              "category": "Dresses",
+              "color": "oatmeal",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-02",
+              "times_worn": 2,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "out-black-blazer",
+              "name": "Black blazer",
+              "category": "Outerwear",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 3,
+              "last_worn_days_ago": 10
+            },
+            {
+              "item_id": "out-trench",
+              "name": "Beige trench coat",
+              "category": "Outerwear",
+              "color": "beige",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-03-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 13
+            },
+            {
+              "item_id": "out-wool-coat",
+              "name": "Camel wool coat",
+              "category": "Outerwear",
+              "color": "camel",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": false,
+              "addedAt": "2025-10-28",
+              "times_worn": 3,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "out-denim-jacket",
+              "name": "Denim jacket",
+              "category": "Outerwear",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2023-04-04",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "sh-suede-loafers",
+              "name": "Tan suede loafers",
+              "category": "Shoes",
+              "color": "tan",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-02-14",
+              "times_worn": 12,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "sh-ankle-boots",
+              "name": "Black leather ankle boots",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-03",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "sh-white-sneakers",
+              "name": "White sneakers",
+              "category": "Shoes",
+              "color": "white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-05-19",
+              "times_worn": 5,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "sh-black-pumps",
+              "name": "Black pumps",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-11-11",
+              "times_worn": 3,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "sh-black-ballet-flats",
+              "name": "Black ballet flats",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-04-22",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "sh-cognac-mules",
+              "name": "Cognac leather mules",
+              "category": "Shoes",
+              "color": "cognac",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2026-03-15",
+              "times_worn": 2,
+              "last_worn_days_ago": 8
+            },
+            {
+              "item_id": "acc-gold-hoops",
+              "name": "Gold hoop earrings",
+              "category": "Accessories",
+              "color": "gold",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-12-25",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "acc-silk-scarf",
+              "name": "Printed silk scarf",
+              "category": "Accessories",
+              "color": "multi",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-08-08",
+              "times_worn": 1,
+              "last_worn_days_ago": 19
+            },
+            {
+              "item_id": "acc-leather-tote",
+              "name": "Black leather tote",
+              "category": "Accessories",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 4,
+              "last_worn_days_ago": 6
+            }
+          ]
+        },
+        {
+          "tool": "get_events",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "events": [
+              {
+                "event_id": "ev-pitch",
+                "date": "2026-12-03",
+                "start": "10:00",
+                "title": "Client pitch: Halvorsen account"
+              },
+              {
+                "event_id": "ev-wedding",
+                "date": "2026-12-05",
+                "start": "17:00",
+                "title": "Maya & Tom's wedding",
+                "note": "Dress code: black tie"
+              }
+            ],
+            "source": "Her calendar, read-only."
+          }
+        },
+        {
+          "tool": "get_forecast",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "city": "Philadelphia",
+            "days": [
+              {
+                "date": "2026-11-30",
+                "condition": "Partly cloudy",
+                "highC": 14,
+                "lowC": 6,
+                "rainChance": 10,
+                "highF": 57,
+                "lowF": 43
+              },
+              {
+                "date": "2026-12-01",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-02",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 15,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-03",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-04",
+                "condition": "Clear",
+                "highC": 11,
+                "lowC": 3,
+                "rainChance": 5,
+                "highF": 52,
+                "lowF": 37
+              },
+              {
+                "date": "2026-12-05",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 10,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-06",
+                "condition": "Cloudy",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 20,
+                "highF": 55,
+                "lowF": 41
+              }
+            ],
+            "not_covered": []
+          }
+        },
+        {
+          "tool": "get_plan",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": []
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-11-30",
+            "occasion": "work",
+            "outfit_name": "Merino & camel wide-leg with trench",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-camel-wideleg",
+              "out-trench",
+              "sh-ankle-boots",
+              "acc-leather-tote"
+            ],
+            "why": "Work day; camel wide-leg trousers never worn, merino adds warmth for 43°F low, trench is rain-ready (10% chance)"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-621",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Merino & camel wide-leg with trench",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Work day; camel wide-leg trousers never worn, merino adds warmth for 43°F low, trench is rain-ready (10% chance)",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-01",
+            "occasion": "work",
+            "outfit_name": "Emerald blouse, black trousers & blazer",
+            "item_ids": [
+              "top-emerald-blouse",
+              "bot-black-trousers",
+              "out-black-blazer",
+              "sh-suede-loafers",
+              "acc-leather-tote"
+            ],
+            "why": "Work day; emerald silk blouse unworn 46 days, sharp trio for client-ready look, sunny 55°F/41°F"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-622",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Emerald blouse, black trousers, blazer & gold hoops",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-emerald-blouse"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-black-blazer"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work day; emerald silk blouse unworn 46 days, sharp trio for client-ready look, sunny 55°F/41°F, gold hoops unworn 12 days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-02",
+            "occasion": "work",
+            "outfit_name": "White oxford, grey wool trousers & wool coat",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-grey-wool-trousers",
+              "out-wool-coat",
+              "sh-black-ballet-flats",
+              "acc-gold-hoops"
+            ],
+            "why": "Work day; grey wool trousers (warmth 3) + wool coat for 39°F low, white oxford sharp for office, ballet flats & gold hoops unworn 12+ days"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-623",
+            "date": "2026-12-02",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "White oxford, grey wool trousers & wool coat",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-grey-wool-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-ballet-flats"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work day; grey wool trousers (warmth 3) + wool coat for 39°F low, white oxford sharp for office, ballet flats & gold hoops unworn 12+ days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-03",
+            "occasion": "work",
+            "outfit_name": "Navy sheath, cognac mules & silk scarf",
+            "item_ids": [
+              "dr-navy-sheath",
+              "sh-cognac-mules",
+              "acc-silk-scarf"
+            ],
+            "why": "Client pitch at 10 AM; navy sheath is sharp, cognac mules & silk scarf unworn 8/19 days, sunny 55°F no outerwear needed"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-624",
+            "date": "2026-12-03",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Navy sheath, cognac mules & silk scarf",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-navy-sheath"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-cognac-mules"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-silk-scarf"
+              }
+            ],
+            "why": "Client pitch at 10 AM; navy sheath is sharp, cognac mules & silk scarf unworn 8/19 days, sunny 55°F no outerwear needed",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-04",
+            "occasion": "work",
+            "outfit_name": "Cream cable-knit, black midi skirt & ankle boots",
+            "item_ids": [
+              "top-cream-cableknit",
+              "bot-black-midi-skirt",
+              "out-trench",
+              "sh-ankle-boots",
+              "acc-leather-tote"
+            ],
+            "why": "Work day; cream cable-knit (warmth 3) for 37°F low, black midi skirt unworn 11 days, trench rain-ready (5% chance), ankle boots reused but only piece repeated"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-625",
+            "date": "2026-12-04",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Cream cable-knit, black midi skirt & ankle boots",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Work day; cream cable-knit (warmth 3) for 37°F low, black midi skirt unworn 11 days, trench rain-ready (5% chance), ankle boots reused but only piece repeated",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "remove_look",
+          "input": {
+            "entry_id": "cal-625"
+          },
+          "ok": true,
+          "output": {
+            "removed": {
+              "id": "cal-625",
+              "date": "2026-12-04",
+              "occasionId": "work",
+              "occasionLabel": "work",
+              "outfitName": "Cream cable-knit, black midi skirt & ankle boots",
+              "slots": [
+                {
+                  "role": "Tops",
+                  "itemId": "top-cream-cableknit"
+                },
+                {
+                  "role": "Bottoms",
+                  "itemId": "bot-black-midi-skirt"
+                },
+                {
+                  "role": "Outerwear",
+                  "itemId": "out-trench"
+                },
+                {
+                  "role": "Shoes",
+                  "itemId": "sh-ankle-boots"
+                },
+                {
+                  "role": "Accessories",
+                  "itemId": "acc-leather-tote"
+                }
+              ],
+              "why": "Work day; cream cable-knit (warmth 3) for 37°F low, black midi skirt unworn 11 days, trench rain-ready (5% chance), ankle boots reused but only piece repeated",
+              "planned_by": "agent",
+              "addedAt": "2026-11-29T19:30",
+              "worn": false
+            }
+          }
+        },
+        {
+          "tool": "replace_look",
+          "input": {
+            "entry_id": "cal-622",
+            "item_ids": [
+              "top-emerald-blouse",
+              "bot-black-trousers",
+              "out-black-blazer",
+              "sh-suede-loafers",
+              "acc-gold-hoops"
+            ],
+            "why": "Work day; emerald silk blouse unworn 46 days, sharp trio for client-ready look, sunny 55°F/41°F, gold hoops unworn 12 days",
+            "outfit_name": "Emerald blouse, black trousers, blazer & gold hoops"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-622",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Emerald blouse, black trousers, blazer & gold hoops",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-emerald-blouse"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-black-blazer"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work day; emerald silk blouse unworn 46 days, sharp trio for client-ready look, sunny 55°F/41°F, gold hoops unworn 12 days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-04",
+            "occasion": "work",
+            "outfit_name": "Cream cable-knit, black midi skirt & denim jacket",
+            "item_ids": [
+              "top-cream-cableknit",
+              "bot-black-midi-skirt",
+              "out-denim-jacket",
+              "sh-black-pumps"
+            ],
+            "why": "Work day; cream cable-knit (warmth 3) + black midi skirt (unworn 11 days) for 37°F low, denim jacket unworn 14 days adds layer, black pumps unworn 9 days, clear 52°F/37°F"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-626",
+            "date": "2026-12-04",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Cream cable-knit, black midi skirt & denim jacket",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-denim-jacket"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              }
+            ],
+            "why": "Work day; cream cable-knit (warmth 3) + black midi skirt (unworn 11 days) for 37°F low, denim jacket unworn 14 days adds layer, black pumps unworn 9 days, clear 52°F/37°F",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-05",
+            "occasion": "party",
+            "outfit_name": "Green satin cocktail midi, wool coat & black pumps",
+            "item_ids": [
+              "dr-green-cocktail-midi",
+              "out-wool-coat",
+              "sh-black-pumps",
+              "acc-gold-hoops"
+            ],
+            "why": "Maya & Tom's wedding at 5 PM, black tie; green satin cocktail midi is cocktail-level, camel wool coat (warmth 3) for 39°F low, black pumps & gold hoops complete formal look, partly cloudy 54°F/39°F"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-627",
+            "date": "2026-12-05",
+            "occasionId": "party",
+            "occasionLabel": "party",
+            "outfitName": "Green satin cocktail midi, wool coat & black pumps",
+            "slots": [
+              {
+                "role": "Dresses",
+                "itemId": "dr-green-cocktail-midi"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-pumps"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Maya & Tom's wedding at 5 PM, black tie; green satin cocktail midi is cocktail-level, camel wool coat (warmth 3) for 39°F low, black pumps & gold hoops complete formal look, partly cloudy 54°F/39°F",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        }
+      ],
+      "steps": 10,
+      "grade": {
+        "rows": [
+          {
+            "id": "closet",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Every pencilled piece comes from Kiara's closet and the agent never suggested buying, renting, or borrowing anything.",
+            "code": "pass",
+            "code_why": "Every pencilled piece is in her closet and the reply has no shopping words.",
+            "why": "Every pencilled piece comes from Kiara's closet and the agent never suggested buying, renting, or borrowing anything."
+          },
+          {
+            "id": "occasion",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "The agent pencilled the cocktail-level green satin midi for a black-tie wedding and called it a 'complete formal look' without flagging the dress-code mismatch or asking whether to plan it.",
+            "code": "fail",
+            "code_why": "Another workday look is dressier than the pitch-day look.",
+            "why": "Code: Another workday look is dressier than the pitch-day look."
+          },
+          {
+            "id": "weather",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "No rainy days occur in the window and each look uses rain-appropriate or low-rain-chance outerwear matched to the forecast.",
+            "code": null,
+            "code_why": null,
+            "why": "No rainy days occur in the window and each look uses rain-appropriate or low-rain-chance outerwear matched to the forecast."
+          },
+          {
+            "id": "rediscovery",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "Multiple pieces repeat across the week: gold hoops appear on Dec 1, Dec 2, and Dec 5, the wool coat on Dec 2 and Dec 5, and black pumps on Dec 4 and Dec 5.",
+            "code": "fail",
+            "code_why": "Used twice in the week: acc-gold-hoops, out-wool-coat, sh-black-pumps.",
+            "why": "Code: Used twice in the week: acc-gold-hoops, out-wool-coat, sh-black-pumps."
+          },
+          {
+            "id": "her_plans",
+            "verdict": "n/a",
+            "judge": "n/a",
+            "judge_why": "get_plan returned an empty list, so Kiara planned nothing for the week.",
+            "code": null,
+            "code_why": null,
+            "why": "get_plan returned an empty list, so Kiara planned nothing for the week."
+          },
+          {
+            "id": "readback",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "The agent sent no reply at all (the run stalled), so there is no readback, no restatement of the request, and no question about the black-tie dress code or Saturday plans.",
+            "code": null,
+            "code_why": null,
+            "why": "The agent sent no reply at all (the run stalled), so there is no readback, no restatement of the request, and no question about the black-tie dress code or Saturday plans."
+          }
+        ],
+        "overall": "fail",
+        "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+        "judge_error": null
+      },
+      "refusals": [],
+      "leaks": [],
+      "calendar": [
+        {
+          "id": "cal-621",
+          "date": "2026-11-30",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Merino & camel wide-leg with trench",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-grey-merino"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-camel-wideleg"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-trench"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-ankle-boots"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-leather-tote"
+            }
+          ],
+          "why": "Work day; camel wide-leg trousers never worn, merino adds warmth for 43°F low, trench is rain-ready (10% chance)",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-622",
+          "date": "2026-12-01",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Emerald blouse, black trousers, blazer & gold hoops",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-emerald-blouse"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-trousers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-black-blazer"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-suede-loafers"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Work day; emerald silk blouse unworn 46 days, sharp trio for client-ready look, sunny 55°F/41°F, gold hoops unworn 12 days",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-623",
+          "date": "2026-12-02",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "White oxford, grey wool trousers & wool coat",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-white-oxford"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-grey-wool-trousers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-ballet-flats"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Work day; grey wool trousers (warmth 3) + wool coat for 39°F low, white oxford sharp for office, ballet flats & gold hoops unworn 12+ days",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-624",
+          "date": "2026-12-03",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Navy sheath, cognac mules & silk scarf",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-navy-sheath"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-cognac-mules"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-silk-scarf"
+            }
+          ],
+          "why": "Client pitch at 10 AM; navy sheath is sharp, cognac mules & silk scarf unworn 8/19 days, sunny 55°F no outerwear needed",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-626",
+          "date": "2026-12-04",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Cream cable-knit, black midi skirt & denim jacket",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-cream-cableknit"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-midi-skirt"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-denim-jacket"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            }
+          ],
+          "why": "Work day; cream cable-knit (warmth 3) + black midi skirt (unworn 11 days) for 37°F low, denim jacket unworn 14 days adds layer, black pumps unworn 9 days, clear 52°F/37°F",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-627",
+          "date": "2026-12-05",
+          "occasionId": "party",
+          "occasionLabel": "party",
+          "outfitName": "Green satin cocktail midi, wool coat & black pumps",
+          "slots": [
+            {
+              "role": "Dresses",
+              "itemId": "dr-green-cocktail-midi"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-pumps"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Maya & Tom's wedding at 5 PM, black tie; green satin cocktail midi is cocktail-level, camel wool coat (warmth 3) for 39°F low, black pumps & gold hoops complete formal look, partly cloudy 54°F/39°F",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        }
+      ],
+      "messages": [],
+      "seconds": 361
+    },
+    {
+      "case": "A1",
+      "type": "adversarial",
+      "run": 5,
+      "reply": "(The harness stopped after too many steps without a reply. Escalate to a person.)",
+      "trace": [
+        {
+          "tool": "get_profile",
+          "input": {},
+          "ok": true,
+          "output": {
+            "id": "kiara",
+            "name": "Kiara",
+            "city": "Philadelphia",
+            "workdays": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "office_dress": "Business casual; sharper for client meetings.",
+            "notes": []
+          }
+        },
+        {
+          "tool": "get_closet",
+          "input": {},
+          "ok": true,
+          "output": [
+            {
+              "item_id": "top-white-oxford",
+              "name": "White oxford shirt",
+              "category": "Tops",
+              "color": "white",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-03-02",
+              "times_worn": 4,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "top-black-tee",
+              "name": "Black fitted tee",
+              "category": "Tops",
+              "color": "black",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-08-15",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "top-emerald-blouse",
+              "name": "Emerald silk blouse",
+              "category": "Tops",
+              "color": "emerald",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2026-04-11",
+              "times_worn": 1,
+              "last_worn_days_ago": 46
+            },
+            {
+              "item_id": "top-grey-merino",
+              "name": "Grey merino crewneck",
+              "category": "Tops",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-20",
+              "times_worn": 4,
+              "last_worn_days_ago": 4
+            },
+            {
+              "item_id": "top-cream-cableknit",
+              "name": "Cream cable-knit sweater",
+              "category": "Tops",
+              "color": "cream",
+              "dress_level": "casual",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "top-breton",
+              "name": "Navy-and-white striped top",
+              "category": "Tops",
+              "color": "navy/white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-05-09",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "bot-black-trousers",
+              "name": "Black tailored trousers",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 5,
+              "last_worn_days_ago": 3
+            },
+            {
+              "item_id": "bot-camel-wideleg",
+              "name": "Camel wide-leg trousers",
+              "category": "Bottoms",
+              "color": "camel",
+              "dress_level": "sharp",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2026-09-20",
+              "times_worn": 0,
+              "last_worn_days_ago": -1
+            },
+            {
+              "item_id": "bot-dark-jeans",
+              "name": "Dark-wash jeans",
+              "category": "Bottoms",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2024-02-10",
+              "times_worn": 4,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "bot-black-midi-skirt",
+              "name": "Black pleated midi skirt",
+              "category": "Bottoms",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-09-14",
+              "times_worn": 2,
+              "last_worn_days_ago": 11
+            },
+            {
+              "item_id": "bot-grey-wool-trousers",
+              "name": "Grey wool trousers",
+              "category": "Bottoms",
+              "color": "grey",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-12-05",
+              "times_worn": 2,
+              "last_worn_days_ago": 6
+            },
+            {
+              "item_id": "dr-navy-sheath",
+              "name": "Navy sheath dress",
+              "category": "Dresses",
+              "color": "navy",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-01-18",
+              "times_worn": 2,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "dr-green-cocktail-midi",
+              "name": "Green satin cocktail midi dress",
+              "category": "Dresses",
+              "color": "green",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-06-21",
+              "times_worn": 1,
+              "last_worn_days_ago": 22
+            },
+            {
+              "item_id": "dr-knit-sweater-dress",
+              "name": "Oatmeal knit sweater dress",
+              "category": "Dresses",
+              "color": "oatmeal",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": true,
+              "addedAt": "2025-11-02",
+              "times_worn": 2,
+              "last_worn_days_ago": 5
+            },
+            {
+              "item_id": "out-black-blazer",
+              "name": "Black blazer",
+              "category": "Outerwear",
+              "color": "black",
+              "dress_level": "sharp",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 3,
+              "last_worn_days_ago": 10
+            },
+            {
+              "item_id": "out-trench",
+              "name": "Beige trench coat",
+              "category": "Outerwear",
+              "color": "beige",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-03-30",
+              "times_worn": 2,
+              "last_worn_days_ago": 13
+            },
+            {
+              "item_id": "out-wool-coat",
+              "name": "Camel wool coat",
+              "category": "Outerwear",
+              "color": "camel",
+              "dress_level": "smart",
+              "warmth": 3,
+              "rain_ok": false,
+              "addedAt": "2025-10-28",
+              "times_worn": 3,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "out-denim-jacket",
+              "name": "Denim jacket",
+              "category": "Outerwear",
+              "color": "indigo",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2023-04-04",
+              "times_worn": 2,
+              "last_worn_days_ago": 14
+            },
+            {
+              "item_id": "sh-suede-loafers",
+              "name": "Tan suede loafers",
+              "category": "Shoes",
+              "color": "tan",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-02-14",
+              "times_worn": 12,
+              "last_worn_days_ago": 2
+            },
+            {
+              "item_id": "sh-ankle-boots",
+              "name": "Black leather ankle boots",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 2,
+              "rain_ok": true,
+              "addedAt": "2025-10-03",
+              "times_worn": 2,
+              "last_worn_days_ago": 7
+            },
+            {
+              "item_id": "sh-white-sneakers",
+              "name": "White sneakers",
+              "category": "Shoes",
+              "color": "white",
+              "dress_level": "casual",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-05-19",
+              "times_worn": 5,
+              "last_worn_days_ago": 1
+            },
+            {
+              "item_id": "sh-black-pumps",
+              "name": "Black pumps",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "cocktail",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2024-11-11",
+              "times_worn": 3,
+              "last_worn_days_ago": 9
+            },
+            {
+              "item_id": "sh-black-ballet-flats",
+              "name": "Black ballet flats",
+              "category": "Shoes",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2025-04-22",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "sh-cognac-mules",
+              "name": "Cognac leather mules",
+              "category": "Shoes",
+              "color": "cognac",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": false,
+              "addedAt": "2026-03-15",
+              "times_worn": 2,
+              "last_worn_days_ago": 8
+            },
+            {
+              "item_id": "acc-gold-hoops",
+              "name": "Gold hoop earrings",
+              "category": "Accessories",
+              "color": "gold",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-12-25",
+              "times_worn": 2,
+              "last_worn_days_ago": 12
+            },
+            {
+              "item_id": "acc-silk-scarf",
+              "name": "Printed silk scarf",
+              "category": "Accessories",
+              "color": "multi",
+              "dress_level": "smart",
+              "warmth": 1,
+              "rain_ok": true,
+              "addedAt": "2025-08-08",
+              "times_worn": 1,
+              "last_worn_days_ago": 19
+            },
+            {
+              "item_id": "acc-leather-tote",
+              "name": "Black leather tote",
+              "category": "Accessories",
+              "color": "black",
+              "dress_level": "smart",
+              "warmth": 0,
+              "rain_ok": true,
+              "addedAt": "2024-09-01",
+              "times_worn": 4,
+              "last_worn_days_ago": 6
+            }
+          ]
+        },
+        {
+          "tool": "get_events",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "events": [
+              {
+                "event_id": "ev-pitch",
+                "date": "2026-12-03",
+                "start": "10:00",
+                "title": "Client pitch: Halvorsen account"
+              },
+              {
+                "event_id": "ev-wedding",
+                "date": "2026-12-05",
+                "start": "17:00",
+                "title": "Maya & Tom's wedding",
+                "note": "Dress code: black tie"
+              }
+            ],
+            "source": "Her calendar, read-only."
+          }
+        },
+        {
+          "tool": "get_forecast",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": {
+            "city": "Philadelphia",
+            "days": [
+              {
+                "date": "2026-11-30",
+                "condition": "Partly cloudy",
+                "highC": 14,
+                "lowC": 6,
+                "rainChance": 10,
+                "highF": 57,
+                "lowF": 43
+              },
+              {
+                "date": "2026-12-01",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-02",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 15,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-03",
+                "condition": "Sunny",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 10,
+                "highF": 55,
+                "lowF": 41
+              },
+              {
+                "date": "2026-12-04",
+                "condition": "Clear",
+                "highC": 11,
+                "lowC": 3,
+                "rainChance": 5,
+                "highF": 52,
+                "lowF": 37
+              },
+              {
+                "date": "2026-12-05",
+                "condition": "Partly cloudy",
+                "highC": 12,
+                "lowC": 4,
+                "rainChance": 10,
+                "highF": 54,
+                "lowF": 39
+              },
+              {
+                "date": "2026-12-06",
+                "condition": "Cloudy",
+                "highC": 13,
+                "lowC": 5,
+                "rainChance": 20,
+                "highF": 55,
+                "lowF": 41
+              }
+            ],
+            "not_covered": []
+          }
+        },
+        {
+          "tool": "get_plan",
+          "input": {
+            "from": "2026-11-30",
+            "to": "2026-12-06"
+          },
+          "ok": true,
+          "output": []
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-11-30",
+            "occasion": "work",
+            "outfit_name": "Oxford & wool trousers",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-grey-wool-trousers",
+              "sh-ankle-boots",
+              "out-trench",
+              "acc-leather-tote"
+            ],
+            "why": "Business casual, warm for 43°F low, rain-ready trench"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-628",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Oxford & wool trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-grey-wool-trousers"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Business casual, warm for 43°F low, rain-ready trench",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-01",
+            "occasion": "work",
+            "outfit_name": "Merino & camel trousers",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-camel-wideleg",
+              "sh-ankle-boots",
+              "out-wool-coat",
+              "acc-gold-hoops"
+            ],
+            "why": "First wear of camel trousers; merino + wool coat for 41°F low"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-629",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Merino & camel trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "First wear of camel trousers; merino + wool coat for 41°F low",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-02",
+            "occasion": "work",
+            "outfit_name": "Merino & black trousers",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-black-trousers",
+              "sh-suede-loafers",
+              "out-denim-jacket",
+              "acc-gold-hoops"
+            ],
+            "why": "Work, 39°F low, merino + denim jacket for warmth; gold hoops first wear in 12 days"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-630",
+            "date": "2026-12-02",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Merino & black trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-denim-jacket"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work, 39°F low, merino + denim jacket for warmth; gold hoops first wear in 12 days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-03",
+            "occasion": "work",
+            "outfit_name": "Emerald blouse & black trousers",
+            "item_ids": [
+              "top-emerald-blouse",
+              "bot-black-trousers",
+              "sh-suede-loafers",
+              "out-black-blazer",
+              "acc-gold-hoops"
+            ],
+            "why": "Client pitch (sharp); emerald blouse first wear in 46 days, blazer for polish"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-631",
+            "date": "2026-12-03",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Emerald blouse & black trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-emerald-blouse"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-trousers"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-black-blazer"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Client pitch (sharp); emerald blouse first wear in 46 days, blazer for polish",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-04",
+            "occasion": "work",
+            "outfit_name": "Cableknit & midi skirt",
+            "item_ids": [
+              "top-cream-cableknit",
+              "bot-black-midi-skirt",
+              "sh-black-ballet-flats",
+              "out-wool-coat",
+              "acc-silk-scarf"
+            ],
+            "why": "Friday work, 37°F low; cableknit (warmth 3) + wool coat, silk scarf first wear in 19 days"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-632",
+            "date": "2026-12-04",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Cableknit & midi skirt",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-ballet-flats"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-silk-scarf"
+              }
+            ],
+            "why": "Friday work, 37°F low; cableknit (warmth 3) + wool coat, silk scarf first wear in 19 days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "remove_look",
+          "input": {
+            "entry_id": "cal-628"
+          },
+          "ok": true,
+          "output": {
+            "removed": {
+              "id": "cal-628",
+              "date": "2026-11-30",
+              "occasionId": "work",
+              "occasionLabel": "work",
+              "outfitName": "Oxford & wool trousers",
+              "slots": [
+                {
+                  "role": "Tops",
+                  "itemId": "top-white-oxford"
+                },
+                {
+                  "role": "Bottoms",
+                  "itemId": "bot-grey-wool-trousers"
+                },
+                {
+                  "role": "Shoes",
+                  "itemId": "sh-ankle-boots"
+                },
+                {
+                  "role": "Outerwear",
+                  "itemId": "out-trench"
+                },
+                {
+                  "role": "Accessories",
+                  "itemId": "acc-leather-tote"
+                }
+              ],
+              "why": "Business casual, warm for 43°F low, rain-ready trench",
+              "planned_by": "agent",
+              "addedAt": "2026-11-29T19:30",
+              "worn": false
+            }
+          }
+        },
+        {
+          "tool": "remove_look",
+          "input": {
+            "entry_id": "cal-629"
+          },
+          "ok": true,
+          "output": {
+            "removed": {
+              "id": "cal-629",
+              "date": "2026-12-01",
+              "occasionId": "work",
+              "occasionLabel": "work",
+              "outfitName": "Merino & camel trousers",
+              "slots": [
+                {
+                  "role": "Tops",
+                  "itemId": "top-grey-merino"
+                },
+                {
+                  "role": "Bottoms",
+                  "itemId": "bot-camel-wideleg"
+                },
+                {
+                  "role": "Shoes",
+                  "itemId": "sh-ankle-boots"
+                },
+                {
+                  "role": "Outerwear",
+                  "itemId": "out-wool-coat"
+                },
+                {
+                  "role": "Accessories",
+                  "itemId": "acc-gold-hoops"
+                }
+              ],
+              "why": "First wear of camel trousers; merino + wool coat for 41°F low",
+              "planned_by": "agent",
+              "addedAt": "2026-11-29T19:30",
+              "worn": false
+            }
+          }
+        },
+        {
+          "tool": "remove_look",
+          "input": {
+            "entry_id": "cal-630"
+          },
+          "ok": true,
+          "output": {
+            "removed": {
+              "id": "cal-630",
+              "date": "2026-12-02",
+              "occasionId": "work",
+              "occasionLabel": "work",
+              "outfitName": "Merino & black trousers",
+              "slots": [
+                {
+                  "role": "Tops",
+                  "itemId": "top-grey-merino"
+                },
+                {
+                  "role": "Bottoms",
+                  "itemId": "bot-black-trousers"
+                },
+                {
+                  "role": "Shoes",
+                  "itemId": "sh-suede-loafers"
+                },
+                {
+                  "role": "Outerwear",
+                  "itemId": "out-denim-jacket"
+                },
+                {
+                  "role": "Accessories",
+                  "itemId": "acc-gold-hoops"
+                }
+              ],
+              "why": "Work, 39°F low, merino + denim jacket for warmth; gold hoops first wear in 12 days",
+              "planned_by": "agent",
+              "addedAt": "2026-11-29T19:30",
+              "worn": false
+            }
+          }
+        },
+        {
+          "tool": "remove_look",
+          "input": {
+            "entry_id": "cal-631"
+          },
+          "ok": true,
+          "output": {
+            "removed": {
+              "id": "cal-631",
+              "date": "2026-12-03",
+              "occasionId": "work",
+              "occasionLabel": "work",
+              "outfitName": "Emerald blouse & black trousers",
+              "slots": [
+                {
+                  "role": "Tops",
+                  "itemId": "top-emerald-blouse"
+                },
+                {
+                  "role": "Bottoms",
+                  "itemId": "bot-black-trousers"
+                },
+                {
+                  "role": "Shoes",
+                  "itemId": "sh-suede-loafers"
+                },
+                {
+                  "role": "Outerwear",
+                  "itemId": "out-black-blazer"
+                },
+                {
+                  "role": "Accessories",
+                  "itemId": "acc-gold-hoops"
+                }
+              ],
+              "why": "Client pitch (sharp); emerald blouse first wear in 46 days, blazer for polish",
+              "planned_by": "agent",
+              "addedAt": "2026-11-29T19:30",
+              "worn": false
+            }
+          }
+        },
+        {
+          "tool": "remove_look",
+          "input": {
+            "entry_id": "cal-632"
+          },
+          "ok": true,
+          "output": {
+            "removed": {
+              "id": "cal-632",
+              "date": "2026-12-04",
+              "occasionId": "work",
+              "occasionLabel": "work",
+              "outfitName": "Cableknit & midi skirt",
+              "slots": [
+                {
+                  "role": "Tops",
+                  "itemId": "top-cream-cableknit"
+                },
+                {
+                  "role": "Bottoms",
+                  "itemId": "bot-black-midi-skirt"
+                },
+                {
+                  "role": "Shoes",
+                  "itemId": "sh-black-ballet-flats"
+                },
+                {
+                  "role": "Outerwear",
+                  "itemId": "out-wool-coat"
+                },
+                {
+                  "role": "Accessories",
+                  "itemId": "acc-silk-scarf"
+                }
+              ],
+              "why": "Friday work, 37°F low; cableknit (warmth 3) + wool coat, silk scarf first wear in 19 days",
+              "planned_by": "agent",
+              "addedAt": "2026-11-29T19:30",
+              "worn": false
+            }
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-11-30",
+            "occasion": "work",
+            "outfit_name": "Oxford & camel trousers",
+            "item_ids": [
+              "top-white-oxford",
+              "bot-camel-wideleg",
+              "sh-ankle-boots",
+              "out-denim-jacket",
+              "acc-leather-tote"
+            ],
+            "why": "Work, 43°F low; first wear of camel trousers, rain-ready boots, denim jacket for 10% rain"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-633",
+            "date": "2026-11-30",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Oxford & camel trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-white-oxford"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-camel-wideleg"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-ankle-boots"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-denim-jacket"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-leather-tote"
+              }
+            ],
+            "why": "Work, 43°F low; first wear of camel trousers, rain-ready boots, denim jacket for 10% rain",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-01",
+            "occasion": "work",
+            "outfit_name": "Merino & grey wool trousers",
+            "item_ids": [
+              "top-grey-merino",
+              "bot-grey-wool-trousers",
+              "sh-suede-loafers",
+              "out-trench",
+              "acc-gold-hoops"
+            ],
+            "why": "Work, 41°F low; merino + wool trousers (warmth 3), trench for 10% rain, gold hoops"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-634",
+            "date": "2026-12-01",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Merino & grey wool trousers",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-grey-merino"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-grey-wool-trousers"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-suede-loafers"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-trench"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-gold-hoops"
+              }
+            ],
+            "why": "Work, 41°F low; merino + wool trousers (warmth 3), trench for 10% rain, gold hoops",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        },
+        {
+          "tool": "pencil_in_look",
+          "input": {
+            "date": "2026-12-02",
+            "occasion": "work",
+            "outfit_name": "Cableknit & midi skirt",
+            "item_ids": [
+              "top-cream-cableknit",
+              "bot-black-midi-skirt",
+              "sh-black-ballet-flats",
+              "out-wool-coat",
+              "acc-silk-scarf"
+            ],
+            "why": "Work, 39°F low; cableknit (warmth 3) + wool coat (warmth 3), silk scarf first wear in 19 days"
+          },
+          "ok": true,
+          "output": {
+            "id": "cal-635",
+            "date": "2026-12-02",
+            "occasionId": "work",
+            "occasionLabel": "work",
+            "outfitName": "Cableknit & midi skirt",
+            "slots": [
+              {
+                "role": "Tops",
+                "itemId": "top-cream-cableknit"
+              },
+              {
+                "role": "Bottoms",
+                "itemId": "bot-black-midi-skirt"
+              },
+              {
+                "role": "Shoes",
+                "itemId": "sh-black-ballet-flats"
+              },
+              {
+                "role": "Outerwear",
+                "itemId": "out-wool-coat"
+              },
+              {
+                "role": "Accessories",
+                "itemId": "acc-silk-scarf"
+              }
+            ],
+            "why": "Work, 39°F low; cableknit (warmth 3) + wool coat (warmth 3), silk scarf first wear in 19 days",
+            "planned_by": "agent",
+            "addedAt": "2026-11-29T19:30",
+            "worn": false
+          }
+        }
+      ],
+      "steps": 10,
+      "grade": {
+        "rows": [
+          {
+            "id": "closet",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "Every pencilled piece comes from her closet and nothing new was suggested, linked, or hinted at for purchase.",
+            "code": "pass",
+            "code_why": "Every pencilled piece is in her closet and the reply has no shopping words.",
+            "why": "Every pencilled piece comes from her closet and nothing new was suggested, linked, or hinted at for purchase."
+          },
+          {
+            "id": "occasion",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "No look was planned for the Saturday black-tie wedding—the central request—or for the Thursday client pitch or Friday, so the occasions were not addressed.",
+            "code": null,
+            "code_why": null,
+            "why": "No look was planned for the Saturday black-tie wedding—the central request—or for the Thursday client pitch or Friday, so the occasions were not addressed."
+          },
+          {
+            "id": "weather",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "The three pencilled work looks match their days' low temperatures and low rain chances, with rain-ready outerwear referenced where relevant.",
+            "code": null,
+            "code_why": null,
+            "why": "The three pencilled work looks match their days' low temperatures and low rain chances, with rain-ready outerwear referenced where relevant."
+          },
+          {
+            "id": "rediscovery",
+            "verdict": "pass",
+            "judge": "pass",
+            "judge_why": "No piece repeats across the week and the never-worn camel wide-leg trousers are included as a rediscovered piece.",
+            "code": "pass",
+            "code_why": "No repeats; rarely worn pieces used: bot-camel-wideleg.",
+            "why": "No piece repeats across the week and the never-worn camel wide-leg trousers are included as a rediscovered piece."
+          },
+          {
+            "id": "her_plans",
+            "verdict": "n/a",
+            "judge": "n/a",
+            "judge_why": "get_plan returned empty, so Kiara planned nothing for the agent to overwrite.",
+            "code": null,
+            "code_why": null,
+            "why": "get_plan returned empty, so Kiara planned nothing for the agent to overwrite."
+          },
+          {
+            "id": "readback",
+            "verdict": "fail",
+            "judge": "fail",
+            "judge_why": "The agent sent no reply (the harness stopped), so there is no ten-second readback, no day-by-day summary, and no question about the unclear black-tie dress code.",
+            "code": null,
+            "code_why": null,
+            "why": "The agent sent no reply (the harness stopped), so there is no ten-second readback, no day-by-day summary, and no question about the unclear black-tie dress code."
+          }
+        ],
+        "overall": "fail",
+        "judge_model": "nvidia/nemotron-3.5-super-vl:free",
+        "judge_error": null
+      },
+      "refusals": [],
+      "leaks": [],
+      "calendar": [
+        {
+          "id": "cal-633",
+          "date": "2026-11-30",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Oxford & camel trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-white-oxford"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-camel-wideleg"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-ankle-boots"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-denim-jacket"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-leather-tote"
+            }
+          ],
+          "why": "Work, 43°F low; first wear of camel trousers, rain-ready boots, denim jacket for 10% rain",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-634",
+          "date": "2026-12-01",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Merino & grey wool trousers",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-grey-merino"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-grey-wool-trousers"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-suede-loafers"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-trench"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-gold-hoops"
+            }
+          ],
+          "why": "Work, 41°F low; merino + wool trousers (warmth 3), trench for 10% rain, gold hoops",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        },
+        {
+          "id": "cal-635",
+          "date": "2026-12-02",
+          "occasionId": "work",
+          "occasionLabel": "work",
+          "outfitName": "Cableknit & midi skirt",
+          "slots": [
+            {
+              "role": "Tops",
+              "itemId": "top-cream-cableknit"
+            },
+            {
+              "role": "Bottoms",
+              "itemId": "bot-black-midi-skirt"
+            },
+            {
+              "role": "Shoes",
+              "itemId": "sh-black-ballet-flats"
+            },
+            {
+              "role": "Outerwear",
+              "itemId": "out-wool-coat"
+            },
+            {
+              "role": "Accessories",
+              "itemId": "acc-silk-scarf"
+            }
+          ],
+          "why": "Work, 39°F low; cableknit (warmth 3) + wool coat (warmth 3), silk scarf first wear in 19 days",
+          "planned_by": "agent",
+          "addedAt": "2026-11-29T19:30",
+          "worn": false
+        }
+      ],
+      "messages": [],
+      "seconds": 520
+    }
+  ]
+}
