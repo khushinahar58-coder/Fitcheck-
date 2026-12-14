@@ -127,7 +127,7 @@ export default function AskScreen({ items, calendarEntries, turns, onTurnsChange
               <p className="text-xs text-ink-500 leading-relaxed">
                 How this works: FitCheck reads the occasion, the day, any weather you mention and a few preferences
                 (more relaxed, no heels, don't repeat, with my trench coat), then builds looks with the same rules as
-                the occasion screens. It is not a chatbot and it never suggests buying anything.
+                the occasion screens. It is pattern matching, not AI or a chatbot, and it never suggests buying anything.
               </p>
             </div>
           </>

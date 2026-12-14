@@ -53,7 +53,7 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
 
   // The forecast can arrive after the screen opens and change the looks, so fall back to the first.
   const selectedOutfit = occasionOutfits.find((o) => o.id === selectedOutfitId) ?? occasionOutfits[0];
-  const rarelyWorn = useMemo(() => getRarelyWornItems(items, 30), [items]);
+  const rarelyWorn = useMemo(() => getRarelyWornItems(items), [items]);
 
   // Track modifications: swapOverrides maps role->newItemId, removedRoles is a set of removed roles, addedSlots is extra slots
   const [swapOverrides, setSwapOverrides] = useState<Record<string, string>>({});

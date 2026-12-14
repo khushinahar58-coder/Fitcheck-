@@ -1,8 +1,8 @@
 name: Tests
 
-# Runs the unit and integration tests (Vitest) on every push, on any branch.
-# A pull request shows the result as a check. The browser test (Playwright) runs
-# locally with `npm run test:e2e`.
+# Runs the unit and integration tests (Vitest), the agent-harness tests and the browser
+# tests (Playwright, in the Chrome that GitHub's Ubuntu runners already have) on every push,
+# on any branch. A pull request shows the result as a check.
 on: push
 
 jobs:
@@ -18,3 +18,4 @@ jobs:
       - run: npm test
       # The agent harness has no dependencies; its tests run on Node's built-in runner.
       - run: npm run test:harness
+      - run: npm run test:e2e

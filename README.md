@@ -114,17 +114,18 @@ flowchart LR
   PR["Branch + pull request<br/>template asks what the AI got wrong"] --> Push["Push to main"]
   Push --> T["Tests workflow"]
   Push --> D1["Deploy workflow:<br/>typecheck"]
-  D1 --> D2["280 unit and<br/>integration tests"]
+  D1 --> D2["413 unit and<br/>integration tests"]
   D2 --> D3["14 agent-harness tests"]
-  D3 --> D4["Build"]
+  D3 --> D3b["12 browser tests"]
+  D3b --> D4["Build"]
   D4 --> Live["GitHub Pages<br/>live app"]
 ```
 
 | Check | What it covers | Where it runs |
 |---|---|---|
-| **280 unit and integration tests** (Vitest) | The outfit engine, weather, Ask FitCheck, quick add, profiles, the store, wear history | Every push, and before every deploy |
+| **413 unit and integration tests** (Vitest) | The outfit engine, weather, Ask FitCheck, quick add, profiles, the store, wear history | Every push, and before every deploy |
 | **14 agent-harness tests** | The weekly-planning agent's guardrails: only her clothes, nothing to buy, her own plans win | Every push, and before every deploy |
-| **9 browser tests** (Playwright) | Real flows end to end, including the rediscovery story | Locally (`npm run test:e2e`), forecast stubbed |
+| **12 browser tests** (Playwright) | Real flows end to end: the happy path to Mark worn, rediscovery, removing a piece in use, the storage-full warning | Every push, and before every deploy (forecast stubbed) |
 | **Typecheck** | TypeScript across the app | Before every deploy |
 
 Still open: `main` has no branch protection and Dependabot is off. Both need a repo admin.

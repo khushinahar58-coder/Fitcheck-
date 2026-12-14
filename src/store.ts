@@ -17,7 +17,7 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import type { ClothingItem, SavedOutfit, CalendarEntry, OutfitSlot } from './types';
 import { FIRST_PROFILE_ID, starterItems, storageKeys, type Starter } from './lib/profiles';
-import { daysBetween, idleDays, todayISO, toISODate, wearDateFor, withWearOn, withoutWearOn } from './lib/wear';
+import { daysBetween, idleDays, RARELY_WORN_DAYS, todayISO, toISODate, wearDateFor, withWearOn, withoutWearOn } from './lib/wear';
 
 export { todayISO } from './lib/wear';
 
@@ -289,7 +289,7 @@ export function getItemsByCategory(items: ClothingItem[], category: string): Clo
 
 // Pieces that have sat for `threshold` days or more, longest first. A piece that has never
 // been worn counts from the day it was added.
-export function getRarelyWornItems(items: ClothingItem[], threshold = 30): ClothingItem[] {
+export function getRarelyWornItems(items: ClothingItem[], threshold = RARELY_WORN_DAYS): ClothingItem[] {
   return items
     .filter((i) => idleDays(i) >= threshold)
     .sort((a, b) => idleDays(b) - idleDays(a));

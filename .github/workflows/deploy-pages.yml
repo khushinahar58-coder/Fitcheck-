@@ -32,6 +32,9 @@ jobs:
       # A failing test stops the deploy, so a broken push to main never goes live.
       - run: npm test
       - run: npm run test:harness
+      # The browser tests walk the happy path (Work -> look -> wear it today -> mark worn) in
+      # Chrome, which GitHub's Ubuntu runners already have. A broken flow stops the deploy too.
+      - run: npm run test:e2e
       - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -77,7 +77,7 @@ function issueDate(): string {
 
 export default function HomeScreen({ items, onSelectOccasion, onNavigate, todaysEntries }: Props) {
   const { profile, settings, weatherFor, forecastStatus, fmt, fmtShort } = useApp();
-  const allRarelyWorn = getRarelyWornItems(items, 30);
+  const allRarelyWorn = getRarelyWornItems(items);
   const rarelyWorn = allRarelyWorn.slice(0, 6);
   const gap = closetGap(items);
   const weather = weatherFor(todayISO());
@@ -170,6 +170,7 @@ export default function HomeScreen({ items, onSelectOccasion, onNavigate, todays
           <div className="flex-1 min-w-0">
             <h3 className="text-[11px] font-sans font-semibold uppercase tracking-[0.2em] text-clay-600">Ask FitCheck</h3>
             <p className="font-serif italic text-[15px] text-ink-800 mt-1 leading-snug">"What do I wear to a birthday dinner Friday?"</p>
+            <p className="text-[11px] text-ink-400 mt-1" data-testid="ask-not-ai">Reads the occasion, day and weather. Rules, not AI.</p>
           </div>
           <span className="w-9 h-9 rounded-full bg-ink-900 flex items-center justify-center flex-shrink-0">
             <ArrowRight size={16} className="text-cream-50 group-hover:translate-x-0.5 transition-transform" />

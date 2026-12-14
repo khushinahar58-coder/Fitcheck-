@@ -82,7 +82,7 @@ export default function ProfileScreen({
 }: Props) {
   const { profile, settings, weatherFor, forecastStatus, fmt } = useApp();
   const avatar = profile.avatar;
-  const rarelyWorn = getRarelyWornItems(items, 30);
+  const rarelyWorn = getRarelyWornItems(items);
   const freshItems = items.filter((i) => i.lastWornDaysAgo >= 0 && i.lastWornDaysAgo < 14);
   const wornCount = calendarEntries.filter((e) => e.worn).length;
 
