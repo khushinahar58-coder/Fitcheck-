@@ -4,7 +4,8 @@
 // Used by src/eval.js after a run, and on its own to merge several result files
 // (for example one per case, run in parallel):
 //
-//   npm run report -- results/a.json results/b.json   (writes results/<first>-merged.md)
+//   npm run report -- results/a.json results/b.json   (writes results/<first>-merged.md and .json)
+//   npm run report -- --out results/<name> ...        (choose the output name)
 //   npm run report -- --recheck results/a.json ...    (re-runs the code checks first, no AI calls)
 
 import fs from 'node:fs';
@@ -118,17 +119,23 @@ export function recheck(results, rubric) {
 
 // CLI: merge result files into one report.  --recheck re-runs the code checks first.
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const argv = process.argv.slice(2);
+  const outAt = argv.indexOf('--out');
+  const outBase = outAt >= 0 ? argv[outAt + 1] : null;
+  const files = argv.filter((a, i) => !a.startsWith('--') && !(outAt >= 0 && i === outAt + 1));
   if (!files.length) {
-    console.error('Usage: npm run report -- [--recheck] results/<file>.json [more.json ...]');
+    console.error('Usage: npm run report -- [--recheck] [--out results/<name>] results/<file>.json [more.json ...]');
     process.exit(1);
   }
   const datas = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
   const { rubric } = loadHarness();
   const results = datas.flatMap((d) => d.results);
-  if (process.argv.includes('--recheck')) recheck(results, rubric);
-  const meta = { ...datas[0], runs: [...new Set(datas.map((d) => d.runs))].join('/') };
-  const out = files[0].replace(/\.json$/, '-merged.md');
-  fs.writeFileSync(out, report({ title: `Eval results (merged from ${files.length} file(s))`, results, cases: loadCases(), rubric, meta }));
-  console.log(`Wrote ${path.relative(process.cwd(), out)}`);
+  const rechecked = argv.includes('--recheck');
+  if (rechecked) recheck(results, rubric);
+  const { results: _drop, ...first } = datas[0];
+  const meta = { ...first, runs: [...new Set(datas.map((d) => d.runs))].join('/'), merged_from: files.map((f) => path.basename(f)), rechecked };
+  const base = outBase || files[0].replace(/\.json$/, '-merged');
+  fs.writeFileSync(`${base}.md`, report({ title: `Eval results (merged from ${files.length} file(s))`, results, cases: loadCases(), rubric, meta }));
+  fs.writeFileSync(`${base}.json`, JSON.stringify({ ...meta, results }, null, 2));
+  console.log(`Wrote ${path.relative(process.cwd(), base)}.md and .json`);
 }

@@ -12,10 +12,13 @@ AI coding assistant: "Update the harness from my-agent.md."
 ## Status
 
 - **Level 1 (it runs): works.** No API key needed.
-- **Level 2 (AI connected):** needs an `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`
-  in an environment variable, never in a file. Not set up.
-- **Level 3 (evals):** `npm run check` passes. Without a key, `npm run eval`
-  writes a hand-grading sheet to `results/`.
+- **Level 2 (AI connected): works** with a free OpenRouter model
+  (`OPENROUTER_API_KEY` in an environment variable, never in a file), or with an
+  `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`.
+- **Level 3 (evals): run.** 30 runs (6 cases x 5) on Dec 13, graded by code
+  checks and an AI judge: 8/30 passed every row; rediscovery and readback fail
+  most. Read [`results/EVAL-REPORT.md`](results/EVAL-REPORT.md). `npm run check`
+  passes. Without a key, `npm run eval` writes a hand-grading sheet to `results/`.
 - **The six cases** were rewritten on Nov 17 and name exact pieces and days in
   the test data. They live in `my-agent.md`; change them there.
 
