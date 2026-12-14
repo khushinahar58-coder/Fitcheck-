@@ -146,6 +146,12 @@ five kinds of weather, and `tests/ask.test.ts` holds the golden and adversarial 
 closets the rules were tuned on, so they show the rules do what was intended, not that people like the looks. If a
 language model replaces either part later, these tests are the bar it has to clear.
 
+`tests/heldout.test.ts` adds four hostile closets the rules were never tuned on (six tops and nothing else; tops and
+trousers with no shoes; all black plus colors FitCheck has no word for; coats and accessories only), across every
+occasion and weather. It checks the engine never crashes, never invents a piece or a category, gives a plain reason
+when no look is possible, and keeps every reason true. It caught one untrue reason: a look with an unreadable color
+("Not specified") was described as "all neutrals". That line now says the colors were not checked.
+
 ## 7. Open Questions
 
 1. **Course deployment:** the course's final software is expected on the team's WordPress site; this is a React app.

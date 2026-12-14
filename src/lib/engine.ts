@@ -384,7 +384,16 @@ function reasonsFor(c: Candidate, o: EngineOptions, profile: OccasionProfile, w:
 
   if (reasons.length < 2) {
     const accents = pieces.filter((p) => !p.a.color.neutral && !isDenim(p));
-    reasons.push(accents.length === 0 ? 'All neutrals, so everything goes together' : `One pop of ${lower(accents[0].item.color)}`);
+    // A color with no recognised word ("Not specified", "Onyx") is scored as a neutral so the
+    // look still works, but the reason must not claim it is one (found by tests/heldout.test.ts).
+    const unread = pieces.find((p) => !p.a.color.known);
+    reasons.push(
+      accents.length > 0
+        ? `One pop of ${lower(accents[0].item.color)}`
+        : unread
+          ? `Colors not checked: FitCheck can't read the color of your ${unread.item.name}`
+          : 'All neutrals, so everything goes together'
+    );
   }
   return reasons;
 }
