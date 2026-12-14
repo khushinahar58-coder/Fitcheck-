@@ -1,3 +1,6 @@
+// Ask FitCheck: a typed request ("party tomorrow, no heels") is parsed (lib/ask.ts) and answered
+// with looks from the same engine as the occasion screens. Logs look_shown and look_chosen
+// (source 'ask') to the on-device event log.
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUp, Heart, Info, MessageCircle, Plus } from 'lucide-react';
 import type { CalendarEntry, ClothingItem, Outfit } from '../types';
@@ -5,6 +8,7 @@ import { OCCASIONS } from '../data';
 import { getItemById } from '../store';
 import { answerAsk, EXAMPLE_ASKS, type AskTurn } from '../lib/ask';
 import { useApp } from '../lib/appContext';
+import { isRarelyWorn } from '../lib/wear';
 import FigureCard from '../components/FigureCard';
 import type { AvatarConfig } from '../lib/profiles';
 import type { ConfirmationContext, Screen } from '../App';
@@ -40,7 +44,7 @@ function FigureToggle({ items, avatar }: { items: ClothingItem[]; avatar: Avatar
 type Turn = AskTurn;
 
 export default function AskScreen({ items, calendarEntries, turns, onTurnsChange, onBack, onConfirmOutfit, onNavigate }: Props) {
-  const { forecast, fmt, fmtShort, profile } = useApp();
+  const { forecast, fmt, fmtShort, profile, track } = useApp();
   const [draft, setDraft] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -49,6 +53,9 @@ export default function AskScreen({ items, calendarEntries, turns, onTurnsChange
     if (question.length < 2) return;
     const answer = answerAsk(question, { items, forecast, entries: calendarEntries, formatTemp: fmt });
     onTurnsChange((prev) => [...prev, { id: Date.now(), question, answer }]);
+    answer.outfits.forEach((_, i) =>
+      track('look_shown', { rank: i + 1, occasion: answer.parse.occasionId, source: 'ask' })
+    );
     setDraft('');
   };
 
@@ -58,6 +65,14 @@ export default function AskScreen({ items, calendarEntries, turns, onTurnsChange
 
   const wear = (turn: Turn, outfit: Outfit) => {
     const occasion = OCCASIONS.find((o) => o.id === turn.answer.parse.occasionId)!;
+    const worn = outfit.slots.map((s) => getItemById(items, s.itemId)).filter((i): i is ClothingItem => !!i);
+    track('look_chosen', {
+      rank: turn.answer.outfits.indexOf(outfit) + 1,
+      occasion: occasion.id,
+      rarelyWorn: worn.some((i) => isRarelyWorn(i)),
+      swapped: false,
+      source: 'ask',
+    });
     onConfirmOutfit({
       occasionId: occasion.id,
       occasionLabel: occasion.label,

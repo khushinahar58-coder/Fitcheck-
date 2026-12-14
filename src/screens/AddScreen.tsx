@@ -5,6 +5,7 @@ import { Camera, ImagePlus, Check, X, Sparkles, ArrowRight, Wand2, ShoppingBag, 
 import type { ClothingItem, Category } from '../types';
 import { CATEGORIES, SAMPLE_GALLERY } from '../data';
 import { shrinkPhoto, hasRoomFor, PhotoError } from '../lib/photos';
+import { useApp } from '../lib/appContext';
 import type { Screen } from '../App';
 
 interface Props {
@@ -48,6 +49,7 @@ export default function AddScreen({ onAddItem, onNavigate, currentCount }: Props
   const [preparing, setPreparing] = useState(false);
   const [photoError, setPhotoError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { track } = useApp();
   const alertRef = useRef<HTMLDivElement>(null);
 
   // Bring the message into view; otherwise it can sit under the bottom navigation.
@@ -82,6 +84,7 @@ export default function AddScreen({ onAddItem, onNavigate, currentCount }: Props
   const handleAdd = () => {
     if (!selectedImage) return;
     if (!hasRoomFor(selectedImage)) {
+      track('storage_full', { where: 'add' });
       setPhotoError(
         "Your closet is full on this device, so this piece wasn't saved. Remove a few pieces you've added, then try again."
       );
@@ -96,6 +99,7 @@ export default function AddScreen({ onAddItem, onNavigate, currentCount }: Props
       lastWornDaysAgo: -1,
       tags: ['newly-added'],
     });
+    track('piece_added', { method: mode === 'gallery' ? 'gallery' : 'photo', count: 1 });
     setShowSuccess(true);
     setTimeout(() => {
       setShowSuccess(false);

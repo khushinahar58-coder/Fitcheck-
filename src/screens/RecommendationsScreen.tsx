@@ -1,4 +1,7 @@
-import { useState, useMemo, useEffect } from 'react';
+// The looks screen for one occasion: ranked looks from the outfit engine (lib/engine.ts) for
+// today's forecast, each editable (swap, remove, add a piece) before "I'd wear this". Logs
+// look_shown, piece_swapped and look_chosen to the on-device event log for the OECs.
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { ArrowLeft, Heart, RefreshCw, Check, Sparkles, ArrowRight, X, Plus, Trash2, Shirt, PersonStanding } from 'lucide-react';
 import type { ClothingItem, OccasionId, Outfit, OutfitSlot, Category, CalendarEntry } from '../types';
 import { OCCASIONS, CATEGORIES } from '../data';
@@ -25,7 +28,7 @@ const FIRST_PAGE = 4;
 export default function RecommendationsScreen({ occasionId, items, calendarEntries, onBack, onConfirmOutfit, onNavigate }: Props) {
   const occasion = OCCASIONS.find((o) => o.id === occasionId)!;
   const OccasionIcon = getOccasionIcon(occasion.emoji);
-  const { profile, weatherFor, fmt, fmtShort } = useApp();
+  const { profile, weatherFor, fmt, fmtShort, track } = useApp();
   const today = todayISO();
   const weather = weatherFor(today);
   const WeatherIcon = getWeatherIcon(weather?.icon ?? 'cloud-sun');
@@ -65,8 +68,21 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
     setRemovedRoles(new Set());
   }, [shownLookId]);
 
-  const handleSwap = (role: string, _currentItemId: string, newItemId: string) => {
+  // Rank 1 is the engine's top pick. Logged once per look per visit (the ref survives React's
+  // development double-run of effects).
+  const rank = selectedOutfit ? allOutfits.findIndex((o) => o.id === selectedOutfit.id) + 1 : 0;
+  const shownLogged = useRef(new Set<string>());
+  useEffect(() => {
+    if (!shownLookId || shownLogged.current.has(shownLookId)) return;
+    shownLogged.current.add(shownLookId);
+    track('look_shown', { rank, occasion: occasionId, source: 'occasion' });
+  }, [shownLookId, rank, occasionId, track]);
+
+  const handleSwap = (role: string, currentItemId: string, newItemId: string) => {
     setSwapState(null);
+    if (selectedOutfit && newItemId !== currentItemId) {
+      track('piece_swapped', { rank, occasion: occasionId });
+    }
     if (selectedOutfit) {
       setSwapOverrides((prev) => ({
         ...prev,
@@ -423,6 +439,13 @@ export default function RecommendationsScreen({ occasionId, items, calendarEntri
           {/* Action button */}
           <button
             onClick={() => {
+              track('look_chosen', {
+                rank,
+                occasion: occasionId,
+                rarelyWorn: effectiveItems.some(isRarelyWorn30),
+                swapped: selectedOutfit.slots.some((s) => swapOverrides[`${selectedOutfit.id}-${s.role}`]),
+                source: 'occasion',
+              });
               onConfirmOutfit({
                 occasionId: occasion.id,
                 occasionLabel: occasion.label,

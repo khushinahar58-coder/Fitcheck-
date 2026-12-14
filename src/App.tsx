@@ -1,6 +1,11 @@
+// The app shell: profiles and settings at the top, then one Shell per profile that owns the
+// wardrobe store, the current screen and the bottom navigation. It is also where store actions
+// are logged to the on-device event log (lib/events.ts) when a screen does not know enough to
+// log them itself, and where the "storage full" warning is shown.
 import { useState, useCallback, useEffect } from 'react';
 import { Home, Shirt, Plus, Bookmark, CalendarDays } from 'lucide-react';
-import { useWardrobeStore } from './store';
+import { useWardrobeStore, todayISO } from './store';
+import { isRarelyWorn } from './lib/wear';
 import type { DayWeather, OccasionId } from './types';
 import type { AskTurn } from './lib/ask';
 import { AppProvider, useAppValue } from './lib/appContext';
@@ -151,6 +156,35 @@ function Shell({
 
   const store = useWardrobeStore({ id: profile.id, starter: profile.starter });
   const app = useAppValue(profile, settings);
+  const { track } = app;
+
+  // Log each time saving starts failing (not on every render while it stays full).
+  useEffect(() => {
+    if (store.storageFull) track('storage_full', { where: 'store' });
+  }, [store.storageFull, track]);
+
+  const addToCalendar = useCallback(
+    (from: 'look' | 'saved') => (entry: Parameters<typeof store.addOutfitToCalendar>[0]) => {
+      store.addOutfitToCalendar(entry);
+      track('look_planned', { occasion: entry.occasionId, forToday: entry.date === todayISO(), from });
+    },
+    [store, track]
+  );
+
+  const markWorn = useCallback(
+    (entryId: string) => {
+      const entry = store.calendarEntries.find((e) => e.id === entryId);
+      if (!entry || entry.worn) return;
+      // Checked before the wear is recorded, while the pieces still show how long they had waited.
+      const rarelyWorn = entry.slots.some((s) => {
+        const item = store.items.find((i) => i.id === s.itemId);
+        return !!item && isRarelyWorn(item);
+      });
+      store.markEntryWorn(entryId);
+      track('look_marked_worn', { pieces: entry.slots.length, rarelyWorn });
+    },
+    [store, track]
+  );
 
   const navigate = useCallback((s: Screen) => {
     setScreen(s);
@@ -217,7 +251,10 @@ function Shell({
             )}
             {screen === 'quickadd' && (
               <QuickAddScreen
-                onAddItems={store.addItems}
+                onAddItems={(list) => {
+                  store.addItems(list);
+                  track('piece_added', { method: 'typed', count: list.length });
+                }}
                 onNavigate={navigate}
                 onBack={() => navigate('add')}
                 currentCount={store.items.length}
@@ -229,7 +266,7 @@ function Shell({
                 items={store.items}
                 calendarEntries={store.calendarEntries}
                 onRemove={store.removeSavedOutfit}
-                onAddToCalendar={store.addOutfitToCalendar}
+                onAddToCalendar={addToCalendar('saved')}
                 onViewOutfit={handleViewSaved}
                 viewingId={viewingSavedId}
                 onNavigate={handleNavigateFromSaved}
@@ -241,7 +278,7 @@ function Shell({
                 entries={store.calendarEntries}
                 items={store.items}
                 onRemoveEntry={store.removeCalendarEntry}
-                onMarkWorn={store.markEntryWorn}
+                onMarkWorn={markWorn}
                 onUnmarkWorn={store.unmarkEntryWorn}
                 onNavigate={navigate}
               />
@@ -288,21 +325,30 @@ function Shell({
                 ctx={confirmationCtx}
                 items={store.items}
                 onBack={() => setScreen(confirmationCtx.backTo ?? 'recommendations')}
-                onSaveOutfit={store.saveOutfit}
-                onAddToCalendar={store.addOutfitToCalendar}
+                onSaveOutfit={(outfit) => {
+                  store.saveOutfit(outfit);
+                  track('look_saved', { occasion: outfit.occasionId, pieces: outfit.slots.length });
+                }}
+                onAddToCalendar={addToCalendar('look')}
                 onNavigate={navigate}
               />
             )}
             {screen === 'extract' && (
               <ExtractItemsScreen
-                onAddItem={store.addItem}
+                onAddItem={(item) => {
+                  store.addItem(item);
+                  track('piece_added', { method: 'extracted', count: 1 });
+                }}
                 onNavigate={navigate}
                 onBack={() => navigate('add')}
               />
             )}
             {screen === 'import' && (
               <ImportPurchasesScreen
-                onAddItem={store.addItem}
+                onAddItem={(item) => {
+                  store.addItem(item);
+                  track('piece_added', { method: 'imported', count: 1 });
+                }}
                 onNavigate={navigate}
                 onBack={() => navigate('add')}
               />

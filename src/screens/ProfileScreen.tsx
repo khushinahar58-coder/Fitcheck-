@@ -1,3 +1,5 @@
+// Profile and settings: whose closet this is, the figure, wardrobe insights, "How FitCheck is
+// doing" (the OEC stats from the on-device event log), weather settings and the data controls.
 import { useMemo, useState } from 'react';
 import {
   Shirt,
@@ -18,6 +20,7 @@ import type { ClothingItem, SavedOutfit, CalendarEntry } from '../types';
 import { CATEGORIES } from '../data';
 import { getItemById, getRarelyWornItems, todayISO } from '../store';
 import FigureCard from '../components/FigureCard';
+import StatsCard from '../components/StatsCard';
 import { generateOutfits } from '../lib/engine';
 import { useApp } from '../lib/appContext';
 import {
@@ -456,6 +459,9 @@ export default function ProfileScreen({
         </div>
       </div>
 
+      {/* Success measures from the on-device event log */}
+      <StatsCard profileId={profile.id} />
+
       {/* Settings */}
       <div className="px-6 pb-6" id="settings">
         <h3 className="text-sm font-medium text-ink-500 uppercase tracking-wider mb-3">Weather settings</h3>
@@ -559,7 +565,7 @@ export default function ProfileScreen({
         <h3 className="text-sm font-medium text-ink-500 uppercase tracking-wider mb-3">Your data</h3>
         <div className="bg-white rounded-3xl border border-cream-200/60 p-5">
           <p className="text-xs text-ink-500 leading-relaxed">
-            Your closets, photos, saved looks and calendar are stored only in this browser. They are never uploaded
+            Your closets, photos, saved looks, calendar and usage stats are stored only in this browser. They are never uploaded
             and there is no account. The app does contact three outside services: Open-Meteo for the forecast (it
             receives your city's coordinates, any city name you search for, and your location if you tap "Use my
             location"), Google Fonts for the typefaces, and Pexels for the first starter closet's photos.

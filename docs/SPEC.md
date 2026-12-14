@@ -129,6 +129,15 @@ Observable evidence that each core job works. Thresholds are placeholders for th
 | Rediscovery | Chosen look includes at least one piece not worn in 30+ days | ≥ 1 in 3 chosen looks |
 | Clarity | Testers can say what Keep/Save (renamed) does without help | 5 of 5 testers |
 
+**How these are measured in the app.** `src/lib/events.ts` keeps an on-device event log per profile (the last 500
+events in `localStorage`, never sent anywhere, no piece names or typed text): `look_shown`, `look_chosen` (rank, and
+whether it has a piece idle 30+ days), `piece_swapped`, `look_saved`, `look_planned`, `look_marked_worn`,
+`piece_added` (photo, gallery, typed, extracted or imported), `storage_full` and `weather_unavailable`. Profile →
+*How FitCheck is doing* shows Setup (pieces added in the first 5 minutes, and how), Getting dressed (share of chosen
+looks from the first 3), Rediscovery (share of chosen looks with a rarely-worn piece, against 1 in 3), the swap rate,
+and storage and forecast failures. A tester can export the log as JSON for the team and clear it. Extraction quality
+and Clarity still need observation in a test session.
+
 ## 6. AI Evaluation Plan (draft)
 
 For the recommendation engine and the chat:

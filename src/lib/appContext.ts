@@ -1,9 +1,10 @@
-// Things most screens need: who is using the app, their units, and the forecast.
-// Kept in one context so screens do not pass them down by hand.
+// Things most screens need: who is using the app, their units, the forecast, and track() for
+// the on-device event log (lib/events.ts). Kept in one context so screens do not pass them down.
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { DayWeather } from '../types';
 import type { AppSettings, Profile } from './profiles';
+import { logEvent, type EventData, type EventName } from './events';
 import { fetchForecast, forecastFor, formatTemp, readCachedForecast, writeCachedForecast, type City } from './weather';
 
 export type ForecastStatus = 'loading' | 'ready' | 'unavailable';
@@ -16,6 +17,7 @@ export interface AppContextValue {
   weatherFor: (dateISO: string) => DayWeather | null;
   fmt: (celsius: number) => string; // "54°F"
   fmtShort: (celsius: number) => string; // "54°"
+  track: (name: EventName, data?: EventData) => void; // logs to this profile's on-device event log
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -66,5 +68,14 @@ export function useAppValue(profile: Profile, settings: AppSettings): AppContext
   const weatherFor = useCallback((dateISO: string) => forecastFor(forecast, dateISO), [forecast]);
   const fmt = useCallback((celsius: number) => formatTemp(celsius, settings.unit), [settings.unit]);
   const fmtShort = useCallback((celsius: number) => formatTemp(celsius, settings.unit, false), [settings.unit]);
-  return { profile, settings, forecast, forecastStatus: status, weatherFor, fmt, fmtShort };
+  const track = useCallback((name: EventName, data?: EventData) => {
+    logEvent(profile.id, name, data);
+  }, [profile.id]);
+
+  // A forecast that could not be fetched is logged once per profile visit.
+  useEffect(() => {
+    if (status === 'unavailable') logEvent(profile.id, 'weather_unavailable');
+  }, [status, profile.id]);
+
+  return { profile, settings, forecast, forecastStatus: status, weatherFor, fmt, fmtShort, track };
 }

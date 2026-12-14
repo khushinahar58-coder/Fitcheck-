@@ -79,6 +79,7 @@ export function storageKeys(profileId: string) {
     wardrobe: `fitcheck-wardrobe${suffix}`,
     saved: `fitcheck-saved${suffix}`,
     calendar: `fitcheck-calendar${suffix}`,
+    events: `fitcheck-events${suffix}`, // on-device OEC event log, see lib/events.ts
   };
 }
 
