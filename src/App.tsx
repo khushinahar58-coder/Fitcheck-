@@ -205,6 +205,7 @@ function Shell({
                 items={store.items}
                 onUpdateItem={store.updateItem}
                 onRemoveItem={store.removeItem}
+                usageOf={store.usageOf}
               />
             )}
             {screen === 'add' && (
@@ -240,12 +241,8 @@ function Shell({
                 entries={store.calendarEntries}
                 items={store.items}
                 onRemoveEntry={store.removeCalendarEntry}
-                onMarkWorn={(entryId, itemIds) => {
-                  const entry = store.calendarEntries.find((e) => e.id === entryId);
-                  store.markCalendarEntryWorn(entryId);
-                  store.markItemsWorn(itemIds, entry?.date);
-                }}
-                onUnmarkWorn={store.unmarkCalendarEntryWorn}
+                onMarkWorn={store.markEntryWorn}
+                onUnmarkWorn={store.unmarkEntryWorn}
                 onNavigate={navigate}
               />
             )}

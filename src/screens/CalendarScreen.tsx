@@ -1,3 +1,5 @@
+// The calendar: a month grid of planned looks, each with a detail view where a look can be
+// marked worn (one store action, markEntryWorn) or un-marked, or removed from the plan.
 import { useState, useMemo } from 'react';
 import {
   ChevronLeft,
@@ -17,7 +19,7 @@ interface Props {
   entries: CalendarEntry[];
   items: ClothingItem[];
   onRemoveEntry: (id: string) => void;
-  onMarkWorn: (entryId: string, itemIds: string[]) => void;
+  onMarkWorn: (entryId: string) => void; // flags the entry worn AND records the wear on its pieces
   onUnmarkWorn: (entryId: string) => void;
   onNavigate: (s: Screen) => void;
 }
@@ -99,8 +101,7 @@ export default function CalendarScreen({
 
   const handleMarkWorn = (entry: CalendarEntry) => {
     if (entry.worn) return;
-    const itemIds = entry.slots.map((s) => s.itemId);
-    onMarkWorn(entry.id, itemIds);
+    onMarkWorn(entry.id);
     setViewingEntry((prev) => prev ? { ...prev, worn: true, wornAt: Date.now() } : null);
   };
 

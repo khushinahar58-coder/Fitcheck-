@@ -1,7 +1,23 @@
+// The wardrobe store: one React hook that owns a profile's closet, saved looks and calendar,
+// and keeps them in this browser's localStorage. There is no server.
+//
+// Decisions worth knowing:
+//   - Removing a piece also takes it out of every saved look and calendar entry that used it
+//     (the Wardrobe screen says how many first and asks). A look or entry left with no pieces
+//     at all is deleted; one with pieces left is kept, smaller. We chose this over keeping
+//     "incomplete" looks that point at a missing piece, because a ghost id silently shrank
+//     looks and could never be worn or fixed.
+//   - "Mark as worn" is one action, markEntryWorn: it flags the calendar entry AND records the
+//     wear on each of its pieces in the same step, so the two can never disagree.
+//     unmarkEntryWorn is its exact undo.
+//   - A failed save (the ~5 MB localStorage cap, usually photos) sets storageFull. The change
+//     is still on screen but will be lost on refresh until space is freed; every later change
+//     retries the save, so removing a photo clears the warning by itself.
+
 import { useState, useCallback, useEffect, useMemo } from 'react';
-import type { ClothingItem, SavedOutfit, CalendarEntry } from './types';
+import type { ClothingItem, SavedOutfit, CalendarEntry, OutfitSlot } from './types';
 import { FIRST_PROFILE_ID, starterItems, storageKeys, type Starter } from './lib/profiles';
-import { daysBetween, idleDays, todayISO, toISODate } from './lib/wear';
+import { daysBetween, idleDays, todayISO, toISODate, wearDateFor, withWearOn, withoutWearOn } from './lib/wear';
 
 export { todayISO } from './lib/wear';
 
@@ -44,13 +60,40 @@ function daysSinceLastWorn(item: ClothingItem, today: string): number {
   return Math.max(0, daysBetween(latest, today));
 }
 
-// The date a wear is recorded under: a look planned for a future date but worn now counts as today.
-function wearDateFor(dateISO: string | undefined, today: string): string {
-  return dateISO && dateISO < today ? dateISO : today;
-}
-
 const sameLook = (a: string[], b: string[]) =>
   a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
+
+// How many saved looks and calendar entries use a piece. Shown before the piece is removed.
+export interface PieceUsage {
+  looks: number;
+  plans: number;
+}
+
+export function pieceUsage(itemId: string, savedOutfits: SavedOutfit[], calendarEntries: CalendarEntry[]): PieceUsage {
+  const uses = (slots: OutfitSlot[]) => slots.some((s) => s.itemId === itemId);
+  return {
+    looks: savedOutfits.filter((o) => uses(o.slots)).length,
+    plans: calendarEntries.filter((e) => uses(e.slots)).length,
+  };
+}
+
+// "2 saved looks and 1 calendar plan", leaving out whichever is zero. Used in the remove warning.
+export function usageSummary(usage: PieceUsage): string {
+  const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  const parts: string[] = [];
+  if (usage.looks) parts.push(count(usage.looks, 'saved look'));
+  if (usage.plans) parts.push(count(usage.plans, 'calendar plan'));
+  return parts.join(' and ');
+}
+
+// Takes a removed piece out of a list of looks or calendar entries. Anything left with no
+// pieces is dropped; anything with pieces left is kept with the rest of its pieces.
+export function withoutPiece<T extends { slots: OutfitSlot[] }>(list: T[], itemId: string): T[] {
+  if (!list.some((x) => x.slots.some((s) => s.itemId === itemId))) return list;
+  return list
+    .map((x) => (x.slots.some((s) => s.itemId === itemId) ? { ...x, slots: x.slots.filter((s) => s.itemId !== itemId) } : x))
+    .filter((x) => x.slots.length > 0);
+}
 
 export interface StoreProfile {
   id: string;
@@ -67,18 +110,23 @@ export function useWardrobeStore(profile: StoreProfile = FIRST_PROFILE) {
   );
   const [savedOutfits, setSavedOutfits] = useState<SavedOutfit[]>(() => loadFromStorage(keys.saved, []));
   const [calendarEntries, setCalendarEntries] = useState<CalendarEntry[]>(() => loadFromStorage(keys.calendar, []));
-  const [storageFull, setStorageFull] = useState(false);
+  // Which of the three saves last failed. Any failure means a refresh would lose changes.
+  const [unsaved, setUnsaved] = useState({ wardrobe: false, saved: false, calendar: false });
+  const storageFull = unsaved.wardrobe || unsaved.saved || unsaved.calendar;
 
   useEffect(() => {
-    setStorageFull(!saveToStorage(keys.wardrobe, storedItems));
+    const failed = !saveToStorage(keys.wardrobe, storedItems);
+    setUnsaved((prev) => (prev.wardrobe === failed ? prev : { ...prev, wardrobe: failed }));
   }, [keys, storedItems]);
 
   useEffect(() => {
-    saveToStorage(keys.saved, savedOutfits);
+    const failed = !saveToStorage(keys.saved, savedOutfits);
+    setUnsaved((prev) => (prev.saved === failed ? prev : { ...prev, saved: failed }));
   }, [keys, savedOutfits]);
 
   useEffect(() => {
-    saveToStorage(keys.calendar, calendarEntries);
+    const failed = !saveToStorage(keys.calendar, calendarEntries);
+    setUnsaved((prev) => (prev.calendar === failed ? prev : { ...prev, calendar: failed }));
   }, [keys, calendarEntries]);
 
   const today = todayISO();
@@ -102,9 +150,18 @@ export function useWardrobeStore(profile: StoreProfile = FIRST_PROFILE) {
     setItems((prev) => prev.map((i) => (i.id === id ? { ...i, ...changes } : i)));
   }, []);
 
+  // Removes a piece from the closet and from every saved look and calendar entry that used it,
+  // so nothing is left pointing at a piece that no longer exists. See the header for why.
   const removeItem = useCallback((id: string) => {
     setItems((prev) => prev.filter((i) => i.id !== id));
+    setSavedOutfits((prev) => withoutPiece(prev, id));
+    setCalendarEntries((prev) => withoutPiece(prev, id));
   }, []);
+
+  const usageOf = useCallback(
+    (id: string): PieceUsage => pieceUsage(id, savedOutfits, calendarEntries),
+    [savedOutfits, calendarEntries]
+  );
 
   const saveOutfit = useCallback((outfit: SavedOutfit) => {
     // A look that is already saved (e.g. renamed) keeps its place; a new one goes on top.
@@ -140,13 +197,7 @@ export function useWardrobeStore(profile: StoreProfile = FIRST_PROFILE) {
         .flatMap((e) => e.slots.map((s) => s.itemId))
     );
     const ids = new Set(entry.slots.map((s) => s.itemId).filter((id) => !stillWorn.has(id)));
-    setItems((prev) =>
-      prev.map((item) =>
-        ids.has(item.id) && item.wearDates?.includes(day)
-          ? { ...item, wearDates: item.wearDates.filter((d) => d !== day) }
-          : item
-      )
-    );
+    setItems((prev) => prev.map((item) => (ids.has(item.id) ? withoutWearOn(item, day) : item)));
   }, []);
 
   const removeCalendarEntry = useCallback(
@@ -158,30 +209,25 @@ export function useWardrobeStore(profile: StoreProfile = FIRST_PROFILE) {
     [calendarEntries, takeBackWear]
   );
 
-  const markCalendarEntryWorn = useCallback((entryId: string) => {
-    const now = Date.now();
-    const today = todayISO();
-    setCalendarEntries((prev) =>
-      prev.map((e) =>
-        e.id === entryId ? { ...e, worn: true, wornAt: now, wornOn: wearDateFor(e.date, today) } : e
-      )
-    );
-  }, []);
+  // "Mark as worn": the entry is flagged worn and every piece in it gets the wear, in one step.
+  // A look planned for a past day is recorded on that day; anything else on today.
+  const markEntryWorn = useCallback(
+    (entryId: string) => {
+      const entry = calendarEntries.find((e) => e.id === entryId);
+      if (!entry || entry.worn) return;
+      const day = wearDateFor(entry.date, todayISO());
+      const ids = new Set(entry.slots.map((s) => s.itemId));
+      setCalendarEntries((prev) =>
+        prev.map((e) => (e.id === entryId ? { ...e, worn: true, wornAt: Date.now(), wornOn: day } : e))
+      );
+      setItems((prev) => prev.map((item) => (ids.has(item.id) ? withWearOn(item, day) : item)));
+    },
+    [calendarEntries]
+  );
 
-  const markItemsWorn = useCallback((itemIds: string[], dateISO?: string) => {
-    const wearDate = wearDateFor(dateISO, todayISO());
-    setItems((prev) =>
-      prev.map((item) => {
-        if (!itemIds.includes(item.id)) return item;
-        const wearDates = item.wearDates ?? [];
-        if (wearDates.includes(wearDate)) return item;
-        return { ...item, wearDates: [...wearDates, wearDate] };
-      })
-    );
-  }, []);
-
-  // Undo "Mark as worn": the look goes back to planned and the wear comes off its pieces.
-  const unmarkCalendarEntryWorn = useCallback(
+  // The exact undo of markEntryWorn: the look goes back to planned and the wear comes off its
+  // pieces (unless another look worn that day used the same piece).
+  const unmarkEntryWorn = useCallback(
     (entryId: string) => {
       const entry = calendarEntries.find((e) => e.id === entryId);
       if (!entry?.worn) return;
@@ -219,13 +265,13 @@ export function useWardrobeStore(profile: StoreProfile = FIRST_PROFILE) {
     addItems,
     updateItem,
     removeItem,
+    usageOf,
     saveOutfit,
     removeSavedOutfit,
     addOutfitToCalendar,
     removeCalendarEntry,
-    markCalendarEntryWorn,
-    unmarkCalendarEntryWorn,
-    markItemsWorn,
+    markEntryWorn,
+    unmarkEntryWorn,
     getCalendarEntriesForDate,
     getTodaysEntries,
     resetCloset,

@@ -1,14 +1,18 @@
+// The wardrobe: every piece in a masonry grid, with search, category and "not worn recently"
+// filters. Tapping a piece opens a sheet to edit or remove it. Removing a piece that saved looks
+// or calendar plans use says how many first, because it is taken out of those too.
 import { useState, useMemo } from 'react';
 import { Search, X, Clock, Trash2, Pencil } from 'lucide-react';
 import type { Category, ClothingItem } from '../types';
 import { CATEGORIES } from '../data';
-import { getItemsByCategory, formatIdle, getWornUrgency } from '../store';
+import { getItemsByCategory, formatIdle, getWornUrgency, usageSummary, type PieceUsage } from '../store';
 import { idleDays } from '../lib/wear';
 
 interface Props {
   items: ClothingItem[];
   onUpdateItem: (id: string, changes: Partial<Omit<ClothingItem, 'id'>>) => void;
   onRemoveItem: (id: string) => void;
+  usageOf?: (id: string) => PieceUsage; // saved looks and calendar entries that use a piece
 }
 
 type EditDraft = Pick<ClothingItem, 'name' | 'color' | 'brand' | 'category'>;
@@ -18,18 +22,31 @@ const EDITABLE_CATEGORIES = CATEGORIES.filter((c): c is Category => c !== 'All')
 // Pinterest-style masonry columns
 const COLUMN_COUNT = 2;
 
-export default function WardrobeScreen({ items, onUpdateItem, onRemoveItem }: Props) {
+export default function WardrobeScreen({ items, onUpdateItem, onRemoveItem, usageOf }: Props) {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [notWornRecently, setNotWornRecently] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedItem, setSelectedItem] = useState<ClothingItem | null>(null);
   const [draft, setDraft] = useState<EditDraft | null>(null);
   const [editError, setEditError] = useState<string | null>(null);
+  const [confirmRemove, setConfirmRemove] = useState<PieceUsage | null>(null);
 
   const closeSheet = () => {
     setSelectedItem(null);
     setDraft(null);
     setEditError(null);
+    setConfirmRemove(null);
+  };
+
+  // A piece nothing else uses goes straight away. One used by saved looks or plans asks first.
+  const requestRemove = (item: ClothingItem) => {
+    const usage = usageOf?.(item.id) ?? { looks: 0, plans: 0 };
+    if (usage.looks + usage.plans > 0) {
+      setConfirmRemove(usage);
+      return;
+    }
+    onRemoveItem(item.id);
+    closeSheet();
   };
 
   const startEditing = (item: ClothingItem) => {
@@ -367,6 +384,34 @@ export default function WardrobeScreen({ items, onUpdateItem, onRemoveItem }: Pr
                 </div>
               )}
 
+              {confirmRemove ? (
+                <div role="alertdialog" aria-labelledby="remove-title" className="mt-6 p-4 rounded-2xl bg-clay-50 border border-clay-200">
+                  <p id="remove-title" className="text-sm font-medium text-clay-700">
+                    {selectedItem.name} is in {usageSummary(confirmRemove)}.
+                  </p>
+                  <p className="text-xs text-clay-600 mt-1 leading-relaxed">
+                    Removing it takes it out of those too. A look or plan left with no pieces is deleted; the others
+                    keep their remaining pieces.
+                  </p>
+                  <div className="flex gap-3 mt-4">
+                    <button
+                      onClick={() => setConfirmRemove(null)}
+                      className="flex-1 py-3 rounded-2xl border border-cream-300 bg-white text-ink-600 text-sm font-medium hover:bg-cream-200/60 transition-colors"
+                    >
+                      Keep it
+                    </button>
+                    <button
+                      onClick={() => {
+                        onRemoveItem(selectedItem.id);
+                        closeSheet();
+                      }}
+                      className="flex-1 py-3 rounded-2xl bg-error-500 text-cream-50 text-sm font-medium hover:bg-error-400 transition-colors"
+                    >
+                      Remove anyway
+                    </button>
+                  </div>
+                </div>
+              ) : (
               <div className="flex gap-3 mt-6">
                 <button
                   onClick={() => startEditing(selectedItem)}
@@ -376,16 +421,14 @@ export default function WardrobeScreen({ items, onUpdateItem, onRemoveItem }: Pr
                   Edit details
                 </button>
                 <button
-                  onClick={() => {
-                    onRemoveItem(selectedItem.id);
-                    closeSheet();
-                  }}
+                  onClick={() => requestRemove(selectedItem)}
                   className="flex-1 py-3 rounded-2xl border border-error-400/30 text-error-500 text-sm font-medium hover:bg-error-400/5 transition-colors flex items-center justify-center gap-2"
                 >
                   <Trash2 size={16} />
                   Remove
                 </button>
               </div>
+              )}
             </div>
             )}
           </div>

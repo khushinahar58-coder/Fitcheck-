@@ -1,5 +1,6 @@
 // Date and wear-history helpers with no React or storage in them, so the store,
-// the outfit engine and the tests can all share one definition of "rarely worn".
+// the outfit engine and the tests can all share one definition of "rarely worn" and of
+// what "mark as worn" does to a piece's wear history.
 
 import type { ClothingItem } from '../types';
 
@@ -39,4 +40,21 @@ export function idleDays(item: ClothingItem, today: string = todayISO()): number
 
 export function isRarelyWorn(item: ClothingItem, threshold = RARELY_WORN_DAYS, today?: string): boolean {
   return idleDays(item, today) >= threshold;
+}
+
+// The date a wear is recorded under: a look planned for a past day counts on that day; a look
+// planned for today or a future day but worn now counts as today.
+export function wearDateFor(plannedISO: string | undefined, today: string = todayISO()): string {
+  return plannedISO && plannedISO < today ? plannedISO : today;
+}
+
+// A piece with one more wear on `day`. Wearing it twice on the same day is still one wear.
+export function withWearOn(item: ClothingItem, day: string): ClothingItem {
+  const wearDates = item.wearDates ?? [];
+  return wearDates.includes(day) ? item : { ...item, wearDates: [...wearDates, day] };
+}
+
+// The same piece with the wear on `day` taken back off (the undo of withWearOn).
+export function withoutWearOn(item: ClothingItem, day: string): ClothingItem {
+  return item.wearDates?.includes(day) ? { ...item, wearDates: item.wearDates.filter((d) => d !== day) } : item;
 }

@@ -23,14 +23,12 @@ describe('undoing a wear', () => {
     act(() => result.current.addOutfitToCalendar(look(today, ['t2', 'b4'])));
     const entryId = result.current.calendarEntries[0].id;
 
-    act(() => {
-      result.current.markCalendarEntryWorn(entryId);
-      result.current.markItemsWorn(['t2', 'b4'], today);
-    });
+    act(() => result.current.markEntryWorn(entryId));
+    expect(result.current.calendarEntries[0].worn).toBe(true);
     expect(wearDates(result.current, 't2')).toContain(today);
     expect(getRarelyWornItems(result.current.items).map((i) => i.id)).not.toContain('t2');
 
-    act(() => result.current.unmarkCalendarEntryWorn(entryId));
+    act(() => result.current.unmarkEntryWorn(entryId));
     expect(result.current.calendarEntries[0].worn).toBe(false);
     expect(wearDates(result.current, 't2')).not.toContain(today);
     expect(wearDates(result.current, 'b4')).not.toContain(today);
@@ -45,13 +43,9 @@ describe('undoing a wear', () => {
       result.current.addOutfitToCalendar(look(today, ['t2', 'b2'], 'Evening'));
     });
     const [morning, evening] = result.current.calendarEntries;
-    act(() => {
-      result.current.markCalendarEntryWorn(morning.id);
-      result.current.markItemsWorn(['t2', 'b4'], today);
-      result.current.markCalendarEntryWorn(evening.id);
-      result.current.markItemsWorn(['t2', 'b2'], today);
-    });
-    act(() => result.current.unmarkCalendarEntryWorn(morning.id));
+    act(() => result.current.markEntryWorn(morning.id));
+    act(() => result.current.markEntryWorn(evening.id));
+    act(() => result.current.unmarkEntryWorn(morning.id));
     expect(wearDates(result.current, 't2')).toContain(today); // still worn that evening
     expect(wearDates(result.current, 'b4')).not.toContain(today);
   });
@@ -60,10 +54,7 @@ describe('undoing a wear', () => {
     const { result } = renderHook(() => useWardrobeStore());
     act(() => result.current.addOutfitToCalendar(look(today, ['d2'])));
     const entryId = result.current.calendarEntries[0].id;
-    act(() => {
-      result.current.markCalendarEntryWorn(entryId);
-      result.current.markItemsWorn(['d2'], today);
-    });
+    act(() => result.current.markEntryWorn(entryId));
     act(() => result.current.removeCalendarEntry(entryId));
     expect(result.current.calendarEntries).toHaveLength(0);
     expect(wearDates(result.current, 'd2')).not.toContain(today);

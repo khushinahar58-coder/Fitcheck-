@@ -95,7 +95,6 @@ starter closet's photos from Pexels.
 - Ask FitCheck is pattern matching. It handles the cases in section 6 and says what it understood, but it will
   miss phrasings nobody thought of.
 - The 3D figure shows colors, layers and lengths. It does not show fit, fabric or the actual garment.
-- Removing a piece leaves saved looks and calendar entries that still point at it (they show fewer pieces).
 
 ## 4. Proposed v1 Scope
 
