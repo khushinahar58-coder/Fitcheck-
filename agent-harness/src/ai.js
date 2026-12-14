@@ -5,21 +5,38 @@
 //   neither            -> no AI: the test page still works (you
 //                         write every reply), and evals are graded by hand.
 //
-// AI_PROVIDER=openai|anthropic|none forces a choice. AI_PROVIDER=script is for
-// the automated tests: it replays canned responses from the file in AI_SCRIPT.
+//   OPENROUTER_API_KEY -> OpenRouter (OpenAI-compatible), FREE models only:
+//                         the model id must end in ":free" (default below).
+//
+// AI_PROVIDER=openai|anthropic|openrouter|none forces a choice. AI_PROVIDER=script
+// is for the automated tests: it replays canned responses from the file in AI_SCRIPT.
+//
+// OPENAI_BASE_URL points the OpenAI adapter at any OpenAI-compatible server. If it
+// is an openrouter.ai URL, OPENROUTER_API_KEY is used and the free-only rule applies.
+// GRADER_MODEL (optional) picks a different model, same provider, for the LLM judge.
+//
+// Every request retries on 429 and 5xx with backoff, and calls are spaced at least
+// AI_MIN_INTERVAL_MS apart (default 3500 on OpenRouter, 0 elsewhere), because free
+// models are rate-limited. On OpenRouter, a response that reports a cost above zero
+// stops the run: these evals must never spend money.
 
 import fs from 'node:fs';
 
 const DEFAULT_MODEL = {
   openai: 'gpt-5-mini',
   anthropic: 'claude-haiku-5-5',
+  openrouter: 'nvidia/nemotron-3-ultra-550b-a55b:free',
 };
+const OPENROUTER_BASE = 'https://openrouter.ai/api/v1';
 
-export function getProvider() {
+// model (optional) overrides AI_MODEL, e.g. getProvider({ model: process.env.GRADER_MODEL }).
+export function getProvider({ model } = {}) {
   const forced = (process.env.AI_PROVIDER || '').toLowerCase();
-  const name = forced || (process.env.OPENAI_API_KEY ? 'openai' : process.env.ANTHROPIC_API_KEY ? 'anthropic' : 'none');
-  if (name === 'openai') return openai();
-  if (name === 'anthropic') return anthropic();
+  const name = forced || (process.env.OPENAI_API_KEY ? 'openai' : process.env.ANTHROPIC_API_KEY ? 'anthropic'
+    : process.env.OPENROUTER_API_KEY ? 'openrouter' : 'none');
+  if (name === 'openai') return openai({ model });
+  if (name === 'openrouter') return openai({ model, base: OPENROUTER_BASE });
+  if (name === 'anthropic') return anthropic({ model });
   if (name === 'script') return script();
   return { name: 'none', model: null, chat: null };
 }
@@ -30,11 +47,19 @@ export function getProvider() {
 //   { role: 'tool', results: [{ id, name, output }] }
 // chat() returns { text, toolCalls }.
 
-function openai() {
-  const model = process.env.AI_MODEL || DEFAULT_MODEL.openai;
+function openai({ model: override, base: forcedBase } = {}) {
+  const base = (forcedBase || process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
+  const isOpenRouter = /(^|\.|\/\/)openrouter\.ai(\/|$)/.test(base);
+  const model = override || process.env.AI_MODEL || DEFAULT_MODEL[isOpenRouter ? 'openrouter' : 'openai'];
+  const key = isOpenRouter ? process.env.OPENROUTER_API_KEY : process.env.OPENAI_API_KEY;
+  if (isOpenRouter && !model.endsWith(':free')) {
+    throw new Error(`OpenRouter model "${model}" is not a free model. This harness only runs ":free" models on OpenRouter.`);
+  }
+  const pace = pacer(base, Number(process.env.AI_MIN_INTERVAL_MS ?? (isOpenRouter ? 3500 : 0)));
   return {
-    name: 'openai',
+    name: isOpenRouter ? 'openrouter' : 'openai',
     model,
+    free: isOpenRouter,
     async chat({ system, messages, tools = [] }) {
       const msgs = [{ role: 'system', content: system }];
       for (const m of messages) {
@@ -53,9 +78,13 @@ function openai() {
       }
       const body = { model, messages: msgs };
       if (tools.length) body.tools = tools.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.parameters } }));
-      const data = await post('https://api.openai.com/v1/chat/completions', body, {
-        Authorization: `Bearer ${process.env.OPENAI_API_KEY}`,
-      });
+      await pace();
+      const data = await post(`${base}/chat/completions`, body, { Authorization: `Bearer ${key}` });
+      if (isOpenRouter && Number(data.usage?.cost) > 0) {
+        throw new Error(`OpenRouter reported a cost of ${data.usage.cost} for ${data.model}. Stopping: evals must stay free.`);
+      }
+      if (data.error) throw new Error(`AI request failed: ${JSON.stringify(data.error).slice(0, 300)}`);
+      if (!data.choices?.[0]?.message) throw new Error(`AI reply had no message: ${JSON.stringify(data).slice(0, 300)}`);
       const msg = data.choices[0].message;
       return {
         text: msg.content || '',
@@ -65,8 +94,8 @@ function openai() {
   };
 }
 
-function anthropic() {
-  const model = process.env.AI_MODEL || DEFAULT_MODEL.anthropic;
+function anthropic({ model: override } = {}) {
+  const model = override || process.env.AI_MODEL || DEFAULT_MODEL.anthropic;
   return {
     name: 'anthropic',
     model,
@@ -111,11 +140,44 @@ function script() {
   };
 }
 
-async function post(url, body, headers) {
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`AI request failed (${res.status}): ${text.slice(0, 500)}`);
-  return JSON.parse(text);
+// Retries rate limits (429) and server errors (5xx) with exponential backoff,
+// honoring Retry-After when the server sends one. Other errors fail at once.
+async function post(url, body, headers, { tries = Number(process.env.AI_RETRIES || 6) } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    let res, text;
+    try {
+      res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
+      text = await res.text();
+    } catch (err) {
+      if (attempt >= tries) throw err;
+      await sleep(backoff(attempt));
+      continue;
+    }
+    const retryable = res.status === 429 || res.status >= 500;
+    if (res.ok) {
+      try { return JSON.parse(text); } catch { if (attempt >= tries) throw new Error(`AI reply was not JSON: ${text.slice(0, 200)}`); }
+    } else if (!retryable || attempt >= tries) {
+      throw new Error(`AI request failed (${res.status}): ${text.slice(0, 500)}`);
+    }
+    const after = Number(res.headers.get('retry-after'));
+    const wait = Number.isFinite(after) && after > 0 ? after * 1000 : backoff(attempt);
+    if (process.env.AI_DEBUG) console.error(`  (retry ${attempt}: HTTP ${res.status}, waiting ${Math.round(wait / 1000)}s)`);
+    await sleep(wait);
+  }
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const backoff = (attempt) => Math.min(60000, 2000 * 2 ** (attempt - 1)) + Math.floor(Math.random() * 1000);
+
+// Spaces calls to one server at least `ms` apart, shared by every provider that
+// uses it (the agent and the judge hit the same rate limit).
+const lastCall = new Map();
+function pacer(base, ms) {
+  return async () => {
+    const wait = (lastCall.get(base) || 0) + ms - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastCall.set(base, Date.now());
+  };
 }
 
 function safeParse(s) {

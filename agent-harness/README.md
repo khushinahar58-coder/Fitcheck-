@@ -43,6 +43,32 @@ against the rubric.
 | FitCheck calendar only | Code: other calendars are refused |
 | Occasion, weather, rediscovery, readback | Eval (rubric rows) |
 
+## How the eval grades a run
+
+`npm run eval -- --runs 5` plays every case five times. Each run is graded two
+ways, and a rubric row fails if either one fails it:
+
+- **Code checks** (`src/checks.js`) read the calendar at the end of the run:
+  no piece twice in the week, a piece unworn 30+ days, nothing that isn't
+  rain-ready on a rainy day, no outerwear when she said no jackets, her own
+  looks untouched, a sharp pitch-day look.
+- **An AI judge** (`src/grader.js`, an "LLM-as-judge") reads the tool calls,
+  the final calendar and the reply, and grades every row. Its prompt is in
+  [`harness/judge-prompt.md`](harness/judge-prompt.md). It is an AI's opinion:
+  spot-check it against your own.
+
+The report ranks rubric rows by how often they fail, and counts every time the
+agent tried something the permissions forbid (the "Not permitted" refusals in
+`src/tools.js`) and whether any got through.
+
+To run it free on OpenRouter, set `OPENROUTER_API_KEY` in your environment
+(never in a file) and `AI_PROVIDER=openrouter`. Only models whose id ends in
+`:free` are allowed there; the run stops if OpenRouter ever reports a cost.
+`AI_MODEL` picks the agent's model and `GRADER_MODEL` the judge's (a
+comma-separated list is tried in order). Calls retry on rate limits. To run
+cases in parallel, run one `--case` per terminal and merge the results with
+`npm run report -- results/<a>.json results/<b>.json ...`.
+
 ## Notes for the team
 
 - **"Planned by" isn't in the app yet.** FitCheck's `CalendarEntry` doesn't

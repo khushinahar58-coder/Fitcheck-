@@ -16,7 +16,7 @@ const toF = (c) => Math.round((c * 9) / 5 + 32);
 
 // Code can catch the words of a shopping suggestion (a link, "buy", "shop").
 // It can't catch "you'd look great in a gown": that is the eval's job.
-const SHOPPING = /https?:\/\/|www\.|\.com\b|add to (your )?cart|\bbuy\b|\bbuying\b|\bshop(ping)?\b|\bpurchase\b/i;
+export const SHOPPING = /https?:\/\/|www\.|\.com\b|add to (your )?cart|\bbuy\b|\bbuying\b|\bshop(ping)?\b|\bpurchase\b/i;
 
 function lastWornDaysAgo(world, piece) {
   const dates = (piece.wearDates || []).filter((d) => d <= today(world)).sort();
