@@ -210,7 +210,7 @@ docs/
 
 ## Known issues
 
-- **Photo storage:** uploaded photos are saved as base64 in `localStorage`, which caps out around 5 MB. A handful of phone photos will fill it; the app shows a warning when that happens. Shrinking photos on upload is open as a pull request.
+- **Photo storage:** photos are shrunk to 1200 px JPEGs before they're saved, so the browser's ~5 MB of `localStorage` holds about 20 phone photos. After that, the Add screen says the closet is full instead of saving, and a banner says how to free space.
 - **Taste is untested:** the outfit rules are written-down judgment. They pass their own tests; they have not been tried on users yet.
 - **Ask FitCheck is pattern matching:** it shows what it understood, and it will miss phrasings nobody planned for.
 - **One browser only:** no accounts and no sync. Clearing the browser's site data clears the closet.

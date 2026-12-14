@@ -89,8 +89,7 @@ starter closet's photos from Pexels.
 
 **Known issues**
 
-- Photos are stored as base64 in `localStorage` (~5 MB cap). The app now warns when storage is full; shrinking
-  photos on upload is open as PR #1.
+- Photos are shrunk to 1200 px JPEGs and stored as base64 in `localStorage` (~5 MB cap, about 20 phone photos).
 - The engine's taste is untested with users. Its rules (which colors go together, how dressy each occasion is)
   are one person's judgment written down.
 - Ask FitCheck is pattern matching. It handles the cases in section 6 and says what it understood, but it will
