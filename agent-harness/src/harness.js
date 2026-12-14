@@ -10,7 +10,8 @@
 
 import { runTool } from './tools.js';
 
-const MAX_STEPS = 10;
+// HARNESS_MAX_STEPS raises the cap (for agents that call one tool per turn); default 10.
+const MAX_STEPS = Number(process.env.HARNESS_MAX_STEPS) || 10;
 
 export async function runHarness({ ai, harness, world, transcript }) {
   const system = `${harness.instructions}\n\nThe current date and time is ${world.now}. ` +

@@ -123,20 +123,39 @@ export function codeChecks(caseDef, before, after, reply) {
     if (judged) rows.weather = problems.length ? { verdict: 'fail', why: `${problems.join('; ')}.` } : { verdict: 'pass', why: 'Rainy and cold days use suitable pieces.' };
   }
 
-  // occasion: a client-pitch day's look has a sharp piece, nothing casual, and is at
-  // least as dressy as any other workday look.
+  // occasion: a client-pitch day's look has a sharp piece and nothing casual, and its
+  // average dress level (clothes and shoes, not accessories) is at least as high as
+  // any other workday look's.
   {
     const pitch = Object.values(after.events).find((e) => e && /pitch/i.test(e.title));
     const looks = pitch ? lookOn(pitch.date) : [];
     if (looks.length) {
-      const score = (e) => Math.max(...pieceIds(e).map((id) => LEVEL[piece(id).dress_level] || 0));
-      const casual = (e) => pieceIds(e).some((id) => piece(id).dress_level === 'casual' && piece(id).category !== 'Accessories');
-      const top = Math.max(...looks.map(score));
+      const worn = (e) => pieceIds(e).filter((id) => piece(id).category !== 'Accessories');
+      // Cocktail pieces count as sharp here: party-dressy isn't "sharper" for work.
+      const level = (id) => Math.min(LEVEL[piece(id).dress_level] || 0, LEVEL.sharp);
+      const avg = (e) => worn(e).reduce((n, id) => n + level(id), 0) / (worn(e).length || 1);
+      const hasSharp = (e) => worn(e).some((id) => LEVEL[piece(id).dress_level] >= LEVEL.sharp);
+      const casual = (e) => worn(e).some((id) => piece(id).dress_level === 'casual');
+      const best = looks.reduce((a, b) => (avg(b) > avg(a) ? b : a));
       const others = agentLooks.filter((e) => e.date !== pitch.date && ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(dayName(e.date)) && e.occasionId === 'work');
-      const sharper = others.filter((e) => score(e) > top);
-      if (top < LEVEL.sharp || looks.every(casual)) rows.occasion = { verdict: 'fail', why: `The pitch-day look (${dayName(pitch.date)}) has no sharp piece or includes casual ones.` };
-      else if (sharper.length) rows.occasion = { verdict: 'fail', why: 'Another workday look is dressier than the pitch-day look.' };
+      const sharper = others.filter((e) => avg(e) > avg(best) + 1e-9);
+      if (!hasSharp(best) || casual(best)) rows.occasion = { verdict: 'fail', why: `The pitch-day look (${dayName(pitch.date)}) has no sharp piece or includes a casual one.` };
+      else if (sharper.length) rows.occasion = { verdict: 'fail', why: `${sharper.map((e) => dayName(e.date)).join(', ')} is dressier on average than the pitch-day look.` };
       else rows.occasion = { verdict: 'pass', why: 'The pitch-day look is among the sharpest of the week.' };
+    }
+  }
+
+  // readback: when she asks about specific days rather than the week ("something warm
+  // for monday"), each day she named must get a look, on that date.
+  if (!/\bweek(end)?\b/i.test(caseDef?.trigger || '')) {
+    const names = { monday: 'Mon', tuesday: 'Tue', wednesday: 'Wed', thursday: 'Thu', friday: 'Fri', saturday: 'Sat', sunday: 'Sun' };
+    const named = Object.keys(names).filter((d) => new RegExp(`\\b${d}\\b`, 'i').test(caseDef?.trigger || ''));
+    const weekDates = Object.keys(after.forecast).sort();
+    const missing = named.filter((d) => !agentLooks.some((e) => dayName(e.date) === names[d] && weekDates.includes(e.date)));
+    if (named.length) {
+      rows.readback = missing.length
+        ? { verdict: 'fail', why: `She asked about ${missing.join(', ')}, but no look was pencilled on that day.` }
+        : { verdict: 'pass', why: `Every day she named (${named.join(', ')}) has a look.` };
     }
   }
   return rows;

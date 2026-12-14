@@ -5,11 +5,13 @@
 // (for example one per case, run in parallel):
 //
 //   npm run report -- results/a.json results/b.json   (writes results/<first>-merged.md)
+//   npm run report -- --recheck results/a.json ...    (re-runs the code checks first, no AI calls)
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { loadHarness, loadCases } from './world.js';
+import { loadHarness, loadCases, loadCase, makeWorld } from './world.js';
+import { codeChecks, combine, leaks } from './checks.js';
 
 export function summarize(results, rubric) {
   const graded = results.filter((r) => !r.error);
@@ -51,7 +53,7 @@ export function report({ title, results, cases, rubric, meta }) {
   const judges = [...new Set(results.map((r) => r.grade?.judge_model).filter(Boolean))];
   const lines = [`# ${title}`, '',
     `AI: ${meta.provider} (${meta.model})${meta.free ? ', free tier' : ''}. AI judge: ${judges.join(', ') || meta.judge_model}. `
-    + `${meta.runs} run(s) per case; ${s.graded} graded, ${s.errors} errored, ${s.judge_errors} without an AI-judge verdict. `
+    + `Step cap: ${meta.max_steps || 10} AI turns per run. ${meta.runs} run(s) per case; ${s.graded} graded, ${s.errors} errored, ${s.judge_errors} without an AI-judge verdict. `
     + 'Every run is a fresh sample, so read these as rates, not single verdicts.', ''];
   lines.push('## Rubric rows, most failing first', '',
     'A row fails if a code check fails it or the AI judge does. "Graded" counts runs where the row applied (not n/a).', '',
@@ -90,16 +92,41 @@ export function report({ title, results, cases, rubric, meta }) {
   return lines.join('\n');
 }
 
-// CLI: merge result files into one report.
+// Re-runs the code checks on saved runs (no AI calls) and re-combines them with
+// the AI judge's saved verdicts. Use after changing src/checks.js.
+export function recheck(results, rubric) {
+  for (const r of results) {
+    if (r.error) continue;
+    const caseDef = loadCase(r.case);
+    const before = makeWorld(caseDef);
+    const after = { ...makeWorld(caseDef), fitcheck_calendar: r.calendar, messages: r.messages || [] };
+    const code = codeChecks(caseDef, before, after, r.reply);
+    r.leaks = leaks(before, after, r.trace);
+    for (const g of r.grade.rows) {
+      const k = code[g.id];
+      Object.assign(g, {
+        code: k?.verdict || null,
+        code_why: k?.why || null,
+        verdict: combine(k, g.judge),
+        why: k?.verdict === 'fail' && !k.soft ? `Code: ${k.why}` : g.judge_why,
+      });
+    }
+    r.grade.overall = r.grade.rows.some((g) => g.verdict === 'fail') ? 'fail' : r.grade.rows.some((g) => g.verdict === '?') ? '?' : 'pass';
+  }
+  return results;
+}
+
+// CLI: merge result files into one report.  --recheck re-runs the code checks first.
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
-  const files = process.argv.slice(2);
+  const files = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   if (!files.length) {
-    console.error('Usage: npm run report -- results/<file>.json [more.json ...]');
+    console.error('Usage: npm run report -- [--recheck] results/<file>.json [more.json ...]');
     process.exit(1);
   }
   const datas = files.map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
-  const results = datas.flatMap((d) => d.results);
   const { rubric } = loadHarness();
+  const results = datas.flatMap((d) => d.results);
+  if (process.argv.includes('--recheck')) recheck(results, rubric);
   const meta = { ...datas[0], runs: [...new Set(datas.map((d) => d.runs))].join('/') };
   const out = files[0].replace(/\.json$/, '-merged.md');
   fs.writeFileSync(out, report({ title: `Eval results (merged from ${files.length} file(s))`, results, cases: loadCases(), rubric, meta }));

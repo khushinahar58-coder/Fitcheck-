@@ -118,7 +118,7 @@ for (const c of cases) {
 }
 
 const base = path.join(ROOT, 'results', only ? `${stamp}-${only}` : stamp);
-const meta = { when: stamp, provider: ai.name, model: ai.model, judge_model: judges.map((j) => j.model).join(','), free: !!ai.free, runs };
+const meta = { when: stamp, provider: ai.name, model: ai.model, judge_model: judges.map((j) => j.model).join(','), free: !!ai.free, runs, max_steps: Number(process.env.HARNESS_MAX_STEPS) || 10 };
 fs.writeFileSync(`${base}.json`, JSON.stringify({ ...meta, results }, null, 2));
 fs.writeFileSync(`${base}.md`, report({ title: `Eval results ${stamp}`, results, cases, rubric: harness.rubric, meta }));
 console.log(`Wrote ${path.relative(ROOT, base)}.md and .json`);

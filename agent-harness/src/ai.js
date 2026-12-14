@@ -146,7 +146,12 @@ async function post(url, body, headers, { tries = Number(process.env.AI_RETRIES 
   for (let attempt = 1; ; attempt++) {
     let res, text;
     try {
-      res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
+      res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...headers },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(Number(process.env.AI_TIMEOUT_MS || 240000)),
+      });
       text = await res.text();
     } catch (err) {
       if (attempt >= tries) throw err;

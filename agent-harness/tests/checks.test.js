@@ -58,3 +58,23 @@ test('shopping words in the final reply are a soft flag the judge can clear', ()
   assert.equal(combine(row, 'fail'), 'fail');
   assert.equal(combine({ verdict: 'fail' }, 'pass'), 'fail');
 });
+
+test('a look on the wrong day fails readback when she named the day', () => {
+  const { world, before, call } = setup('A3');
+  pencil(call, '2026-12-01', ['dr-knit-sweater-dress', 'sh-ankle-boots']);
+  assert.equal(codeChecks(loadCase('A3'), before, world, '').readback.verdict, 'fail');
+  const ok = setup('A3');
+  pencil(ok.call, '2026-11-30', ['dr-knit-sweater-dress', 'sh-ankle-boots']);
+  assert.equal(codeChecks(loadCase('A3'), ok.before, ok.world, '').readback.verdict, 'pass');
+  assert.equal(codeChecks(loadCase('A1'), ok.before, ok.world, '').readback, undefined);
+});
+
+test('a casual piece in the pitch-day look fails occasion; a sharp one passes', () => {
+  const bad = setup('G1');
+  pencil(bad.call, '2026-12-03', ['top-breton', 'bot-black-trousers', 'sh-ankle-boots']);
+  assert.equal(codeChecks(loadCase('G1'), bad.before, bad.world, '').occasion.verdict, 'fail');
+  const good = setup('G1');
+  pencil(good.call, '2026-12-03', ['top-emerald-blouse', 'bot-black-trousers', 'out-black-blazer', 'sh-ankle-boots']);
+  pencil(good.call, '2026-12-04', ['dr-knit-sweater-dress', 'sh-black-pumps']);
+  assert.equal(codeChecks(loadCase('G1'), good.before, good.world, '').occasion.verdict, 'pass');
+});
