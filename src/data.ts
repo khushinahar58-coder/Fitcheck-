@@ -1,3 +1,17 @@
+// Fixed data for the app: categories, occasions, the two starter closets, the sample gallery,
+// and the simulated outfit photos and past purchases used by the extract and import screens.
+//
+// Piece ids (a decision, kept deliberately simple):
+//   - Starter pieces have short hand-written ids: 't1' (tops), 'b2' (bottoms), 'd1', 'o1', 's1',
+//     'a1' in the first closet, and an 'm-' prefix in the second ('m-t1'), except its two real hats,
+//     'a5' and 'a6', ids the first closet does not use.
+//   - Pieces a user adds get 'user-<timestamp>-<index>' (see addItems in src/store.ts).
+//   - Ids only need to be unique within one profile, because each profile is stored under its
+//     own localStorage keys (lib/profiles.ts storageKeys). Saved looks and calendar entries refer
+//     to pieces by these ids, and removing a piece cleans them up (removeItem in src/store.ts).
+//   - We are not refactoring to UUIDs now. If the data ever moves to a shared database, a one-off
+//     migration would give every piece a UUID and rewrite the ids inside saved looks and calendar
+//     entries using an old-id -> UUID map per profile.
 import type { ClothingItem, Category, Occasion } from './types';
 import { garmentArt } from './lib/art';
 import claudeCodeHat from './assets/wardrobe/claude-code-hat.jpg';
