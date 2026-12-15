@@ -1,3 +1,6 @@
+// Home, the first screen. From top to bottom: today's forecast, the Ask FitCheck box, today's
+// planned look if there is one, the five occasions, the pieces not worn in a while, and quick
+// stats. Tapping an occasion opens RecommendationsScreen (user stories S2 and S3).
 import { ArrowRight, Clock, Sparkles, CalendarDays, MessageCircle, Droplets, Plus } from 'lucide-react';
 import type { ClothingItem, OccasionId, CalendarEntry } from '../types';
 import { OCCASIONS } from '../data';

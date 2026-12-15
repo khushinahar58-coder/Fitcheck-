@@ -1,3 +1,6 @@
+// Add pieces from an outfit photo. The detection is SIMULATED: no vision model runs, and the
+// pieces it "finds" come from simulateExtraction() in data.ts. It is here to test the flow (upload,
+// review, edit, add) before anyone pays for a model.
 import { useState, useRef } from 'react';
 import {
   ArrowLeft,

@@ -1,3 +1,6 @@
+// Add pieces from past online orders. SIMULATED: no store or email account is contacted, and the
+// orders come from MOCK_PURCHASES in data.ts. It is here to test the flow (pick a store, choose
+// orders, add).
 import { useState, useMemo } from 'react';
 import {
   ArrowLeft,

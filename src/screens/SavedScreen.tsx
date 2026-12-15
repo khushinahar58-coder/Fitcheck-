@@ -1,3 +1,5 @@
+// Saved looks: the list, and a detail view where a look can be renamed, put on a calendar date or
+// removed. A saved look is a snapshot, so it still shows what was chosen at the time (story S6).
 import { useState } from 'react';
 import {
   Bookmark,

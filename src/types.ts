@@ -1,3 +1,6 @@
+// The model's entities: what a clothing piece, an outfit, a saved look, a calendar entry and a
+// day of weather are. Types only, no logic. The functions that work on them live in lib/ and the
+// actions that change them in store.ts.
 export type Category =
   | 'Tops'
   | 'Bottoms'

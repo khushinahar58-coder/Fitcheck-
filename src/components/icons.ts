@@ -1,3 +1,5 @@
+// One place that maps the icon names kept in our data ('briefcase', 'cloud-rain') to Lucide icon
+// components, so occasions and forecasts can be stored as plain text.
 import {
   Briefcase,
   UtensilsCrossed,

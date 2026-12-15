@@ -1,13 +1,22 @@
 <!doctype html>
+<!--
+  FitCheck's only HTML page. Its job is small on purpose: set the page title, the phone viewport
+  and the two fonts, and provide the empty #root element that the app draws itself into.
+  Every screen is a React component in src/screens/. The shell that switches between them is
+  src/App.tsx, and the global styles are in src/index.css.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Tab icon: a gold F on espresso, drawn inline so there is no image file to load -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1A16'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23E0C082'%3EF%3C/text%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#FAF8F5" />
     <title>FitCheck: More outfits. Same closet.</title>
+    <!-- What shows when someone shares the link -->
     <meta property="og:title" content="FitCheck" />
     <meta property="og:description" content="Rediscover clothes you already own. Choose the perfect outfit for any occasion." />
+    <!-- Fonts: Playfair Display for headings, Inter for everything else -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,6 +25,7 @@
     />
   </head>
   <body>
+    <!-- The whole app is drawn in here by src/main.tsx -->
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,3 +1,7 @@
+// The step after "I'd wear this": checks the chosen look against the forecast for its day, then
+// offers the two actions. "Wearing this today" puts it on the calendar; "Save for later" keeps it
+// in Saved, with the option to pick a date. Neither one marks the look as worn: that happens on
+// the calendar (user stories S4 and S6).
 import { useState } from 'react';
 import {
   ArrowLeft,

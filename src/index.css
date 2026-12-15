@@ -1,3 +1,14 @@
+/* FitCheck's global stylesheet, the only hand-written CSS in the app.
+
+   Most styling is Tailwind utility classes written in the components, using the colors, fonts and
+   corner sizes set in tailwind.config.js. This file holds what utilities can't express well:
+     1. Base          page font, background and headings
+     2. Utilities     small helpers (no-scrollbar, safe-bottom, text-balance)
+     3. Surfaces      named backgrounds for parts of the design: .home-cover and .looks-cover (the
+                      dark mastheads), .figure-stage (behind the 3D figure), .gold-rule, and
+                      .nav-float (the floating bottom bar)
+     4. Motion        button press, staggered entrances, the count-down tick and the "worn" stamp;
+                      all of it is switched off for people who ask for reduced motion */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

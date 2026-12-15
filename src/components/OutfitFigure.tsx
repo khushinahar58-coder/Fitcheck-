@@ -1,3 +1,5 @@
+// The 3D stage: camera, studio lights, floor shadow, drag to turn, and cleaning up afterwards.
+// It shows the figure that three/buildFigure.ts makes from the look and the avatar settings.
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';

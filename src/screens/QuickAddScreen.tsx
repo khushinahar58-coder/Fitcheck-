@@ -1,3 +1,6 @@
+// Add many pieces at once by typing them ("white oxford shirt, dark jeans"). lib/quickAdd.ts turns
+// the text into draft pieces; this screen shows the drafts so a wrong category can be fixed or a
+// piece dropped before anything is added (user story S1).
 import { useMemo, useState } from 'react';
 import { ArrowLeft, Check, Keyboard, X } from 'lucide-react';
 import type { Category, ClothingItem } from '../types';

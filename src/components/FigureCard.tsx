@@ -1,3 +1,5 @@
+// The framed "fitting room" card around the 3D figure, with its caption and loading message.
+// Used by the looks, Ask and profile screens. The figure itself is drawn in OutfitFigure.tsx.
 import { lazy, Suspense } from 'react';
 import type { ClothingItem } from '../types';
 import type { AvatarConfig } from '../lib/profiles';
